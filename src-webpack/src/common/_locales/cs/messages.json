@@ -144,7 +144,7 @@
 		"message": "Lepší pole pro komentáře"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automaticky zobrazit možnosti formátování při komentování, přidat zkratku Ctrl/Cmd + Enter pro odeslání komentářů a skrýt lištu nástrojů pro přepnutí do editoru pro zobrazení bohatého textu při nastavení kompozitoru Markdown jako výchozí."
+		"message": "Automaticky zobrazit možnosti formátování při komentování a přidat zkratku Ctrl/Cmd + Enter pro odeslání komentáře."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionický barevný fond"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Barva"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Barva komentáře hypertextového odkazu"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Komentář Hypertextový odkaz Navštívená barva"
 	},
 	"CommentImageThumbnails": {
 		"message": "Komentář Miniatury obrázků"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Skryjte logo Reddit v vyhledávací liště"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Skrýt příspěvky s nulovým nebo záporným karou"
 	},
 	"HideModerationButton": {
 		"message": "Skryjte tlačítko „Moderování“"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Stránka"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Obnovte stránku, aby se změny projevily."
+	},
 	"PositionHorizontally": {
 		"message": "Horizontální umístění pozice"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Nahraďte „Find anything“ na „Search Reddit“."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Nahraďte vložené položky YouTube odkazy"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Skrývá YouTube video vložky ve příspěvcích a zobrazí místo toho odkaz na video."
+	},
 	"ReplyNotifications": {
 		"message": "Upozornění na odpověď"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Změnit velikost písma"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Vytvořit příspěvek, Výsledky vyhledávání a stránky wiki"
+		"message": "& r/popular, News, Explore, Vytvořit příspěvek, Výsledky vyhledávání a stránky wiki"
 	},
 	"ResizeLayout": {
 		"message": "Změnit Velikost Zdroje / Příspěvku"

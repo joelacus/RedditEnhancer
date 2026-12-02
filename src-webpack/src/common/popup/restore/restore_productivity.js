@@ -345,6 +345,8 @@ export function restorePopupProductivityOptions() {
 			}
 			const text = document.querySelector(`#select-default-feed-tab-menu [data-value="${value}"]`).textContent;
 			document.querySelector('#select-default-feed-tab .select').querySelector('span').textContent = text;
+			const default_feed_tab_icon = document.querySelector('.icon-default-feed-tab');
+			default_feed_tab_icon.style.backgroundColor = value !== 'default' ? 'var(--accent)' : '';
 			console.log('Default Feed Tab: ' + value);
 		}, 500);
 	});

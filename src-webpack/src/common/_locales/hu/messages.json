@@ -144,7 +144,7 @@
 		"message": "Jobb kommentekozó"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automagától jelení meg a formázási opciók kommenteléskor, hozzáad egy Ctrl/Cmd + Enter gyorsbillentyűzőt a kommentek küldéséhez, és elrejti az eszközsávot a rich-text szerkesztőre való váltáshoz, ha a Markdown komponenset alapértelmezettként állítja be."
+		"message": "A formázási beállítások automatikus megjelenítése megjegyzések írásakor, és a megjegyzések elküldéséhez adja hozzá a Ctrl/Cmd + Enter billentyűparancsot."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionikus háttérszín"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "szín"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Megjegyzés Hiperhivatkozás színe"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Megjegyzés Hiperhivatkozás Látogatott szín"
 	},
 	"CommentImageThumbnails": {
 		"message": "Hozzászólás Kép miniatűrök"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Rejtse el a Reddit logót a keresőmezőből"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Bejegyzések elrejtése 0 vagy negatív karma esetén"
 	},
 	"HideModerationButton": {
 		"message": "Rejtse el az „Moderáció” gombot"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Oldal"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Kérjük, frissítse az oldalt, hogy a változtatások életbe lépjenek."
+	},
 	"PositionHorizontally": {
 		"message": "Horizontális elhelyezés"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Cseréldje ki „Find anything”-et „Search Reddit”-re."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Cserélje le a YouTube beágyazásait linkekre"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Elrejt a YouTube videó beágyűjtéseket a bejegyzésekben és helyettük megjelenít egy videóra vezető linkeket."
+	},
 	"ReplyNotifications": {
 		"message": "Válasz értesítések"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Betűtípus átméretezése"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/all, r/popular, Bejegyzés létrehozása, Keresési eredmények és Wikioldalak"
+		"message": "& r/popular, News, Explore, Bejegyzés létrehozása, Keresési eredmények és Wikioldalak"
 	},
 	"ResizeLayout": {
 		"message": "Feed / Bejegyzés átméretezése"

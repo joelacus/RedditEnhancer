@@ -32,6 +32,9 @@
 	"OpenPostInNewTabInfoLink": {
 		"message": "Configurações de usuário > Configurações dos feeds > Abrir posts em nova aba"
 	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Esconde publicações com incorporações de vídeo do YouTube e exibe, em vez disso, um link para o vídeo."
+	},
 	"SubredditBlockInfoScopes": {
 		"message": "Oculta as publicações dos subreddits listados nos feeds e bloqueia suas páginas de publicações/comentários. Os bloqueios com escopo de página também bloqueiam as páginas próprias do subreddit. Defina os escopos de cada subreddit no Gerenciador de Bloqueios."
 	}

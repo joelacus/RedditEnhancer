@@ -433,20 +433,12 @@ faceplate-hovercard div.max-w-\[360px\].-m-\[0\.5rem\] {
 	font-size: 24px;
 }
 
-/* ========== POST NUMBERS (Old New and New New UI) ========== */
-/* @see ../content/productivity/show_post_number.js */
+/* ========== POST NUMBERS (New New UI) ========== */
+/* @see ../content/tweaks/productivity/show_post_numbers.js */
 .re-post-number {
 	margin-right: 0.25rem;
 	align-self: center;
 	color: var(--color-neutral-content-weak);
-}
-.re-post-number + div[data-adclicklocation='title'] {
-	display: inline;
-}
-.re-post-number.compact {
-	margin-left: 0.5rem;
-	min-width: 2rem;
-	text-align: right;
 }
 
 /* ========== BIONIC READER ========== */

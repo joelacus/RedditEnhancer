@@ -144,7 +144,7 @@
 		"message": "Lepsze pole komentarzy"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automatycznie wyświetlaj opcje formatowania podczas komentowania, dodaj skrót Ctrl/Cmd + Enter do wysyłania komentarzy i ukryj pasek narzędzi przełączający się do edytora tekstu formatowanego, gdy ustawisz edytor składu Markdown jako domyślny."
+		"message": "Automatycznie pokazuj opcje formatowania podczas komentowania i dodaj skrót Ctrl/Cmd + Enter, aby przesyłać komentarze."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bioniczny kolor tła"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Kolor"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Skomentuj Kolor hiperłącza"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Skomentuj Hiperłącze Odwiedzone Kolor"
 	},
 	"CommentImageThumbnails": {
 		"message": "Miniatury obrazów komentarzy"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Ukryj logo Reddit w pasku wyszukiwania"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Ukryj posty z zerowym lub ujemnym karą"
 	},
 	"HideModerationButton": {
 		"message": "Ukryj przycisk „Moderacja”"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Strona"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Odśwież stronę, aby zmiany zaczęły obowiązywać."
+	},
 	"PositionHorizontally": {
 		"message": "Ustaw poziomo"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Zastąp „Find anything” na „Search Reddit“."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Zastąp osadzone treści YouTube linkami"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Ukrywa wstawienia wideo YouTube w postach i zamiast tego wyświetla link do wideo."
+	},
 	"ReplyNotifications": {
 		"message": "Powiadomienia o odpowiedziach"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Zmień rozmiar czcionki"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/wszystkie, r/popularne, Utwórz post, Wyniki wyszukiwania i strony wiki"
+		"message": "& r/popular, News, Explore, Utwórz post, Wyniki wyszukiwania i strony wiki"
 	},
 	"ResizeLayout": {
 		"message": "Zmień Rozmiar Kanału / Opublikuj"

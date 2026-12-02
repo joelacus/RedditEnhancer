@@ -320,7 +320,7 @@ function handleRunAutoplayCommentGifs(sender, sendResponse) {
 async function fetchData(url, sendResponse) {
 	fetch(url, {
 		method: 'GET',
-		mode: IS_CHROME && (await getActiveTabDomain()) === 'sh.reddit.com' ? 'no-cors' : 'cors',
+		credentials: 'include',
 	})
 		.then((response) => {
 			if (!response.ok) throw response.status;
@@ -340,15 +340,6 @@ async function fetchData(url, sendResponse) {
 				sendResponse({ error: error.message || String(error) });
 			}
 		});
-}
-
-async function getActiveTabDomain() {
-	const tabs = await BROWSER_API.tabs.query({ active: true, currentWindow: true });
-	if (tabs.length > 0 && tabs[0].url) {
-		const url = new URL(tabs[0].url);
-		return url.hostname;
-	}
-	return null;
 }
 
 // Fetch text files

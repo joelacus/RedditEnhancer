@@ -144,7 +144,7 @@
 		"message": "Caixa de comentários melhorada"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Mostrar automaticamente as opções de formatação ao comentar, adicionar o atalho Ctrl/Cmd + Enter para enviar comentários e ocultar a barra de ferramentas para alternar para o editor de texto rico ao definir o compositor Markdown como padrão."
+		"message": "Mostre automaticamente opções de formatação ao comentar e adicione o atalho Ctrl/Cmd + Enter para enviar comentários."
 	},
 	"BionicBackgroundColour": {
 		"message": "Cor de fundo biônico"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Cor"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Comente a cor do hiperlink"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Comente o hiperlink visitado, cor"
 	},
 	"CommentImageThumbnails": {
 		"message": "Comente miniaturas de imagens"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Ocultar o logotipo do Reddit na barra de pesquisa"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Esconder posts com 0 ou karma negativa"
 	},
 	"HideModerationButton": {
 		"message": "Ocultar botão “Moderação”"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Página"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Atualize a página para que as alterações tenham efeito."
+	},
 	"PositionHorizontally": {
 		"message": "Posicionar horizontalmente"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Substituir \"Find anything\" por \"Search Reddit\"."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Substitua as incorporações do YouTube por links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Esconde publicações com incorporações de vídeo do YouTube e exibe em vez disso um link para o vídeo."
+	},
 	"ReplyNotifications": {
 		"message": "Notificações de resposta"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Redimensionar Fonte"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, criar publicações, resultados de pesquisa e páginas wiki"
+		"message": "& r/popular, News, Explore, criar publicações, resultados de pesquisa e páginas wiki"
 	},
 	"ResizeLayout": {
 		"message": "Redimensionar Feed / Postagem"

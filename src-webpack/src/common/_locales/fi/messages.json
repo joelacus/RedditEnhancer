@@ -144,7 +144,7 @@
 		"message": "Parempi kommenttilaatikko"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Näytä automaattisesti muotoiluvaihtoehdot kommentoinnin yhteydessä, lisää Ctrl/Cmd+Enter -ohjeistus kommenttien lähettämiseksi ja piilota työkalupalkki siirryttäessä rikastetun tekstieditorin käyttöön, kun asetetaan Markdown-muotoilija oletusarvoon."
+		"message": "Näytä muotoiluasetukset automaattisesti kommentoiessasi ja lisää kommenttien lähettämiseen pikanäppäin Ctrl/Cmd + Enter."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bioninen taustaväri"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "väri"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentoi Hyperlinkin väri"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentoi Hyperlinkki Vierailtu väri"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommentoi kuvien pikkukuvat"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Piilota Reddit-logon hakupalkista"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Piilottele nollalla tai negatiivisella karolla varustetut viestit"
 	},
 	"HideModerationButton": {
 		"message": "Piilota \"Moderaatio\" -painike"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Sivu"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Päivitä sivu, jotta muutokset tulevat voimaan."
+	},
 	"PositionHorizontally": {
 		"message": "Horisontaalinen paikan asettaminen"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Korvaa \"Find anything\" tekstillä \"Search Reddit\""
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Korvaa YouTube-upotukset linkeillä"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Piilottaa YouTube-video-viestit ja näyttää niiden sijaan videon linkin."
+	},
 	"ReplyNotifications": {
 		"message": "Vastausilmoitukset"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Muuta fonttikokoa"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, luo postitus, hakutulokset ja wikisivut"
+		"message": "& r/popular, News, Explore, luo postitus, hakutulokset ja wikisivut"
 	},
 	"ResizeLayout": {
 		"message": "Muuta syötteen/viestin kokoa"

@@ -117,6 +117,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Comment Image Hyperlink Thumbnails|Show an inline thumbnail for image links in comments. Click a thumbnail to open a fullscreen preview; imgur, postimg and ibb page links are resolved too. Includes a thumbnail width slider and an option to hide the original link.|3<br>1|
 |Replace Images with Links on Feeds|Hide post images and show text links instead on feeds. (Currently does not work with NSFW images).|3|
 |Replace Videos with Links on Feeds|Hide post videos and show text links instead on feeds. (Only works with .mp4 and .gif videos, .m3u8 links may be unplayable in other players).|3|
+|Replace YouTube Embeds with Links|Hide YouTube video embeds in posts and show a link to the video instead. Timestamps and playlists in the original post link are kept.|3|
 |Scale Post To Fit Image|Dynamically scale the post vertically to fit the maximum height of the image.|3|
 |Scale Post To Fit Video|Dynamically scale the post vertically to fit the maximum height of the video.|3|
 |Hide recommended posts when video ends|Hide the end card of recommended posts when a video ends.|3|
@@ -131,6 +132,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Hide Thumbnails in Compact View|Hides the thumbnails on posts when viewing a feed in compact view.|3<br>1|
 |Hide Comment Karma|Hide the karma on comments.|3<br>1|
 |Hide Post Karma|Hide the karma on posts.|3<br>1|
+|Hide Posts With 0 Or Negative Karma|Hide posts in feeds that have 0 or negative karma.|3<br>1|
 |Hide "Community Highlights"|Hide the "Community Highlights" section at the top of some subreddits.|3|
 |Hide Community Status|Hide the community status icons next to the subreddit name in feeds and the sidebar.|3|
 |Hide Get New Reddit|Hides the "Get New Reddit" button on old reddit.|1|
@@ -189,14 +191,14 @@ I welcome any help if you would like to improve or contribute new language trans
 |Add a button to each post to mark it as read|Adds a button to each post in Compact view to mark it as read by adding the post URL to the browser history (requires the history permission). Requires "Mark posts as read when opening expandos" to be enabled.|3|
 |Mark posts as read when opening expandos in Compact view|When you open a Compact view comment, it will add the post URL to your browser history to mark it as visited/read.|3|
 |Add link to view crossposts in other subreddits|View crossposts of a post on the comments page, bringing back the "View discussions in other communities" link.|3|
-|Add Post Numbers|Number each post to keep track of how many you have scrolled passed.|3|
+|Add Post Numbers|Number each post to keep track of how many you have scrolled past. Works on any feed: home, popular, news, subreddit, profile, topic and custom feeds.|3|
 |Always Show Post Options|Moves the items in the post overflow menu into the post action bar for quicker access. You can toggle off any buttons you do not want to see.|3|
 |Always Show Comment Options|Moves the items in the comment overflow menu into the comment action bar for quicker access. You can toggle off any buttons you do not want to see.|3|
 |Remove icons from most comment buttons|This will hide any icons from the buttons in the action bar, if "Always Show Comment Options" is enabled.|3|
 |Auto Collapse AutoModerator Comment|Automatically collapses the top comment made by AutoModerator.|3<br>1|
 |Auto Expand & Load More Comments|Automatically load more and expand hidden comments on a post as you scroll down the page. This optionally can just be applied to negative karma comments that are collapsed by default.|3<br>1|
 |Show Profile Pictures On Comments|Add user profile pictures to the author's name on comments on Old Reddit.|1|
-|Better Comment Box|Automatically shows the formatting options when commenting, adds a Ctrl/Cmd + Enter shortcut to submit the comment, and hides the rich-text-editor toolbar toggle.|3|
+|Better Comment Box|Automatically shows the formatting options when commenting and adds a Ctrl/Cmd + Enter shortcut to submit the comment.|3|
 |Canned Messages|Create a list of frequently used messages/comments and copy them to the clipboard from the right click menu.|3<br>1|
 |Clean Link|Add a share option to copy post/comment links without tracking parameters. Optionally shorten to redd.it format.|3<br>1|
 |Default Feed Tab|Choose whether the home feed opens on "For You" or "Following" every time, or leave Reddit's remembered tab alone. Ignored while "Default Home Feed Sort Option" is enabled.|3|
@@ -213,7 +215,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Show Absolute Timestamps On Posts|Show the full time and date a post was published next to the relative timestamp in the post credit bar. The date and time format can be customised.|3<br>1|
 |Show navigation buttons to scroll to the next/previous root comment on a post|Scroll to the next/previous root/first comments on a post.|3<br>1|
 |Show Post Author|Shows the missing post author on the home, news and other feeds.|3|
-|Show Post Flair|Shows the missing post flair on the home and other feeds.|3|
+|Show Post Flair|Shows the post flair on any feed where Reddit omits it, such as the home, popular and news feeds. Posts whose flair Reddit already shows are left alone.|3|
 |Show Subreddit Member Count|Show the legacy subreddit member count on subreddit pages.|3<br>1|
 |Show Upvote Percentage in Post View|Show the upvote ratio/percentage next to the post karma. Also applied to comment pages.|3|
 |Sticky Sort|This keeps the feed sort options "Best, Hot, New, etc" at the top even when you scroll down the page.|1|

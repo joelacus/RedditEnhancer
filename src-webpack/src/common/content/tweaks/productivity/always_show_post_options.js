@@ -6,7 +6,9 @@
  *
  * Compatibility: RV3 (New New UI) (2023-)
  */
-import { showBannerMessage } from '../../banner_message';
+
+import i18next from 'i18next';
+import { showToast } from '../../../utilities/toast_notification';
 import { registerMutationCallback } from '../../observer_manager';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
@@ -130,41 +132,47 @@ function attachPostMenu(post) {
 }
 
 export function hidePostNotificationOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostSaveOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostHideOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostReportOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostEditOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostDeleteOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostSpoilerOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostNsfwOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostBrandAwarenessOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
 }
 
 export function hidePostAwardOption() {
-	showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+	refreshRequiredToast();
+}
+
+function refreshRequiredToast() {
+	BROWSER_API.storage.sync.get(['alwaysShowCommentOptions'], function (result) {
+		if (result.alwaysShowCommentOptions === true) showToast('warn', `${i18next.t('PleaseRefreshThePage.message')}`, { noTimeout: true });
+	});
 }

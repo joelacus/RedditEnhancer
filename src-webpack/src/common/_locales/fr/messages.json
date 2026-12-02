@@ -144,7 +144,7 @@
 		"message": "Meilleure boîte de commentaires"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Affichez automatiquement les options de formatage lors des commentaires, ajoutez Ctrl / Cmd + Entrez le raccourci pour soumettre des commentaires et masquez la barre d'outils pour passer à l'éditeur de texte riche lors de la définition du compositeur Markdown par défaut."
+		"message": "Affichez automatiquement les options de formatage lors des commentaires et ajoutez le raccourci Ctrl/Cmd + Enter pour soumettre des commentaires."
 	},
 	"BionicBackgroundColour": {
 		"message": "Couleur de fond bionique"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Couleur"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Couleur du lien hypertexte du commentaire"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Commentaire Lien hypertexte visité Couleur"
 	},
 	"CommentImageThumbnails": {
 		"message": "Vignettes des images des commentaires"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Masquer le logo Reddit dans la barre de recherche"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Cacher les posts avec 0 ou moins de karma"
 	},
 	"HideModerationButton": {
 		"message": "Masquer le bouton « Modération »"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Page"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Veuillez actualiser la page pour que les modifications prennent effet."
+	},
 	"PositionHorizontally": {
 		"message": "Positionner horizontalement"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Remplacez « Find Anything » par « Search Reddit »."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Remplacez les intégrations YouTube par des liens"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Cacher les intégrations vidéo YouTube dans les posts et afficher à la place un lien vers la vidéo."
+	},
 	"ReplyNotifications": {
 		"message": "Notifications de réponse"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Redimensionner la police"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, créer des post, des résultats de recherche et des pages wiki"
+		"message": "& r/popular, News, Explore, créer des post, des résultats de recherche et des pages wiki"
 	},
 	"ResizeLayout": {
 		"message": "Redimensionner le Flux / la Post"

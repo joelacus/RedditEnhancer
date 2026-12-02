@@ -25,6 +25,7 @@ import { loadHideGetNewReddit } from '../../../content/tweaks/hide_elements/hide
 import { loadHideHeaderSubBar } from '../../../content/tweaks/hide_elements/hide_header_sub_bar';
 import { loadHideHomeFeed } from '../../../content/tweaks/hide_elements/hide_home_feed';
 import { loadHideHomeSidebar } from '../../../content/tweaks/hide_elements/hide_sidebar';
+import { loadHideLowKarmaPosts } from '../../../content/tweaks/hide_elements/hide_low_karma_posts';
 import { loadHidePromotedPosts } from '../../../content/tweaks/hide_elements/hide_promoted';
 import { loadHideRedditPremium } from '../../../content/tweaks/hide_elements/hide_reddit_premium';
 import { loadHideSideMenuOld } from '../../../content/tweaks/hide_elements/hide_side_menu';
@@ -54,6 +55,7 @@ export function tweakLoaderOld() {
 	moderniseOldReddit();
 	loadResizeFont();
 	loadHideHomeFeed();
+	loadHideLowKarmaPosts();
 	loadPostFontWeight();
 	loadCustomFonts();
 	loadHidePostKarma();

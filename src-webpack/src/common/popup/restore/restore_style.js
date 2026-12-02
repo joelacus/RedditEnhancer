@@ -337,6 +337,42 @@ export function restorePopupStyleOptions() {
 		console.log('Post Comments Secondary Text Colour CSS: ' + value);
 	});
 
+	// Theme Comment Hyperlink Colour
+	BROWSER_API.storage.sync.get(['themeCommentHyperlinkColour'], function (result) {
+		const checked = result.themeCommentHyperlinkColour === true;
+		document.querySelector('#checkbox-comment-hyperlink-colour').checked = checked;
+		document.querySelector('.icon-comment-hyperlink-colour').style.backgroundColor = checked ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('style-tweaks');
+		console.log('Comment Hyperlink Colour: ' + checked);
+	});
+
+	// Theme Comment Hyperlink Colour CSS
+	BROWSER_API.storage.sync.get(['themeCommentHyperlinkColourCSS'], function (result) {
+		const raw = result.themeCommentHyperlinkColourCSS ?? '';
+		const value = validateColour(raw);
+		const get_picker = colour_pickers.find((item) => item.id === 'comment-hyperlink')?.picker;
+		if (get_picker) get_picker.setColor(value);
+		console.log('Comment Hyperlink Colour CSS: ' + value);
+	});
+
+	// Theme Comment Hyperlink Visited Colour
+	BROWSER_API.storage.sync.get(['themeCommentHyperlinkVisitedColour'], function (result) {
+		const checked = result.themeCommentHyperlinkVisitedColour === true;
+		document.querySelector('#checkbox-comment-hyperlink-visited-colour').checked = checked;
+		document.querySelector('.icon-comment-hyperlink-visited-colour').style.backgroundColor = checked ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('style-tweaks');
+		console.log('Comment Hyperlink Visited Colour: ' + checked);
+	});
+
+	// Theme Comment Hyperlink Visited Colour CSS
+	BROWSER_API.storage.sync.get(['themeCommentHyperlinkVisitedColourCSS'], function (result) {
+		const raw = result.themeCommentHyperlinkVisitedColourCSS ?? '';
+		const value = validateColour(raw);
+		const get_picker = colour_pickers.find((item) => item.id === 'comment-hyperlink-visited')?.picker;
+		if (get_picker) get_picker.setColor(value);
+		console.log('Comment Hyperlink Visited Colour CSS: ' + value);
+	});
+
 	// Theme Post Comment Action Row Colour
 	BROWSER_API.storage.sync.get(['themePostCommentActionRowColour'], function (result) {
 		const checked = result.themePostCommentActionRowColour === true;

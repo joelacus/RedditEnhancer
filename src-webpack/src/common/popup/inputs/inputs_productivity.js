@@ -270,6 +270,7 @@ document.querySelector('#input-post-comments-limit').addEventListener('mouseup',
 // Dropdown - Default Feed Tab
 const default_feed_tab_dropdown = document.querySelector('#select-default-feed-tab');
 const default_feed_tab_dropdownMenu = document.querySelector('#select-default-feed-tab-menu');
+const default_feed_tab_icon = document.querySelector('.icon-default-feed-tab');
 document.querySelector('#select-default-feed-tab .select').addEventListener('click', function () {
 	default_feed_tab_dropdown.classList.toggle('active');
 	default_feed_tab_dropdownMenu.style.maxHeight = default_feed_tab_dropdown.classList.contains('active') ? default_feed_tab_dropdownMenu.scrollHeight + 'px' : '0';
@@ -292,6 +293,7 @@ default_feed_tab_dropdownMenu.addEventListener('click', function (event) {
 	default_feed_tab_dropdown.classList.remove('active');
 	default_feed_tab_dropdownMenu.style.maxHeight = '0';
 	BROWSER_API.storage.sync.set({ defaultFeedTab: defaultFeedTab });
+	default_feed_tab_icon.style.backgroundColor = defaultFeedTab !== 'default' ? 'var(--accent)' : '';
 });
 
 // Toggle - Enable Default Home Feed Sort Option

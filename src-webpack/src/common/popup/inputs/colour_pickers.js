@@ -21,7 +21,7 @@ document.querySelectorAll('.colour-picker').forEach((input) => {
 	const id = input.dataset.styleId;
 
 	// disable alpha for certain colour pickers
-	const hasAlpha = !['background', 'header-fg', 'post-fg', 'post-fg-2', 'post-code-fg', 'post-fg-visited', 'post-comments-fg', 'post-comments-fg-2', 'post-comment-action-row', 'post-and-comment-links', 'post-upvote', 'post-downvote', 'sidebar-fg', 'sidemenu-fg'].includes(id);
+	const hasAlpha = !['background', 'header-fg', 'post-fg', 'post-fg-2', 'post-code-fg', 'post-fg-visited', 'post-comments-fg', 'post-comments-fg-2', 'comment-hyperlink', 'comment-hyperlink-visited', 'post-comment-action-row', 'post-and-comment-links', 'post-upvote', 'post-downvote', 'sidebar-fg', 'sidemenu-fg'].includes(id);
 
 	const picker = new ColorPicker(input, {
 		toggleStyle: 'input',
@@ -98,6 +98,14 @@ document.querySelectorAll('.colour-picker').forEach((input) => {
 			case 'post-comments-fg-2':
 				storage.themePostCommentsTextColour2CSS = hex;
 				sendMessage({ themePostCommentsTextColour2CSS: hex });
+				break;
+			case 'comment-hyperlink':
+				storage.themeCommentHyperlinkColourCSS = hex;
+				sendMessage({ themeCommentHyperlinkColourCSS: hex });
+				break;
+			case 'comment-hyperlink-visited':
+				storage.themeCommentHyperlinkVisitedColourCSS = hex;
+				sendMessage({ themeCommentHyperlinkVisitedColourCSS: hex });
 				break;
 			case 'post-comment-action-row-fg':
 				storage.themePostCommentActionRowColourCSS = hex;

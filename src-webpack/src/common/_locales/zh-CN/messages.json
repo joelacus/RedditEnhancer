@@ -144,7 +144,7 @@
 		"message": "更好的评论框"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "评论时自动显示格式选项，添加 Ctrl/Cmd + Enter 快捷方式提交评论，并在将 Markdown 编辑器设置为默认时隐藏用于切换到富文本编辑器的工具栏。"
+		"message": "评论时自动显示格式选项，并添加 Ctrl/Cmd + Enter 快捷键来提交评论。"
 	},
 	"BionicBackgroundColour": {
 		"message": "仿生背景颜色"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "颜色"
+	},
+	"CommentHyperlinkColour": {
+		"message": "评论超链接颜色"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "评论超链接已访问颜色"
 	},
 	"CommentImageThumbnails": {
 		"message": "评论图像缩略图"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "隐藏搜索栏中的 Reddit 徽标"
+	},
+	"HideLowKarmaPosts": {
+		"message": "隐藏带有 0 或负面声望的帖子"
 	},
 	"HideModerationButton": {
 		"message": "隐藏“审核”按钮"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "页面"
 	},
+	"PleaseRefreshThePage": {
+		"message": "请刷新页面以使更改生效。"
+	},
 	"PositionHorizontally": {
 		"message": "水平放置"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "将“查找任何内容”替换为“搜索 Reddit”。"
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "用链接替换 ​​YouTube 嵌入内容"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "在帖子中隐藏 YouTube 视频嵌入，并显示视频的链接。"
+	},
 	"ReplyNotifications": {
 		"message": "回复通知"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "调整字体大小"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "同时影响 r/all、r/popular、创建帖子、搜索结果和 Wiki 页面"
+		"message": "同时影响 r/popular、News、Explore、创建帖子、搜索结果和 Wiki 页面"
 	},
 	"ResizeLayout": {
 		"message": "调整提要/帖子的大小"

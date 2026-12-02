@@ -109,6 +109,20 @@ document.querySelector('#checkbox-post-comments-secondary-text-colour').addEvent
 	document.querySelector('.icon-post-comments-secondary-text-colour').style.backgroundColor = this.checked ? 'var(--accent)' : '';
 });
 
+// Toggle - Comment Hyperlink Colour
+document.querySelector('#checkbox-comment-hyperlink-colour').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ themeCommentHyperlinkColour: this.checked });
+	sendMessage({ themeCommentHyperlinkColour: this.checked });
+	document.querySelector('.icon-comment-hyperlink-colour').style.backgroundColor = this.checked ? 'var(--accent)' : '';
+});
+
+// Toggle - Comment Hyperlink Visited Colour
+document.querySelector('#checkbox-comment-hyperlink-visited-colour').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ themeCommentHyperlinkVisitedColour: this.checked });
+	sendMessage({ themeCommentHyperlinkVisitedColour: this.checked });
+	document.querySelector('.icon-comment-hyperlink-visited-colour').style.backgroundColor = this.checked ? 'var(--accent)' : '';
+});
+
 // Toggle - Post Followed Text Colour
 document.querySelector('#checkbox-post-followed-text-colour').addEventListener('change', function () {
 	BROWSER_API.storage.sync.set({ themePostFollowedTextColour: this.checked });

@@ -64,6 +64,7 @@ import { loadOpenSubInNewTab } from './tweaks/productivity/open_sub_links_in_new
 import { loadRememberSideMenuSectionHiddenState } from './tweaks/hide_elements/remember_side_menu_section_hidden_state';
 import { loadReplacePostImagesWithLinks } from './tweaks/media/replace_images_with_links';
 import { loadReplacePostVideosWithLinks } from './tweaks/media/replace_videos_with_links';
+import { loadReplaceYouTubeEmbedsWithLinks } from './tweaks/media/replace_youtube_embeds_with_links';
 import { loadReplaceSearchPlaceholderText } from './tweaks/hide_elements/replace_search_placeholder';
 import { loadScalePostToFitImage } from './tweaks/media/scale_post_to_fit_image';
 import { loadScalePostToFitVideo } from './tweaks/media/scale_post_to_fit_video';
@@ -280,6 +281,7 @@ export function loadTweaks() {
 					loadImageScroll();
 					loadReplacePostImagesWithLinks();
 					loadReplacePostVideosWithLinks();
+					loadReplaceYouTubeEmbedsWithLinks();
 					loadShowMemberCount();
 					loadAlwaysShowPostOptions();
 					loadShowUpvoteRatio();

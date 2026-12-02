@@ -228,6 +228,17 @@ export function restorePopupMediaOptions() {
 		console.log('Replace Post Videos With Links: ' + checked);
 	});
 
+	// Replace YouTube Embeds With Links
+	BROWSER_API.storage.sync.get(['replaceYouTubeEmbedsWithLinks'], function (result) {
+		const checked = result.replaceYouTubeEmbedsWithLinks === true;
+		const icon = document.querySelector('.icon-replace-youtube-embeds-with-links');
+		icon.classList.replace(checked ? 'icon-film' : 'icon-link', checked ? 'icon-link' : 'icon-film');
+		if (checked) highlightMenuIcon('media-tweaks');
+		document.querySelector('#checkbox-replace-youtube-embeds-with-links').checked = checked;
+		icon.style.backgroundColor = checked ? 'var(--accent)' : '';
+		console.log('Replace YouTube Embeds With Links: ' + checked);
+	});
+
 	/* = Text = */
 
 	// Text Post Preview Max Height

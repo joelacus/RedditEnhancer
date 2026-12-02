@@ -314,6 +314,14 @@
 					<span class='indicator'></span>
 				</label>
 			</li>
+			<li class='container-3 r-old r-newnew' data-query-words='post,karma,score,negative,zero,points'>
+				<span class='menu-item-icon icon-show icon-hide-low-karma-posts'></span>
+				<span data-lang='HideLowKarmaPosts'></span>
+				<label class='switch'>
+					<input id='checkbox-hide-low-karma-posts' type='checkbox' />
+					<span class='indicator'></span>
+				</label>
+			</li>
 			<li class='container r-old r-newnew' data-query-words='votes,karma,upvote,downvote'>
 				<div class='container-3 r-old r-newnew'>
 					<span class='menu-item-icon icon-show icon-hide-vote-buttons'></span>
@@ -948,6 +956,14 @@
 					</label>
 				</div>
 			</li>
+			<li class='container-3 r-newnew' data-query-words='post,link'>
+				<span class='menu-item-icon icon-compress icon-compact-post-link-preview'></span>
+				<span data-lang='CompactPostLinkPreview'></span>
+				<label class='switch'>
+					<input id='checkbox-compact-post-link-preview' type='checkbox' />
+					<span class='indicator'></span>
+				</label>
+			</li>
 			<li class='container-3 r-newnew' data-query-words='media,background,image,preview,post'>
 				<span class='menu-item-icon icon-show icon-hide-blurred-media-background'></span>
 				<span data-lang='HideBlurredMediaBackground'></span>
@@ -1091,6 +1107,17 @@
 				</div>
 				<p class='info' data-lang='ReplacePostVideosWithLinksInfo'></p>
 			</li>
+			<li class='container r-newnew' data-query-words='youtube,embed,video,link,url'>
+				<div class='container-3'>
+					<span class='menu-item-icon icon-film icon-replace-youtube-embeds-with-links'></span>
+					<span data-lang='ReplaceYouTubeEmbedsWithLinks'></span>
+					<label class='switch'>
+						<input id='checkbox-replace-youtube-embeds-with-links' type='checkbox' />
+						<span class='indicator'></span>
+					</label>
+				</div>
+				<p class='info' data-lang='ReplaceYouTubeEmbedsWithLinksInfo'></p>
+			</li>
 			<li class='container-3 r-newnew' data-query-words='video,post,recommend,suggest,overlay'>
 				<span class='menu-item-icon icon-show icon-hide-video-recommendations'></span>
 				<span data-lang='HideVideoRecommendations'></span>
@@ -1128,14 +1155,6 @@
 			</li>
 			<li id='media-text' class='sub-header r-newnew'>
 				<span data-lang='Text'></span>
-			</li>
-			<li class='container-3 r-newnew' data-query-words='post,link'>
-				<span class='menu-item-icon icon-compress icon-compact-post-link-preview'></span>
-				<span data-lang='CompactPostLinkPreview'></span>
-				<label class='switch'>
-					<input id='checkbox-compact-post-link-preview' type='checkbox' />
-					<span class='indicator'></span>
-				</label>
 			</li>
 			<li class='container r-newnew' data-query-words='text,post,fade,height'>
 				<div class='container-slider'>
@@ -2661,6 +2680,34 @@
 					</div>
 					<div class='container'>
 						<input class='colour-picker' data-style-id='post-comments-fg-2' value='' />
+					</div>
+				</div>
+				<hr />
+				<div class='container r-newnew' data-query-words='theme,colour,comments,link,hyperlink'>
+					<div class='container-3'>
+						<span class='menu-item-icon icon-spray-can icon-comment-hyperlink-colour'></span>
+						<span data-lang='CommentHyperlinkColour'></span>
+						<label class='switch'>
+							<input id='checkbox-comment-hyperlink-colour' type='checkbox' />
+							<span class='indicator'></span>
+						</label>
+					</div>
+					<div class='container'>
+						<input class='colour-picker' data-style-id='comment-hyperlink' value='' />
+					</div>
+				</div>
+				<hr />
+				<div class='container r-newnew' data-query-words='theme,colour,comments,link,hyperlink,visited'>
+					<div class='container-3'>
+						<span class='menu-item-icon icon-spray-can icon-comment-hyperlink-visited-colour'></span>
+						<span data-lang='CommentHyperlinkVisitedColour'></span>
+						<label class='switch'>
+							<input id='checkbox-comment-hyperlink-visited-colour' type='checkbox' />
+							<span class='indicator'></span>
+						</label>
+					</div>
+					<div class='container'>
+						<input class='colour-picker' data-style-id='comment-hyperlink-visited' value='' />
 					</div>
 				</div>
 				<hr />

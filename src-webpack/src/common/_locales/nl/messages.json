@@ -144,7 +144,7 @@
 		"message": "Beter commentaarvak"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Geef automatisch opmaakopties weer bij het becommentariëren, voeg Ctrl/Cmd + Snelkoppeling toe om opmerkingen in te dienen en verberg de werkbalk voor het overschakelen naar Rich-Text-editor bij het instellen van Markdown Composer als standaard."
+		"message": "Toon automatisch opmaakopties bij het plaatsen van opmerkingen en voeg de sneltoets Ctrl/Cmd + Enter toe om opmerkingen in te dienen."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionische achtergrondkleur"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Kleur"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Opmerking Hyperlinkkleur"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Commentaar Hyperlink Bezocht Kleur"
 	},
 	"CommentImageThumbnails": {
 		"message": "Reageer op miniatuurafbeeldingen"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Verberg het Reddit-logo in de zoekbalk"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Berichten verbergen met 0 of negatief Karma"
 	},
 	"HideModerationButton": {
 		"message": "Verberg de knop “Moderatie”"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Pagina"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Vernieuw de pagina zodat de wijzigingen van kracht worden."
+	},
 	"PositionHorizontally": {
 		"message": "Horizontaal positioneren"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Vervang \"Find anything\" door \"Search Reddit\"."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Vervang YouTube-insluitingen door links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Berichten met YouTube-video's verbergen en in plaats daarvan een link naar het video tonen."
+	},
 	"ReplyNotifications": {
 		"message": "Antwoordmeldingen"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Formaat van lettertype wijzigen"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/populair, maak bericht, zoekresultaten en wiki-pagina's"
+		"message": "& r/popular, News, Explore, maak bericht, zoekresultaten en wiki-pagina's"
 	},
 	"ResizeLayout": {
 		"message": "Formaat van Feed / Post wijzigen"

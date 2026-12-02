@@ -144,7 +144,7 @@
 		"message": "Краще поле для коментарів"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Автоматично відображати опції форматування під час коментування, додайте швидку клавішу Ctrl/Cmd + Enter для надсилання коментарів та приховуючи панель інструментів для перемикання на редактор із розширеним форматуванням при встановленні Markdown-композитора за замовчуванням."
+		"message": "Автоматично відображати параметри форматування під час коментування та додавати комбінацію клавіш Ctrl/Cmd + Enter для надсилання коментарів."
 	},
 	"BionicBackgroundColour": {
 		"message": "Біонічний колір фону"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Колір"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Колір гіперпосилання коментаря"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Колір відвіданого гіперпосилання коментаря"
 	},
 	"CommentImageThumbnails": {
 		"message": "Ескізи зображень коментарів"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Приховати логотип Reddit у рядку пошуку"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Приховати публікації з нульовою або негативною кармою"
 	},
 	"HideModerationButton": {
 		"message": "Сховати кнопку «Модерація»"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Сторінка"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Щоб зміни набули чинності, оновіть сторінку."
+	},
 	"PositionHorizontally": {
 		"message": "Горизонтальне положення"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Замініть «Find anything» на «Search Reddit»"
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Замініть вставки YouTube на посилання"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Приховує вбудовані відео YouTube у публікаціях і замість цього показує посилання на відео."
+	},
 	"ReplyNotifications": {
 		"message": "Сповіщення про відповідь"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Змінити розмір шрифту"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Створити допис, Результати пошуку та сторінки вікі"
+		"message": "& r/popular, News, Explore, Створити допис, Результати пошуку та сторінки вікі"
 	},
 	"ResizeLayout": {
 		"message": "Змінити розмір каналу / публікацію"

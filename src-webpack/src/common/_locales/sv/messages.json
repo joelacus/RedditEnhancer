@@ -144,7 +144,7 @@
 		"message": "Bättre kommentarsfält"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Visa automatiskt formateringsalternativ när du kommenterar, lägg till genvägen Ctrl/Cmd + Enter för att skicka in kommentarer och dölj verktygsfältet för att växla till en rikt textredigerare när du ställer in Markdown-kompositorn som standard."
+		"message": "Visa formateringsalternativ automatiskt när du kommenterar och lägg till genvägen Ctrl/Cmd + Enter för att skicka kommentarer."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionisk bakgrundsfärg"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Färg"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentar Hyperlänk färg"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentar Hyperlänk Besökt färg"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommentera bildminiatyrer"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Dölja Reddit-logotypen i sökfältet"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Dölja inlägg med 0 eller negativt Karma"
 	},
 	"HideModerationButton": {
 		"message": "Dölj 'Måtta' knappen"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Sida"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Uppdatera sidan för att ändringarna ska träda i kraft."
+	},
 	"PositionHorizontally": {
 		"message": "Placera Horisontellt"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Ersätt \"Find anything\" med \"Search Reddit\"."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Ersätt YouTube-inbäddningar med länkar"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Döljer YouTube-video inlägg och visar istället en länk till videon."
+	},
 	"ReplyNotifications": {
 		"message": "Svaraviseringar"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Ändra storlek på teckensnitt"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/all, r/popular, Skapa inlägg, Sökresultat och Wiki-sidor"
+		"message": "& r/popular, News, Explore, Skapa inlägg, Sökresultat och Wiki-sidor"
 	},
 	"ResizeLayout": {
 		"message": "Ändra Storlek på Feed / Inlägg"

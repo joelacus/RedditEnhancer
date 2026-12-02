@@ -144,7 +144,7 @@
 		"message": "Besseres Kommentarbox"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Zeigen Sie beim Kommentieren automatisch Formatierungsoptionen an, fügen Sie Ctrl/Cmd + hinzu, um Shortcut einzugeben, um Kommentare einzureichen, und verbergen Sie die Symbolleiste zum Wechsel zum Rich-Text-Editor, wenn Sie den Markdown-Komponisten als Standardeinstellung festlegen."
+		"message": "Zeigen Sie beim Kommentieren automatisch Formatierungsoptionen an und fügen Sie die Tastenkombination Ctrl/Cmd + Enter zum Senden von Kommentaren hinzu."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionische Hintergrundfarbe"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Farbe"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentar-Hyperlink-Farbe"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentar Hyperlink besuchte Farbe"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommentarbild-Miniaturansichten"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Das Reddit-Logo in der Suchleiste ausblenden"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Beiträge mit 0 oder negativem Karma ausblenden"
 	},
 	"HideModerationButton": {
 		"message": "Ausblenden der „Moderation“ Schaltfläche"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Seite"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Bitte aktualisieren Sie die Seite, damit die Änderungen wirksam werden."
+	},
 	"PositionHorizontally": {
 		"message": "Horizontal positionieren"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Ersetzen Sie „Find anything“ durch „Search Reddit“."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Ersetzen Sie YouTube-Einbettungen durch Links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Versteckt YouTube-Video-Einbettungen in Beiträgen und zeigt stattdessen einen Link zum Video an."
+	},
 	"ReplyNotifications": {
 		"message": "Antwortbenachrichtigungen"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Schriftgröße ändern"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Beiträge, Suchergebnisse und Wiki-Seiten erstellen"
+		"message": "& r/popular, News, Explore, Beiträge, Suchergebnisse und Wiki-Seiten erstellen"
 	},
 	"ResizeLayout": {
 		"message": "Größe des Feeds/Beitrags ändern"

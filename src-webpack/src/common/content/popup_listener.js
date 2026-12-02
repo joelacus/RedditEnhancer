@@ -55,6 +55,10 @@ import {
 	themeBaseOpacity,
 	themeBlur,
 	themeCodeBlockColourCSS,
+	themeCommentHyperlinkColour,
+	themeCommentHyperlinkColourCSS,
+	themeCommentHyperlinkVisitedColour,
+	themeCommentHyperlinkVisitedColourCSS,
 	themeHeaderBackgroundColour,
 	themeHeaderBackgroundColourCSS,
 	themeHeaderTextColour,
@@ -141,6 +145,7 @@ import { classicOldUI } from './tweaks/style/classic_old_ui';
 import { multicolouredThreadLines } from './tweaks/style/multicoloured_threadlines';
 import { replacePostImagesWithLinks, replacePostImagesWithLinksHome, replacePostImagesWithLinksSubreddits } from './tweaks/media/replace_images_with_links';
 import { replacePostVideosWithLinks } from './tweaks/media/replace_videos_with_links';
+import { replaceYouTubeEmbedsWithLinks } from './tweaks/media/replace_youtube_embeds_with_links';
 import { compactPostLinkPreview } from './tweaks/media/compact_post_link_preview';
 import { usernameHoverPopupDelay } from './tweaks/productivity/username_hover_popup_delay';
 import { showUpvoteRatio } from './tweaks/productivity/show_upvote_ratio';
@@ -191,6 +196,7 @@ import { hideGamificationNotifications } from './tweaks/hide_elements/hide_gamif
 import { forceShowVoteButtons } from './tweaks/productivity/force_show_vote_buttons';
 import { userTaggingEnabled } from './tweaks/user_tagging/user_tagging';
 import { hideRepostButton } from './tweaks/hide_elements/hide_repost_button';
+import { hideLowKarmaPosts } from './tweaks/hide_elements/hide_low_karma_posts';
 import { hideBlockedUserComments } from './tweaks/block/block_comments_by_user';
 import { hideProfileAvatarBorder } from './tweaks/style/hide_profile_avatar_border';
 import { scaleProfileAvatar } from './tweaks/style/scale_profile_avatar';
@@ -366,6 +372,7 @@ const functionRegistry = {
 	replacePostImagesWithLinksHome,
 	replacePostImagesWithLinksSubreddits,
 	replacePostVideosWithLinks,
+	replaceYouTubeEmbedsWithLinks,
 	resizeMainContainerWidth,
 	rightSidePostThumbnails,
 	scalePostToFitImage,
@@ -404,6 +411,10 @@ const functionRegistry = {
 	themeBaseOpacity,
 	themeBlur,
 	themeCodeBlockColourCSS,
+	themeCommentHyperlinkColour,
+	themeCommentHyperlinkColourCSS,
+	themeCommentHyperlinkVisitedColour,
+	themeCommentHyperlinkVisitedColourCSS,
 	themeHeaderBackgroundColour,
 	themeHeaderBackgroundColourCSS,
 	themeHeaderTextColour,
@@ -490,6 +501,7 @@ const functionRegistry = {
 	hideGamificationNotifications,
 	forceShowVoteButtons,
 	hideRepostButton,
+	hideLowKarmaPosts,
 	hideProfileAvatarBorder,
 	scaleProfileAvatar,
 	autoExpandCompactPosts,

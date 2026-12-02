@@ -1,6 +1,6 @@
 {
 	"name": "reddit_enhancer_webpack",
-	"version": "3.7.0",
+	"version": "3.8.0",
 	"description": "",
 	"scripts": {
 		"build-c": "NODE_ENV=production webpack --config ./webpack-chrome.conf.js",
@@ -30,7 +30,7 @@
 		"fuse.js": "^7.0.0",
 		"i18next": "^27.1.1",
 		"i18next-http-backend": "^4.0.0",
-		"npm": "^12.0.1",
+		"npm": "^12.2.3",
 		"pako": "^3.0.2",
 		"semver": "^7.6.3",
 		"sortablejs": "^1.15.6"

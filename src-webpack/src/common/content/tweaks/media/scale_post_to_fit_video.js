@@ -40,47 +40,7 @@ function enableScalePostToFitVideoRV3() {
 										max-height: var(--re-max-video-post-height, fit-content) !important;
 										max-width: var(--re-limit-video-width, 100%) !important;
 										margin: 0 auto;
-									}
-									
-									/* LEGACY
-									shreddit-aspect-ratio:has(shreddit-player-2) {
-										min-height: fit-content !important;
-										padding: 0 !important;
-									}
-									shreddit-aspect-ratio:has(shreddit-player-2) shreddit-media-lightbox-listener {
-										display: block !important;
-										height: fit-content !important;
-									}
-									shreddit-aspect-ratio:has(shreddit-player-2) div:has(>img) {
-										height: fit-content !important;
-									}
-									[slot="post-media-container"] shreddit-player-2 {
-										display: flex;
-										justify-content: center;
-										max-height: fit-content !important;
-										overflow-y: auto !important;
-										max-width: var(--re-limit-video-width, 100%) !important;
-										margin: 0 auto;
-									}
-									[slot="post-media-container"] shreddit-player-2 {
-										overflow: hidden !important;
-									}
-									[slot="post-media-container"] shreddit-player-2 {
-										max-height: var(--re-max-video-post-height, fit-content) !important;
-									}
-									shreddit-player-2::part(video) {
-										min-width: 100%;
-										min-height: 100%;
-										width: auto;
-										height: auto;
-									}
-									shreddit-blurred-container [slot="blurred"] {
-										max-height: var(--re-max-image-post-height) !important;
-									}
-									shreddit-post [slot="expando"] > [class="max-h-[540px]"] {
-										max-height: fit-content !important;
-   										aspect-ratio: unset !important;
-									}*/`;
+									}`;
 		document.head.insertBefore(styleElement, document.head.firstChild);
 	}
 	// Replace all instances of <shreddit-aspect-ratio> with <div>

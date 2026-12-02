@@ -144,7 +144,7 @@
 		"message": "Bedre kommentarfelt"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Vis automatisk formateringsalternativer når du kommenterer, legg til snarveien Ctrl/Cmd + Enter for å sende kommentarer og skjule verktøylinjen for å bytte til riktig tekstredigerer når du setter Markdown-kompositoren som standard."
+		"message": "Vis formateringsalternativer automatisk når du kommenterer og legg til Ctrl/Cmd + Enter-snarveien for å sende inn kommentarer."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionic bakgrunnsfarge"
@@ -316,6 +316,12 @@
 	},
 	"Colour": {
 		"message": "Farge"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentar Hyperlink Color"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentar Hyperlink besøkt farge"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommenter bildeminiatyrbilder"
@@ -703,6 +709,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Skjul Reddit-logoet i søkefeltet"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Skjul innlegg med 0 eller negativt Karma"
 	},
 	"HideModerationButton": {
 		"message": "Skjul 'Moderasjon' knappen"
@@ -1094,6 +1103,9 @@
 	"Page": {
 		"message": "Side"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Oppdater siden for at endringene skal tre i kraft."
+	},
 	"PositionHorizontally": {
 		"message": "Plasser Horisontalt"
 	},
@@ -1229,6 +1241,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Erstatt \"Find anything\" med \"Search Reddit\"."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Erstatt YouTube-innbygginger med koblinger"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Döljer YouTube-videoer i innlegga og viser stedet en lenke til videoen."
+	},
 	"ReplyNotifications": {
 		"message": "Svarvarsler"
 	},
@@ -1245,7 +1263,7 @@
 		"message": "Endre størrelse på skrift"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/all, r/popular, Opprett innlegg, søkeresultater og Wiki-sider og Wiki-sider"
+		"message": "& r/popular, News, Explore, Opprett innlegg, søkeresultater og Wiki-sider og Wiki-sider"
 	},
 	"ResizeLayout": {
 		"message": "Endre Størrelse på Feed / Innlegg"

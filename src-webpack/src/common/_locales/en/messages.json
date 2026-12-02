@@ -1,6 +1,6 @@
 {
 	"extensionVersion": {
-		"message": "3.7.0"
+		"message": "3.8.0"
 	},
 	"extensionName": {
 		"message": "Reddit Enhancer"
@@ -147,7 +147,7 @@
 		"message": "Better Comment Box"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automatically show formatting options when commenting, add Ctrl/Cmd + Enter shortcut to submit comments, and hide the toolbar for switching to rich-text editor when setting Markdown composer as default."
+		"message": "Automatically show formatting options when commenting and add the Ctrl/Cmd + Enter shortcut to submit comments."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionic Background Colour"
@@ -319,6 +319,12 @@
 	},
 	"Colour": {
 		"message": "Colour"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Comment Hyperlink Colour"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Comment Hyperlink Visited Colour"
 	},
 	"CommentImageThumbnails": {
 		"message": "Comment Image Hyperlink Thumbnails"
@@ -706,6 +712,9 @@
 	},
 	"HideLogoInTheSearchBar": {
 		"message": "Hide the Reddit logo in the Search Bar"
+	},
+	"HideLowKarmaPosts": {
+		"message": "Hide Posts With 0 Or Negative Karma"
 	},
 	"HideModerationButton": {
 		"message": "Hide the \"Moderation\" Button"
@@ -1097,6 +1106,9 @@
 	"Page": {
 		"message": "Page"
 	},
+	"PleaseRefreshThePage": {
+		"message": "Please refresh the page for the changes to take effect."
+	},
 	"PositionHorizontally": {
 		"message": "Position Horizontally"
 	},
@@ -1232,6 +1244,12 @@
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Replace \"Find anything\" with \"Search Reddit\"."
 	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Replace YouTube Embeds with Links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Hides YouTube video embeds in posts and shows a link to the video instead."
+	},
 	"ReplyNotifications": {
 		"message": "Reply Notifications"
 	},
@@ -1248,7 +1266,7 @@
 		"message": "Resize Font"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Create Post, Search Results, and Wiki pages"
+		"message": "& r/popular, News, Explore, Create Post, Search Results, and Wiki pages"
 	},
 	"ResizeLayout": {
 		"message": "Resize Feed / Post"

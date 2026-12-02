@@ -3,26 +3,22 @@
  *
  * @name showPostFlair
  *
- * Attempt to attach post flairs to posts in frontpage, popular and multireddit feeds, which are omitted by default.
- * RE actively scans the feed with an observer to search for post IDs, then sends GET requests with those post IDs to
- * Reddit's public APIs, and parse the resulting JSON data to extract flair information.
- *
- * If something goes wrong, the entire process is halted and RE should display a banner message. Likely happens when the
- * IP address and/or browser user-agent is blocked from API access (`403 Forbidden`).
- *
- * NOTE: Reddit doesn't support CORS in its responses and `Access-Control-Allow-Origin` is not set in the header. On Chrome
- * and Chromium-based browsers which enforce CORS by default, API requests would fail if user is browsing from subdomains
- * of reddit.com, such as sh.reddit.com. RE tries to work around this by explicitly setting 'no-cors' in the request to
- * bypass CORS, however this means that if it fails, we have no way of knowing why it failed. Oh well.
+ * Attach post flairs to posts on feeds where Reddit omits them, such as the home, popular and news feeds.
+ * RE scans the feed for post IDs, then requests the post JSON for each one and renders the flair using
+ * Reddit's native flair markup. Posts whose flair is already shown by Reddit are skipped.
  *
  * Compatibility: RV3 (New New UI) (2023-)
  */
 
-import { showBannerMessage } from '../../banner_message';
 import { registerMutationCallback } from '../../observer_manager';
 
-// Flag to halt the process and prevent multiple error messages when an error occur
-let e = false;
+// Flag to halt fetching for the current page, avoided repeated requests when Reddit blocks or rate-limits them
+let halted = false;
+
+// Cache extracted flair data by post ID, and de-duplicate requests for the same post
+const flairCache = new Map();
+const pendingFetches = new Map();
+const CACHE_LIMIT = 500;
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -36,17 +32,19 @@ export function loadShowPostFlair() {
 let observerCleanup = null;
 
 // ─── Enable/Disable The Feature ─────────────────────────────────────────────
-// NOTE: adding flairs to search results leads to 429s, so restrain from doing that for now
-export function showPostFlair(value) {
-	const routeName = document.querySelector('shreddit-app')?.getAttribute('routename');
-	const feedRoutes = ['frontpage', 'popular', 'custom_feed'];
 
-	if (redditVersion === 'newnew' && value && feedRoutes.includes(routeName)) {
+export function showPostFlair(value) {
+	if (redditVersion === 'newnew' && value) {
+		halted = false;
+
+		// Attach flairs to posts that are already on the page
 		document.querySelectorAll('shreddit-post').forEach(attachFlair);
+
 		// Register with centralised observer manager
 		// Clean up any existing observer first
 		if (observerCleanup) {
 			observerCleanup();
+			observerCleanup = null;
 		}
 		const feed = document.querySelector('shreddit-feed');
 		if (feed) {
@@ -55,12 +53,14 @@ export function showPostFlair(value) {
 				(mutations) => {
 					mutations.forEach((mutation) => {
 						mutation.addedNodes.forEach((addedNode) => {
-							if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-								setTimeout(() => {
-									const post = addedNode.querySelector('shreddit-post');
-									if (post) attachFlair(post);
-								}, 1000);
-							}
+							if (addedNode.nodeType !== 1) return;
+							const posts = [];
+							if (addedNode.matches('shreddit-post')) posts.push(addedNode);
+							addedNode.querySelectorAll('shreddit-post').forEach((post) => posts.push(post));
+							if (posts.length === 0) return;
+							setTimeout(() => {
+								posts.forEach(attachFlair);
+							}, 1000);
 						});
 					});
 				},
@@ -74,107 +74,154 @@ export function showPostFlair(value) {
 			observerCleanup();
 			observerCleanup = null;
 		}
-		document.querySelectorAll('shreddit-post .re-post-flair').forEach((flair) => flair.remove());
+		document.querySelectorAll('.re-post-flair').forEach((flair) => flair.remove());
 	}
 }
 
 // Attach post flair to post header
 async function attachFlair(post) {
-	if (e || post.querySelector('shreddit-post-flair > .re-post-flair')) return;
+	if (halted) return;
+
+	const container = post.querySelector('shreddit-post-flair');
+	if (!container) return;
+	// Skip posts that already show a flair, either Reddit's own or ours.
+	if (container.querySelector('.re-post-flair')) return;
+	if (container.textContent.trim() || container.querySelector('img')) return;
+
 	const postID = post.getAttribute('id');
-	const postSub = post.getAttribute('subreddit-prefixed-name');
-	let postData;
+	if (!postID) return;
 
+	let flair;
 	try {
-		postData = (
-			await BROWSER_API.runtime.sendMessage({
-				actions: [
-					{
-						action: 'fetchData',
-						url: `https://www.reddit.com/api/info.json?id=${postID}`,
-					},
-				],
-			})
-		).data;
-	} catch (error) {
-		console.log(error);
-		showBannerMessage('error', error.error || error);
-		e = true; // Set the error flag to true to prevent further attempts
-	}
-
-	if (!postData || !postData.children || !postData.children[0]) return;
-
-	const flair = postData.children[0].data.link_flair_richtext || [];
-	// Reddit seems to sometimes not put flairs in the array if they're not formatted?
-	if (flair.length === 0 && postData.children[0].data.link_flair_text) {
-		flair.push({ e: 'text', t: postData.children[0].data.link_flair_text });
-	}
-
-	// Reddit API returns post flairs in an array. shreddit-post-flair should not be added to posts with no flairs, causing really weird paddings
-	if ((flair && flair.length > 0) || postData.children[0].data.link_flair_text) {
-		const flairTextColour = postData.children[0].data.link_flair_text_color;
-		const flairBgColour = postData.children[0].data.link_flair_background_color;
-		const flairName = postData.children[0].data.link_flair_text;
-
-		// Build <a>
-		let a = document.createElement('a');
-		a.classList.add('re-post-flair');
-
-		// Build <span>
-		let span = Object.assign(document.createElement('span'), {
-			className: 'bg-tone-4 inline-block truncate max-w-full text-12 font-normal align-text-bottom box-border px-[6px] ' + 'rounded-[20px] leading-4 text-secondary relative top-[-0.25rem] xs:top-[-2px] my-2xs xs:mb-sm py-0',
-			style: `background-color: ${flairBgColour}; display: inline-flex; grid-gap: 4px;`,
-		});
-		if (flairBgColour && flairBgColour !== 'transparent') {
-			if (flairTextColour === 'light') {
-				span.classList.replace('text-secondary', 'text-global-white');
-			} else if (flairTextColour === 'dark') {
-				span.classList.replace('text-secondary', 'text-global-black');
-			}
+		if (flairCache.has(postID)) {
+			flair = flairCache.get(postID);
 		} else {
-			span.classList.add('border-solid', 'border', 'border-neutral-border-weak');
-		}
-
-		// Append each flair to <span>
-		for (let f = 0; f < flair.length; f++) {
-			if (flair[f].e === 'text') {
-				const flairText = new DOMParser().parseFromString(flair[f].t, 'text/html').body.textContent || flair[f].t;
-				const url = '/' + postSub + '/?f=flair_name%3A%22' + flairName + '%22';
-				a.href = url;
-				span.append(flairText);
-			} else if (flair[f].e === 'emoji') {
-				const flairEmoji = flair[f].a;
-				const flairEmojiURL = flair[f].u;
-				const img = buildEmojiElement(flairEmoji, flairEmojiURL);
-				span.append(img);
+			if (!pendingFetches.has(postID)) {
+				pendingFetches.set(
+					postID,
+					fetchFlairData(postID).finally(() => pendingFetches.delete(postID)),
+				);
 			}
+			flair = await pendingFetches.get(postID);
+			cacheFlair(postID, flair);
 		}
-
-		// Append flair to post
-		const container = post.querySelector('shreddit-post-flair');
-		a.append(span);
-		container.appendChild(a);
+	} catch (error) {
+		// Stop for this page instead of requesting every post after a block or rate limit.
+		if (!halted) {
+			halted = true;
+			console.warn('[RedditEnhancer] Show Post Flair: could not fetch post flair.', error);
+		}
+		return;
 	}
 
-	function buildEmojiElement(flairEmoji, flairEmojiURL) {
-		const faceplate_img = Object.assign(document.createElement('faceplate-img'), {
-			className: 'flair-image',
-			loading: 'lazy',
-			width: '16',
-			height: '16',
-			src: flairEmojiURL,
-			alt: 'emoji' + flairEmoji,
-		});
-		const div = Object.assign(document.createElement('div'), {
-			className: 'loaded',
-			style: 'width:16px; height:16px;',
-		});
-		const img = Object.assign(document.createElement('img'), {
-			src: flairEmojiURL,
-			alt: 'emoji' + flairEmoji,
-		});
-		div.append(img);
-		faceplate_img.append(div);
-		return faceplate_img;
+	if (!flair) return;
+
+	// Reddit may have rendered the native flair while the request was in flight.
+	if (container.querySelector('.re-post-flair') || container.textContent.trim() || container.querySelector('img')) return;
+
+	appendFlair(post, container, flair);
+}
+
+// Cache only the small set of flair fields, not the whole post payload
+function cacheFlair(postID, flair) {
+	if (flairCache.size >= CACHE_LIMIT) {
+		flairCache.delete(flairCache.keys().next().value);
 	}
+	flairCache.set(postID, flair ?? null);
+}
+
+// Fetch the post JSON and extract its flair fields
+async function fetchFlairData(postID) {
+	const id = postID.replace(/^t3_/, '');
+	const path = `/comments/${id}.json?limit=1&raw_json=1`;
+
+	// On www.reddit.com, fetch from the page itself so the request carries the user's Reddit cookies.
+	if (location.hostname === 'www.reddit.com') {
+		const response = await fetch(path, { credentials: 'include' });
+		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		const json = await response.json();
+		return extractFlair(json?.[0]?.data?.children?.[0]?.data);
+	}
+
+	// Other Reddit hosts (e.g. sh.reddit.com) proxy through the background script.
+	const response = await BROWSER_API.runtime.sendMessage({
+		actions: [
+			{
+				action: 'fetchData',
+				url: `https://www.reddit.com${path}`,
+			},
+		],
+	});
+	if (!response || response.error) throw new Error(response?.error || 'No data returned');
+	return extractFlair(response?.[0]?.data?.children?.[0]?.data);
+}
+
+function extractFlair(data) {
+	if (!data) return null;
+	const rich = data.link_flair_richtext || [];
+	const text = data.link_flair_text || '';
+	if (!text && rich.length === 0) return null;
+	return {
+		text,
+		rich,
+		bg: data.link_flair_background_color || '',
+		textColour: data.link_flair_text_color || '',
+		subreddit: data.subreddit_name_prefixed || '',
+	};
+}
+
+// Build and append the flair using Reddit's native markup
+function appendFlair(post, container, flair) {
+	const subreddit = flair.subreddit || post.getAttribute('subreddit-prefixed-name') || '';
+	const name = flair.text;
+
+	const a = document.createElement('a');
+	a.classList.add('re-post-flair', 'no-decoration');
+	if (subreddit && name) {
+		a.href = `/${subreddit}/?f=flair_name%3A%22${encodeURIComponent(name)}%22`;
+	}
+
+	const span = document.createElement('span');
+	span.className = 'bg-tone-4 inline-block truncate max-w-full text-12 font-normal align-text-bottom box-border px-[6px] rounded-5 leading-4 text-secondary relative top-[-0.25rem] xs:top-[-2px] my-2xs xs:mb-sm py-0';
+	if (flair.bg && flair.bg !== 'transparent') {
+		span.style.backgroundColor = flair.bg;
+		if (flair.textColour === 'light') {
+			span.classList.replace('text-secondary', 'text-global-white');
+		} else if (flair.textColour === 'dark') {
+			span.classList.replace('text-secondary', 'text-global-black');
+		}
+	} else {
+		span.classList.add('border-solid', 'border', 'border-neutral-border-weak');
+	}
+
+	const content = document.createElement('div');
+	content.className = 'flair-content [&_.flair-image]:align-bottom max-w-full overflow-hidden whitespace-nowrap text-ellipsis';
+	content.dir = 'auto';
+	content.setAttribute('aria-label', `Flair: ${name}`);
+
+	const inner = document.createElement('div');
+	inner.className = 'max-w-full overflow-hidden whitespace-nowrap text-ellipsis [--emote-size:20px]';
+	inner.dir = 'auto';
+
+	const parts = flair.rich.length > 0 ? flair.rich : [{ e: 'text', t: name }];
+	for (const part of parts) {
+		if (part.e === 'text') {
+			const text = new DOMParser().parseFromString(part.t, 'text/html').body.textContent || part.t;
+			inner.append(text);
+		} else if (part.e === 'emoji') {
+			const img = document.createElement('img');
+			img.className = 'flair-image inline-block mb-0 object-contain';
+			img.loading = 'lazy';
+			img.width = 16;
+			img.height = 16;
+			img.src = part.u;
+			img.alt = 'emoji' + part.a;
+			inner.append(img);
+		}
+	}
+
+	content.append(inner);
+	span.append(content);
+	a.append(span);
+	container.append(a);
 }
