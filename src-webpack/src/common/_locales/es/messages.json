@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Agregar etiqueta de usuario"
 	},
+	"Advanced": {
+		"message": "Avanzado"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Mostrar siempre las opciones de comentario"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Cómprame un café"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Omitir el muro de inicio de sesión de Reddit antiguo (experimental)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Carga Reddit antiguo sin iniciar sesión enviando un user-agent de rastreador. Es experimental, puede dejar de funcionar y Reddit puede considerarlo un incumplimiento de su Acuerdo de Usuario. Úsalo bajo tu responsabilidad."
 	},
 	"Cancel": {
 		"message": "Cancelar"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Vieja / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "El bypass del muro de inicio de sesión se desactivó porque has iniciado sesión."
+	},
+	"OldRedditLoginWallError": {
+		"message": "No se pudo activar la omisión. Inténtalo de nuevo."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Puedes seguir navegando por Reddit antiguo sin iniciar sesión o continuar con la nueva interfaz de Reddit."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Abrir sin iniciar sesión"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit ahora requiere una cuenta para Reddit antiguo"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Ir a reddit.com"
 	},
 	"OldUI": {
 		"message": "Vieja"

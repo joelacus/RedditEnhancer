@@ -41,6 +41,9 @@
 	"AddUserTag": {
 		"message": "Add User Tag"
 	},
+	"Advanced": {
+		"message": "Advanced"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Always Show Comment Options"
 	},
@@ -268,6 +271,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Buy Me A Coffee"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Bypass Old Reddit Login Wall (Experimental)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Loads old Reddit while logged out by sending a crawler user-agent. This is experimental, may stop working, and Reddit may consider it a breach of its User Agreement. Use at your own risk."
 	},
 	"Cancel": {
 		"message": "Cancel"
@@ -1066,6 +1075,24 @@
 	},
 	"Old": {
 		"message": "Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "The login wall bypass was turned off because you are logged in."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Could not enable the bypass. Please try again."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "You can keep browsing old Reddit without logging in, or continue on the new Reddit UI."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Open without logging in"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit now requires an account for old Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Go to reddit.com"
 	},
 	"OldUI": {
 		"message": "Old UI"

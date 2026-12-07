@@ -40,5 +40,16 @@
 			"regexFilter": "^https://www\\.reddit\\.com/u(ser)?/[0-9A-Za-z_-]*($|\\?|/($|\\?|submitted|comments|saved|hidden|upvoted|downvoted))",
 			"resourceTypes": ["main_frame"]
 		}
+	},
+	{
+		"id": 10,
+		"priority": 20,
+		"action": {
+			"type": "allow"
+		},
+		"condition": {
+			"regexFilter": "^https://(www|old|new|sh)\\.reddit\\.com/.*[?&]re_v3=1(&|$)",
+			"resourceTypes": ["main_frame"]
+		}
 	}
 ]

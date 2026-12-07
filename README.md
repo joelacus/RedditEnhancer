@@ -316,6 +316,8 @@ Build for Chromium based browsers:
 - development: `npm run build-dev-c`
 - production: `npm run build-c`
 
+[Optional login wall bypass build](https://github.com/joelacus/RedditEnhancer/wiki/Wall-Bypass-Build)
+
 # Privacy Policy
 Reddit Enhancer is a browser extension that provides tweaks and features for reddit.com. It is in no way officially endorsed or affiliated with Reddit in any way. 
 

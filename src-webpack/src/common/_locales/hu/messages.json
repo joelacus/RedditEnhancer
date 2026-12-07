@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Felhasználó címkéj hozzáadása"
 	},
+	"Advanced": {
+		"message": "Speciális"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Állandó megjelenítés a hozzászólási opciók"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Vegyél nekem egy kávét"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Régi Reddit bejelentkezési falának megkerülése (kísérleti)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Bejelentkezés nélkül tölti be a régi Redditet egy crawlert használó user-agent elküldésével. Ez kísérleti, előfordulhat, hogy megszűnik, és a Reddit a felhasználási szerződés megszegésének tekintheti. Használat saját felelősségre."
 	},
 	"Cancel": {
 		"message": "Mégsem"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Régi / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "A bejelentkezési fal megkerülése kikapcsolásra került, mert be vagy jelentkezve."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Nem sikerült engedélyezni a megkerülést. Próbálja újra."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Tovább böngészhet a régi Redditen bejelentkezés nélkül, vagy folytathatja az új Reddit felületen."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Megnyitás bejelentkezés nélkül"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "A Reddit most már fiókot kér a régi Reddithez"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Ugrás a reddit.com-ra"
 	},
 	"OldUI": {
 		"message": "Régi UI"

@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Přidat tag uživatele"
 	},
+	"Advanced": {
+		"message": "Pokročilé"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Vždy zobrazit možnosti komentáře"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Kup mi kávu"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Obejít přihlašovací zeď starého Redditu (experimentální)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Načte starý Reddit i bez přihlášení pomocí user-agenta prohledávače. Je to experimentální, může přestat fungovat a Reddit to může považovat za porušení uživatelské smlouvy. Používejte na vlastní riziko."
 	},
 	"Cancel": {
 		"message": "Zrušit"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Starý / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Obcházení přihlašovací zdi bylo vypnuto, protože jste přihlášeni."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Obejití se nepodařilo zapnout. Zkuste to prosím znovu."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Můžete dál procházet starý Reddit bez přihlášení, nebo pokračovat v novém rozhraní Redditu."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Otevřít bez přihlášení"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit nyní vyžaduje účet pro starý Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Přejít na reddit.com"
 	},
 	"OldUI": {
 		"message": "Staré"

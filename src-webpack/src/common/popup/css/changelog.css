@@ -66,8 +66,12 @@
 #new-update {
 	font-weight: bold;
 	color: red;
-	margin-left: 4px;
+	margin-right: 4px;
 	cursor: pointer;
+}
+
+#popup #dev-build {
+	margin-left: 4px;
 }
 
 #new-update-message {

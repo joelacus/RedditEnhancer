@@ -297,3 +297,8 @@ if (document.querySelector('body#popup')) {
 		BROWSER_API.runtime.sendMessage({ openOptionsPage: true });
 	});
 }
+
+// Optional wall-bypass build: inject its Settings > Advanced section.
+if (INCLUDE_WALL_BYPASS) {
+	require('../wall_bypass/settings_ui').injectWallBypassSettings();
+}

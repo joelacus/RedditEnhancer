@@ -539,7 +539,13 @@ function toAbsoluteImageUrl(value, baseUrl) {
 }
 
 function decodeHtmlEntities(value) {
-	return value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x2F;/gi, '/').replace(/&#47;/g, '/').replace(/&#x3A;/gi, ':').replace(/&#58;/g, ':');
+	return value
+		.replace(/&amp;/g, '&')
+		.replace(/&quot;/g, '"')
+		.replace(/&#x2F;/gi, '/')
+		.replace(/&#47;/g, '/')
+		.replace(/&#x3A;/gi, ':')
+		.replace(/&#58;/g, ':');
 }
 
 /* ===== Rules ===== */
@@ -565,6 +571,31 @@ function queueRulesetUpdate(updateFn) {
 	return rulesetQueue;
 }
 
+const SHIPPED_RULESETS = ['image_ruleset', 'rv1_ruleset', 'rv3_ruleset', 'rv1_www_ruleset'];
+if (INCLUDE_WALL_BYPASS) {
+	SHIPPED_RULESETS.push('rv1_ua_ruleset');
+}
+
+function filterRulesetIds(ids) {
+	return (Array.isArray(ids) ? ids : []).filter((id) => SHIPPED_RULESETS.includes(id));
+}
+
+async function getStoredRulesetState() {
+	const { enableRulesetIds: enable = [], disableRulesetIds: disable = [] } = await BROWSER_API.storage.sync.get(['enableRulesetIds', 'disableRulesetIds']);
+	return { enable: filterRulesetIds(enable), disable: filterRulesetIds(disable) };
+}
+
+// Drop stored ids this build does not ship, so switching between builds in the same extension directory cannot break the ruleset queue.
+BROWSER_API.storage.sync.get(['enableRulesetIds', 'disableRulesetIds'], function (result) {
+	const storedEnable = Array.isArray(result.enableRulesetIds) ? result.enableRulesetIds : [];
+	const storedDisable = Array.isArray(result.disableRulesetIds) ? result.disableRulesetIds : [];
+	const enable = filterRulesetIds(storedEnable);
+	const disable = filterRulesetIds(storedDisable);
+	if (enable.length !== storedEnable.length || disable.length !== storedDisable.length) {
+		BROWSER_API.storage.sync.set({ enableRulesetIds: enable, disableRulesetIds: disable });
+	}
+});
+
 /* ===== Just Open The Image ===== */
 
 // Load Saved Value
@@ -581,7 +612,7 @@ BROWSER_API.storage.sync.get(['justOpenTheImage'], function (result) {
 function disableJustOpenTheImage() {
 	return queueRulesetUpdate(async () => {
 		// Read current state from storage (source of truth)
-		const { enableRulesetIds: enable = [], disableRulesetIds: disable = [] } = await BROWSER_API.storage.sync.get(['enableRulesetIds', 'disableRulesetIds']);
+		const { enable, disable } = await getStoredRulesetState();
 
 		// Compute new state: remove from enable, add to disable (avoiding duplicates)
 		const newEnable = enable.filter((id) => id !== 'image_ruleset');
@@ -604,7 +635,7 @@ function disableJustOpenTheImage() {
 function enableJustOpenTheImage() {
 	return queueRulesetUpdate(async () => {
 		// Read current state from storage (source of truth)
-		const { enableRulesetIds: enable = [], disableRulesetIds: disable = [] } = await BROWSER_API.storage.sync.get(['enableRulesetIds', 'disableRulesetIds']);
+		const { enable, disable } = await getStoredRulesetState();
 
 		// Compute new state: add to enable, remove from disable (avoiding duplicates)
 		const newDisable = disable.filter((id) => id !== 'image_ruleset');
@@ -620,6 +651,16 @@ function enableJustOpenTheImage() {
 	});
 }
 
+/* ===== Bypass Old Reddit Login Wall (optional build) ===== */
+
+if (INCLUDE_WALL_BYPASS) {
+	require('./wall_bypass/background_bypass').initWallBypass({
+		queueRulesetUpdate,
+		getStoredRulesetState,
+		timestamp,
+	});
+}
+
 /* ===== Redirect To Preferred UI ===== */
 
 // Load Saved Value
@@ -632,12 +673,13 @@ BROWSER_API.runtime.onStartup.addListener(() => {
 /**
  * Updates the redirect ruleset based on user preference (old/latest/old_www).
  * Uses the queue to ensure atomic read-modify-write and prevent race conditions.
- * Preserves the image_ruleset state if it was previously enabled/disabled.
+ * Preserves the image ruleset and any optional ruleset state if they were
+ * previously enabled/disabled.
  * @param {string} version - 'old', 'latest', 'old_www', 'off', or legacy 'newnew'
  */
 function updateRedirectRuleset(version) {
 	return queueRulesetUpdate(async () => {
-		const { enableRulesetIds: currentEnable = [], disableRulesetIds: currentDisable = [] } = await BROWSER_API.storage.sync.get(['enableRulesetIds', 'disableRulesetIds']);
+		const { enable: currentEnable, disable: currentDisable } = await getStoredRulesetState();
 
 		const normalisedVersion = version === 'newnew' ? 'latest' : version;
 
@@ -670,6 +712,14 @@ function updateRedirectRuleset(version) {
 		}
 		if (currentDisable.includes('image_ruleset') && !newDisable.includes('image_ruleset')) {
 			newDisable.push('image_ruleset');
+		}
+		if (INCLUDE_WALL_BYPASS) {
+			if (currentEnable.includes('rv1_ua_ruleset') && !newEnable.includes('rv1_ua_ruleset')) {
+				newEnable.push('rv1_ua_ruleset');
+			}
+			if (currentDisable.includes('rv1_ua_ruleset') && !newDisable.includes('rv1_ua_ruleset')) {
+				newDisable.push('rv1_ua_ruleset');
+			}
 		}
 
 		await BROWSER_API.storage.sync.set({ enableRulesetIds: newEnable, disableRulesetIds: newDisable });

@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Dodaj etykietę użytkownika"
 	},
+	"Advanced": {
+		"message": "Zaawansowane"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Zawsze wyświetlaj opcje komentarza"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Kup mi kawę"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Obejdź ścianę logowania starego Reddita (eksperymentalne)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Ładuje starego Reddita bez logowania, wysyłając user-agent indeksującego. Funkcja jest eksperymentalna, może przestać działać, a Reddit może uznać to za naruszenie Umowy użytkownika. Używaj na własne ryzyko."
 	},
 	"Cancel": {
 		"message": "Anuluj"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Stary / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Obejście ściany logowania zostało wyłączone, ponieważ jesteś zalogowany."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Nie udało się włączyć obejścia. Spróbuj ponownie."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Możesz dalej przeglądać starego Reddita bez logowania lub przejść do nowego interfejsu Reddita."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Otwórz bez logowania"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit wymaga teraz konta dla starego Reddita"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Przejdź do reddit.com"
 	},
 	"OldUI": {
 		"message": "Stary"

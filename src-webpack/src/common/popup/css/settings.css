@@ -114,6 +114,13 @@
 	grid-gap: 8px;
 	margin-top: 2px;
 }
+.settings-advanced {
+	display: flex;
+	flex-direction: column;
+	grid-gap: 6px;
+	margin-top: 2px;
+	width: 100%;
+}
 
 /* Language Select */
 #select-lang {

@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Додати тег користувача"
 	},
+	"Advanced": {
+		"message": "Додатково"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Завжди показувати параметри коментарів"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Купи мені каву"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Обійти стіну входу старого Reddit (експериментально)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Завантажує старий Reddit без входу, надсилаючи user-agent сканера. Це експериментально, може перестати працювати, і Reddit може вважати це порушенням Угоди користувача. Використовуйте на власний ризик."
 	},
 	"Cancel": {
 		"message": "Скасувати"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Старий / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Обхід стіни входу вимкнено, оскільки ви ввійшли в систему."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Не вдалося ввімкнути обхід. Спробуйте ще раз."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Ви можете й далі переглядати старий Reddit без входу або перейти до нового інтерфейсу Reddit."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Відкрити без входу"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit тепер вимагає обліковий запис для старого Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Перейти на reddit.com"
 	},
 	"OldUI": {
 		"message": "Старий"

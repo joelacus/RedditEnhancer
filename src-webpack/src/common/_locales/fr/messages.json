@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Ajouter une étiquette utilisateur"
 	},
+	"Advanced": {
+		"message": "Avancé"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Afficher toujours les options de commentaire"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Achetez-moi un café"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Contourner le mur de connexion de l'ancien Reddit (expérimental)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Charge l'ancien Reddit sans connexion en envoyant un user-agent de robot d'indexation. C'est expérimental, peut cesser de fonctionner et Reddit peut le considérer comme une violation de son Accord utilisateur. À utiliser à vos risques et périls."
 	},
 	"Cancel": {
 		"message": "Annuler"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Ancien / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Le contournement du mur de connexion a été désactivé car vous êtes connecté."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Impossible d'activer le contournement. Veuillez réessayer."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Vous pouvez continuer à parcourir l'ancien Reddit sans vous connecter ou passer à la nouvelle interface de Reddit."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Ouvrir sans se connecter"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit exige désormais un compte pour l'ancien Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Aller sur reddit.com"
 	},
 	"OldUI": {
 		"message": "Ancien"

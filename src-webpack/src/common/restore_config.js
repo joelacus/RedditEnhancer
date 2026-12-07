@@ -189,6 +189,10 @@ document.querySelector('#restore-backup').addEventListener('click', function () 
 // Restore Backup
 async function restoreBackup(json) {
 	var validKeys = [];
+	const conditionalValidKeys = [];
+	if (INCLUDE_WALL_BYPASS) {
+		conditionalValidKeys.push('bypassOldRedditLoginWall');
+	}
 	for (var key in json) {
 		if (
 			[
@@ -512,7 +516,8 @@ async function restoreBackup(json) {
 				//'dragImageToResize',
 				//'dragImageToResizeInitialSize',
 				//'limitInfinityScroll',
-			].includes(key)
+			].includes(key) ||
+			conditionalValidKeys.includes(key)
 		) {
 			validKeys.push(key);
 		}

@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Legg til brukeretikett"
 	},
+	"Advanced": {
+		"message": "Avansert"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Vis alltid kommentarfeltalternativer"
 	},
@@ -265,6 +268,12 @@
 	},
 	"BuyMeACoffee": {
 		"message": "Kjøp meg en kaffe"
+	},
+	"BypassOldRedditLoginWall": {
+		"message": "Omgå påloggingsveggen på gamle Reddit (eksperimentell)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Laster gamle Reddit uten innlogging ved å sende en crawler-user-agent. Dette er eksperimentelt, kan slutte å fungere, og Reddit kan betrakte det som brudd på brukeravtalen. Bruk på egen risiko."
 	},
 	"Cancel": {
 		"message": "Avbryt"
@@ -1063,6 +1072,24 @@
 	},
 	"Old": {
 		"message": "Gammel / Old"
+	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Omkjøringen av påloggingsmuren ble slått av fordi du er logget inn."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Kunne ikke aktivere omgåelsen. Prøv igjen."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Du kan fortsette å bla gjennom gamle Reddit uten å logge inn, eller gå videre til det nye Reddit-grensesnittet."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Åpne uten innlogging"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit krever nå en konto for gamle Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Gå til reddit.com"
 	},
 	"OldUI": {
 		"message": "Gammel"

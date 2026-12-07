@@ -111,6 +111,12 @@ export function loadTweaks() {
 		loadCommentImageThumbnails();
 		loadScrollToNextRootComment();
 		loadUserTagging();
+
+		if (INCLUDE_WALL_BYPASS) {
+			const wallBypass = require('../wall_bypass/content_login_wall');
+			wallBypass.loadOldRedditLoginWall();
+			wallBypass.guardLoggedInBypass();
+		}
 	} else if (redditVersion === 'newnew') {
 		loadAddDownloadVideoButton();
 		loadClickLightboxBackgroundToClose();

@@ -3,10 +3,12 @@
 	"version": "3.8.0",
 	"description": "",
 	"scripts": {
-		"build-c": "NODE_ENV=production webpack --config ./webpack-chrome.conf.js",
-		"build-f": "NODE_ENV=production webpack --config ./webpack-firefox.conf.js",
+		"build-c": "NODE_ENV=production webpack --config ./webpack-chrome.conf.js && node ./build/verify_no_wall_bypass.js dist/chrome",
+		"build-f": "NODE_ENV=production webpack --config ./webpack-firefox.conf.js && node ./build/verify_no_wall_bypass.js dist/firefox",
 		"build-dev-c": "NODE_ENV=development webpack --config ./webpack-chrome.conf.js",
 		"build-dev-f": "NODE_ENV=development webpack --config ./webpack-firefox.conf.js",
+		"build-c-wall-bypass": "NODE_ENV=production INCLUDE_WALL_BYPASS=1 webpack --config ./webpack-chrome.conf.js",
+		"build-f-wall-bypass": "NODE_ENV=production INCLUDE_WALL_BYPASS=1 webpack --config ./webpack-firefox.conf.js",
 		"lmt": "python3 src/common/_locales/localisation_management_tool.py -p src/common/_locales/"
 	},
 	"keywords": [],
