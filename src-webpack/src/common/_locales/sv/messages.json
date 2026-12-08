@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Visa inte igen"
 	},
+	"DownloadingAudio": {
+		"message": "Laddar ned ljud..."
+	},
+	"DownloadingVideo": {
+		"message": "Laddar ned video..."
+	},
+	"DownloadVideo": {
+		"message": "Ladda ner video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Det gick inte att ladda ner den här videon."
+	},
+	"DownloadVideoMerging": {
+		"message": "Slår ihop ljud och video..."
+	},
+	"DownloadVideoPreparing": {
+		"message": "Förbereder video..."
+	},
+	"DownloadVideoStarted": {
+		"message": "Nedladdning av video har startat."
+	},
 	"DownvoteColour": {
 		"message": "Inlägg: Rösta ner Färg"
 	},

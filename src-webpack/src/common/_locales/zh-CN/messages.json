@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "不再显示"
 	},
+	"DownloadingAudio": {
+		"message": "正在下载音频..."
+	},
+	"DownloadingVideo": {
+		"message": "正在下载视频..."
+	},
+	"DownloadVideo": {
+		"message": "下载视频"
+	},
+	"DownloadVideoFailed": {
+		"message": "无法下载该视频。"
+	},
+	"DownloadVideoMerging": {
+		"message": "合并音频和视频..."
+	},
+	"DownloadVideoPreparing": {
+		"message": "正在准备视频..."
+	},
+	"DownloadVideoStarted": {
+		"message": "视频下载开始。"
+	},
 	"DownvoteColour": {
 		"message": "帖子：点踩颜色"
 	},

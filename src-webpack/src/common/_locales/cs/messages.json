@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Nezobrazovat znovu"
 	},
+	"DownloadingAudio": {
+		"message": "Stahování zvuku…"
+	},
+	"DownloadingVideo": {
+		"message": "Stahování videa…"
+	},
+	"DownloadVideo": {
+		"message": "Stáhnout video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Toto video nelze stáhnout."
+	},
+	"DownloadVideoMerging": {
+		"message": "Sloučení zvuku a videa…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Příprava videa…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Stahování videa zahájeno."
+	},
 	"DownvoteColour": {
 		"message": "Příspěvek: Downvote barevnost"
 	},

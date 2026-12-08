@@ -102,7 +102,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Autoplay GIFs|Autoplay GIFs on feeds (not videos).|3|
 |Autoplay Comment GIFs|Autoplay GIFs in comments on post pages.|3|
 |Numbered Post Images|Append numbers to each image in a post gallery.|3<br>1|
-|Add "Download Video" Button|Adds a button to video posts to download the video. It currently only supports mp4 URLs, not m3u8, so some posts will not have the download button.|3|
+|Add "Download Video" Button|Adds a button to video posts to download the video. HLS (m3u8) videos are downloaded as their best video and audio renditions and muxed into a single MP4 with sound.|3<br>1|
 |Add fade effect to text post previews|Adds a fade effect to the bottom of long text posts.|3|
 |Add Scrollbars To Images|Add a scrollbar to tall images so you can see the full width of the image, but scroll on the image to see more.|3|
 |Compact Post Link Previews|Makes the website image preview of link posts smaller and more compact.|3|
@@ -116,7 +116,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Click Lightbox Background To Close|Close the image lightbox by clicking the background outside the image.|3|
 |Comment Image Hyperlink Thumbnails|Show an inline thumbnail for image links in comments. Click a thumbnail to open a fullscreen preview; imgur, postimg and ibb page links are resolved too. Includes a thumbnail width slider and an option to hide the original link.|3<br>1|
 |Replace Images with Links on Feeds|Hide post images and show text links instead on feeds. (Currently does not work with NSFW images).|3|
-|Replace Videos with Links on Feeds|Hide post videos and show text links instead on feeds. (Only works with .mp4 and .gif videos, .m3u8 links may be unplayable in other players).|3|
+|Replace Videos with Links on Feeds|Hide post videos and show text links instead on feeds. (Only works with .mp4 and .gif videos).|3|
 |Replace YouTube Embeds with Links|Hide YouTube video embeds in posts and show a link to the video instead. Timestamps and playlists in the original post link are kept.|3|
 |Scale Post To Fit Image|Dynamically scale the post vertically to fit the maximum height of the image.|3|
 |Scale Post To Fit Video|Dynamically scale the post vertically to fit the maximum height of the video.|3|

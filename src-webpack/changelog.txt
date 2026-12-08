@@ -1,6 +1,7 @@
 version 3.8.0
 v [Latest UI V3 & Old UI V1]
   - Added "Hide Posts With 0 Or Negative Karma" to hide posts in feeds that have 0 or negative karma.
+  - "Add 'Download Video' Button" now downloads HLS (m3u8) videos by muxing their best video and audio renditions into a single MP4 (most videos should now be downloadable). This feature now supports old Reddit.
   - Fixed an issue where 4+ lines of tags in the presets list was pushing the action buttons out of the add/edit user popover.
   - Minor base theme tweaks.
 v [Latest UI V3]

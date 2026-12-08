@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Ikke vis igjen"
 	},
+	"DownloadingAudio": {
+		"message": "Laster ned lyd …"
+	},
+	"DownloadingVideo": {
+		"message": "Laster ned video …"
+	},
+	"DownloadVideo": {
+		"message": "Last ned video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Kunne ikke laste ned denne videoen."
+	},
+	"DownloadVideoMerging": {
+		"message": "Slår sammen lyd og video …"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Forbereder video …"
+	},
+	"DownloadVideoStarted": {
+		"message": "Videonedlasting startet."
+	},
 	"DownvoteColour": {
 		"message": "Innlegg: Farge for nedstemning"
 	},

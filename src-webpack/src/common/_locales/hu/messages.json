@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Ne jeleníts meg újra"
 	},
+	"DownloadingAudio": {
+		"message": "Hang letöltése…"
+	},
+	"DownloadingVideo": {
+		"message": "Videó letöltése…"
+	},
+	"DownloadVideo": {
+		"message": "Videó letöltése"
+	},
+	"DownloadVideoFailed": {
+		"message": "Nem sikerült letölteni ezt a videót."
+	},
+	"DownloadVideoMerging": {
+		"message": "Hang és videó egyesítése…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Videó előkészítése…"
+	},
+	"DownloadVideoStarted": {
+		"message": "A videó letöltése megkezdődött."
+	},
 	"DownvoteColour": {
 		"message": "Bejegyzés: Szín negatív szavazat"
 	},

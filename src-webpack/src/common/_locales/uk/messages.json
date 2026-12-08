@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Не показувати знову"
 	},
+	"DownloadingAudio": {
+		"message": "Завантаження аудіо…"
+	},
+	"DownloadingVideo": {
+		"message": "Завантаження відео…"
+	},
+	"DownloadVideo": {
+		"message": "Завантажити відео"
+	},
+	"DownloadVideoFailed": {
+		"message": "Не вдалося завантажити це відео."
+	},
+	"DownloadVideoMerging": {
+		"message": "Об’єднання аудіо та відео…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Підготовка відео…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Розпочато завантаження відео."
+	},
 	"DownvoteColour": {
 		"message": "Пост: Проголосувати проти кольору"
 	},

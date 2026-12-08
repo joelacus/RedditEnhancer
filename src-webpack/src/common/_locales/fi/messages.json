@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Älä näytä uudelleen"
 	},
+	"DownloadingAudio": {
+		"message": "Ladataan ääntä…"
+	},
+	"DownloadingVideo": {
+		"message": "Ladataan videota…"
+	},
+	"DownloadVideo": {
+		"message": "Lataa video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Tätä videota ei voitu ladata."
+	},
+	"DownloadVideoMerging": {
+		"message": "Yhdistetään ääntä ja videota…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Valmistellaan videota…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Videon lataus aloitettu."
+	},
 	"DownvoteColour": {
 		"message": "Viesti: Äänestä väriä vastaan"
 	},

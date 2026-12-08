@@ -109,6 +109,7 @@ export function loadTweaks() {
 		loadHidePostComments();
 		loadNumberedPostImages();
 		loadCommentImageThumbnails();
+		loadAddDownloadVideoButton();
 		loadScrollToNextRootComment();
 		loadUserTagging();
 

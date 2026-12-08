@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Niet meer tonen"
 	},
+	"DownloadingAudio": {
+		"message": "Audio downloaden…"
+	},
+	"DownloadingVideo": {
+		"message": "Video downloaden…"
+	},
+	"DownloadVideo": {
+		"message": "Video downloaden"
+	},
+	"DownloadVideoFailed": {
+		"message": "Kan deze video niet downloaden."
+	},
+	"DownloadVideoMerging": {
+		"message": "Audio en video samenvoegen…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Video voorbereiden…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Videodownload gestart."
+	},
 	"DownvoteColour": {
 		"message": "Bericht: Kleur van downvote"
 	},

@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Ne plus afficher"
 	},
+	"DownloadingAudio": {
+		"message": "Téléchargement de l'audio…"
+	},
+	"DownloadingVideo": {
+		"message": "Téléchargement de la vidéo…"
+	},
+	"DownloadVideo": {
+		"message": "Télécharger la vidéo"
+	},
+	"DownloadVideoFailed": {
+		"message": "Impossible de télécharger cette vidéo."
+	},
+	"DownloadVideoMerging": {
+		"message": "Fusionner l'audio et la vidéo…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Préparation de la vidéo…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Le téléchargement de la vidéo a commencé."
+	},
 	"DownvoteColour": {
 		"message": "Post : Couleur du vote négatif"
 	},

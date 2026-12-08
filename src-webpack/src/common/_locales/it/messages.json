@@ -473,6 +473,27 @@
 	"DontShowAgain": {
 		"message": "Non mostrarlo più"
 	},
+	"DownloadingAudio": {
+		"message": "Download dell'audio…"
+	},
+	"DownloadingVideo": {
+		"message": "Download del video…"
+	},
+	"DownloadVideo": {
+		"message": "Scarica video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Impossibile scaricare questo video."
+	},
+	"DownloadVideoMerging": {
+		"message": "Unione di audio e video…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Preparazione del video..."
+	},
+	"DownloadVideoStarted": {
+		"message": "È iniziato il download del video."
+	},
 	"DownvoteColour": {
 		"message": "Post: Colore del downvote"
 	},
