@@ -32,7 +32,6 @@ export function compactPostLinkPreview(value) {
 		!post ||
 		!postLink ||
 		post.querySelector('shreddit-embed') ||
-		post.querySelector('div[slot="text-body"]') ||
 		isImageHost(postLink);
 
 	if (isUnsupportedPost) {

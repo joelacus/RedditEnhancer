@@ -63,6 +63,7 @@ import { loadOpenPostInNewTab } from './tweaks/productivity/open_post_links_in_n
 import { loadOpenSubInNewTab } from './tweaks/productivity/open_sub_links_in_new_tab';
 import { loadRememberSideMenuSectionHiddenState } from './tweaks/hide_elements/remember_side_menu_section_hidden_state';
 import { loadReplacePostImagesWithLinks } from './tweaks/media/replace_images_with_links';
+import { loadReplacePostLinkPreviewWithTextLink } from './tweaks/media/replace_link_preview_with_text_link';
 import { loadReplacePostVideosWithLinks } from './tweaks/media/replace_videos_with_links';
 import { loadReplaceYouTubeEmbedsWithLinks } from './tweaks/media/replace_youtube_embeds_with_links';
 import { loadReplaceSearchPlaceholderText } from './tweaks/hide_elements/replace_search_placeholder';
@@ -78,6 +79,7 @@ import { loadShowPostFlair } from './tweaks/productivity/show_post_flair';
 import { loadShowPostNumbers } from './tweaks/productivity/show_post_numbers';
 import { loadShowToTopButton } from './tweaks/productivity/scroll_to_top';
 import { loadShowToTopButtonFloat } from './tweaks/productivity/scroll_to_top_float';
+import { loadShowExactVotes } from './tweaks/productivity/show_exact_votes';
 import { loadShowUpvoteRatio } from './tweaks/productivity/show_upvote_ratio';
 import { loadSidebarToggleButton } from './tweaks/hide_elements/sidebar_toggle_button';
 import { loadSideMenuIconsOnly } from './tweaks/hide_elements/side_menu_icons_only';
@@ -110,6 +112,7 @@ export function loadTweaks() {
 		loadNumberedPostImages();
 		loadCommentImageThumbnails();
 		loadAddDownloadVideoButton();
+		loadMulticolouredThreadLines();
 		loadScrollToNextRootComment();
 		loadUserTagging();
 
@@ -287,11 +290,13 @@ export function loadTweaks() {
 					loadScalePostToFitVideo();
 					loadImageScroll();
 					loadReplacePostImagesWithLinks();
+					loadReplacePostLinkPreviewWithTextLink();
 					loadReplacePostVideosWithLinks();
 					loadReplaceYouTubeEmbedsWithLinks();
 					loadShowMemberCount();
 					loadAlwaysShowPostOptions();
 					loadShowUpvoteRatio();
+					loadShowExactVotes();
 					loadHideAwards();
 					loadShowPostAbsoluteTimestamp();
 					loadNumberedPostImages();
@@ -420,10 +425,13 @@ i18nReady.then(() => {
    the tab is focused to ensure they are working.
  */
 let focused_once = false;
-window.onfocus = function () {
+// Use addEventListener rather than window.onfocus: assigning a content-script
+// function to the page's handler property exposes an Xray wrapper that breaks
+// the page's own jQuery event dispatch in Firefox.
+window.addEventListener('focus', function () {
 	if (!focused_once) {
 		console.log('[RedditEnhancer] Tab focused, loading tweaks again.');
 		loadTweaks();
 		focused_once = true;
 	}
-};
+});

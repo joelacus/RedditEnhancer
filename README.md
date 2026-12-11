@@ -106,6 +106,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Add fade effect to text post previews|Adds a fade effect to the bottom of long text posts.|3|
 |Add Scrollbars To Images|Add a scrollbar to tall images so you can see the full width of the image, but scroll on the image to see more.|3|
 |Compact Post Link Previews|Makes the website image preview of link posts smaller and more compact.|3|
+|Replace Link Preview with a Text Link|Hides the link preview on link posts and shows a simple text link instead. On feeds only the thumbnail is hidden, since the text link is already shown.|3|
 |Hide Background Blur Behind Image Previews|Hides the blurred background on image posts.|3|
 |Just Open The Image|Opens just the image in a new tab when you click on it, instead of embedding it in a page.|3<br>1|
 |Max Image Post Height|Sets the maximum height of the post content. Note: This may set the image width to less than the "Max Image Width" value to keep the correct aspect ratio if "Scale Post To Fit Image" is enabled.|3|
@@ -218,6 +219,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Show Post Flair|Shows the post flair on any feed where Reddit omits it, such as the home, popular and news feeds. Posts whose flair Reddit already shows are left alone.|3|
 |Show Subreddit Member Count|Show the legacy subreddit member count on subreddit pages.|3<br>1|
 |Show Upvote Percentage in Post View|Show the upvote ratio/percentage next to the post karma. Also applied to comment pages.|3|
+|Show Exact Upvotes/Downvotes|Show the estimated upvote and downvote counts around the post score, and replace the abbreviated score with the exact number. Estimates are hidden near a 50% upvote ratio, where they are unstable.|3|
 |Sticky Sort|This keeps the feed sort options "Best, Hot, New, etc" at the top even when you scroll down the page.|1|
 |Username Hover Popup Delay|Set a custom delay for when hovering over a username before the user info card pops up.|3|
 
@@ -240,7 +242,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Drop Shadows|This adds a drop shadow around the feed, post and other elements so that they stand out more if you use a background image, or light mode. You can also use custom CSS.|3|
 |Force Reddit Dark Mode|Force Reddit to use dark mode by replacing the theme-light and theme-beta classes with theme-dark.|3|
 |Full Width Subreddit Banner|Stretch the subreddit banners to take the entire width of the browser window. Also moves the sort dropdown.|3|
-|Multicoloured Comment Thread Lines|Change the colours of the comment thread lines on the post page. You can set custom colours.|3|
+|Multicoloured Comment Thread Lines|Change the colours of the comment thread lines on the post page. You can set custom colours.|3<br>1|
 |Show the subreddit display name in its banner|Show the display name in the subreddit banner as well as the sub link name. Only applies on screens 960px wide or wider.|3|
 |Show vote buttons on the left|Move the post vote buttons to the left of the post instead of at the bottom.|3|
 |Highlight comments from the original poster (OP)|On a post comment page, highlight any comments made by the original poster.|3|

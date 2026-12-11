@@ -89,7 +89,8 @@ div.re-banner.error {
 shreddit-app[routename='frontpage'] main.main,
 shreddit-app[routename='all'] main.main,
 shreddit-app[routename='popular'] main.main,
-shreddit-app[routename='inbox'] main.main {
+shreddit-app[routename='inbox'] main.main,
+shreddit-app[pagetype='news'] main.main {
 	transform: translateX(var(--re-layout-offset));
 }
 shreddit-app[routename='subreddit'] main.main {
@@ -596,9 +597,7 @@ shreddit-composer::part(md-inner) {
 	padding: 0.25rem 1rem;
 	font-family: var(--font-sans);
 }
-.re-hide-awards award-button {
-	display: none !important;
-}
+
 [routename='post_page'] main.main,
 [routename='comments_page'] main.main,
 [routename='profile_post_page'] main.main,

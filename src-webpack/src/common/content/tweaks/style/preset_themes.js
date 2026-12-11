@@ -924,6 +924,12 @@ function buildV3Css() {
 		margin: 0.5rem 0;
 	}
 
+	/* Keep dropdown menus above feed posts. */
+	html.re-preset-theme #interest-feed-header {
+		position: relative;
+		z-index: 9;
+	}
+
 	/* Individual colour pickers layer on top of the base theme. Each picker is
 	   used as-is, including any alpha the user picked, so Theme Opacity keeps
 	   affecting only the base palette. The base aliases avoid self-referencing

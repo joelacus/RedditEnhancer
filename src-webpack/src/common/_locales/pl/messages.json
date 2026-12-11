@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Linki"
+	},
 	"Loading": {
 		"message": "Załadunek..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Zamień obrazy na linki w feedach"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Zamień podgląd łącza na łącze tekstowe"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Zamień filmy na linki w widżetach"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrowanie listy społeczności"
+	},
+	"ShowExactVotes": {
+		"message": "Pokaż dokładne głosy za/przeciw"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Szacuje głosy pozytywne i negatywne na podstawie wyniku posta i wskaźnika głosów pozytywnych. Ukryte przy wskaźniku bliskim 50%, gdzie oszacowanie staje się niestabilne."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Oszacowane na podstawie wyniku posta i wskaźnika głosów pozytywnych."
 	},
 	"ShowMemberCount": {
 		"message": "Pokaż liczbę członków starego subreddit"

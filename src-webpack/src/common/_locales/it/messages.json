@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Link"
+	},
 	"Loading": {
 		"message": "Caricamento..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Sostituire immagini con collegamenti nei feed"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Sostituisci l'anteprima del collegamento con un collegamento testuale"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Sostituire i video con collegamenti nei feed"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtra lista comunità"
+	},
+	"ShowExactVotes": {
+		"message": "Mostra voti positivi/negativi esatti"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Stima i voti positivi e negativi dal punteggio del post e dal rapporto di voti positivi. Nascosto quando il rapporto è vicino al 50%, dove la stima diventa instabile."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Stimato dal punteggio del post e dal rapporto di voti positivi."
 	},
 	"ShowMemberCount": {
 		"message": "Mostra il conteggio dei membri del subreddit legacy"

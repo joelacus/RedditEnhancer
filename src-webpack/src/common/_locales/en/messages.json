@@ -992,6 +992,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"Loading": {
 		"message": "Loading..."
 	},
@@ -1280,6 +1283,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Replace Images with Links on Feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Replace Link Preview with a Text Link"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Replace Videos with Links on Feeds"
 	},
@@ -1420,6 +1426,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filter Communities List"
+	},
+	"ShowExactVotes": {
+		"message": "Show Exact Upvotes/Downvotes"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estimates upvotes and downvotes from the post score and upvote ratio. Hidden near a 50% ratio, where the estimate becomes unstable."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimated from the post score and upvote ratio."
 	},
 	"ShowMemberCount": {
 		"message": "Show legacy subreddit member count"

@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "link"
 	},
+	"Links": {
+		"message": "Hivatkozások"
+	},
 	"Loading": {
 		"message": "Terhelés..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "A képek helyettesítése linkekkel az étlapon"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "A hivatkozás előnézetének cseréje szöveges hivatkozásra"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "A videók helyett linkeket helyezz be az övezetekre"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Össgyelek listájának szűrése"
+	},
+	"ShowExactVotes": {
+		"message": "Pontos pozitív/hátrányos szavazatok megjelenítése"
+	},
+	"ShowExactVotesInfo": {
+		"message": "A bejegyzés pontszáma és a pozitív szavazatok aránya alapján becsüli a pozitív és negatív szavazatokat. 50% körüli aránynál rejtve van, ahol a becslés instabillá válik."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "A bejegyzés pontszáma és a pozitív szavazatok aránya alapján becsült."
 	},
 	"ShowMemberCount": {
 		"message": "Mutatja meg a régi subreddit tagóinak számát"

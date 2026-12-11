@@ -144,10 +144,12 @@ import { scalePostToFitVideo } from './tweaks/media/scale_post_to_fit_video';
 import { classicOldUI } from './tweaks/style/classic_old_ui';
 import { multicolouredThreadLines } from './tweaks/style/multicoloured_threadlines';
 import { replacePostImagesWithLinks, replacePostImagesWithLinksHome, replacePostImagesWithLinksSubreddits } from './tweaks/media/replace_images_with_links';
+import { replacePostLinkPreviewWithTextLink } from './tweaks/media/replace_link_preview_with_text_link';
 import { replacePostVideosWithLinks } from './tweaks/media/replace_videos_with_links';
 import { replaceYouTubeEmbedsWithLinks } from './tweaks/media/replace_youtube_embeds_with_links';
 import { compactPostLinkPreview } from './tweaks/media/compact_post_link_preview';
 import { usernameHoverPopupDelay } from './tweaks/productivity/username_hover_popup_delay';
+import { showExactVotes } from './tweaks/productivity/show_exact_votes';
 import { showUpvoteRatio } from './tweaks/productivity/show_upvote_ratio';
 import { customHeaderLogo, setCustomHeaderLogoUrl } from './tweaks/style/custom_header_logo';
 import { hideBlockedKeywordPosts } from './tweaks/block/block_posts_by_keyword';
@@ -371,6 +373,7 @@ const functionRegistry = {
 	replacePostImagesWithLinks,
 	replacePostImagesWithLinksHome,
 	replacePostImagesWithLinksSubreddits,
+	replacePostLinkPreviewWithTextLink,
 	replacePostVideosWithLinks,
 	replaceYouTubeEmbedsWithLinks,
 	resizeMainContainerWidth,
@@ -396,6 +399,7 @@ const functionRegistry = {
 	showPostNumbers,
 	showToTopButton,
 	showToTopButtonFloat,
+	showExactVotes,
 	showUpvoteRatio,
 	sidebarToggleButton,
 	sideMenuIconsOnly,

@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Lien"
 	},
+	"Links": {
+		"message": "Liens"
+	},
 	"Loading": {
 		"message": "Chargement..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Remplacer les images par des liens sur les flux"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Remplacer l'aperçu du lien par un lien texte"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Remplacez les vidéos par des liens sur les flux"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrer la liste des communautés"
+	},
+	"ShowExactVotes": {
+		"message": "Afficher les votes positifs/négatifs exacts"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estime les votes positifs et négatifs à partir du score de la post et du ratio de votes positifs. Masqué lorsque le ratio est proche de 50%, où l'estimation devient instable."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimé à partir du score de la publication et du ratio de votes positifs."
 	},
 	"ShowMemberCount": {
 		"message": "Afficher le nombre de membres du subreddit hérité"

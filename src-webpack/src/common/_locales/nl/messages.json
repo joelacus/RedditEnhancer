@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"Loading": {
 		"message": "Laden..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Vervang afbeeldingen door links op feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Vervang het linkvoorbeeld door een tekstlink"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Vervang video's door links op feeds"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Communitylijst filteren"
+	},
+	"ShowExactVotes": {
+		"message": "Toon exacte upvotes/downvotes"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Schat positieve en negatieve stemmen op basis van de score van de post en de verhouding positieve stemmen. Verborgen bij een verhouding rond 50%, waar de schatting onstabiel wordt."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Geschat op basis van de score van de post en de verhouding positieve stemmen."
 	},
 	"ShowMemberCount": {
 		"message": "Toon het aantal leden van de oude subreddit"

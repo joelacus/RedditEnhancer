@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "linkki"
 	},
+	"Links": {
+		"message": "Linkit"
+	},
 	"Loading": {
 		"message": "Ladataan..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Korvaa kuvat linkeillä syötteissä"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Korvaa linkin esikatselu tekstilinkillä"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Korvaa videot linkeillä syötteissä"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Suodata yhteisöluettelon"
+	},
+	"ShowExactVotes": {
+		"message": "Näytä tarkat plus-/miinusäänet"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Arvioi positiiviset ja negatiiviset äänet viestin pistemäärän ja positiivisten äänten suhteen perusteella. Piilotetaan lähellä 50%:n suhdetta, jossa arvio muuttuu epävakaaksi."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Arvioitu viestin pistemäärän ja positiivisten äänten suhteen perusteella."
 	},
 	"ShowMemberCount": {
 		"message": "Näytä vanhan subreddit-jäsenmäärä"

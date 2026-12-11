@@ -869,6 +869,10 @@
 						<div class='vdivider'></div>
 					</div>
 					<div class='r-newnew'>
+						<a href='#media-links' data-lang='Links'></a>
+						<div class='vdivider'></div>
+					</div>
+					<div class='r-newnew'>
 						<a href='#media-text' data-lang='Text'></a>
 					</div>
 				</div>
@@ -955,14 +959,6 @@
 						<span class='indicator'></span>
 					</label>
 				</div>
-			</li>
-			<li class='container-3 r-newnew' data-query-words='post,link'>
-				<span class='menu-item-icon icon-compress icon-compact-post-link-preview'></span>
-				<span data-lang='CompactPostLinkPreview'></span>
-				<label class='switch'>
-					<input id='checkbox-compact-post-link-preview' type='checkbox' />
-					<span class='indicator'></span>
-				</label>
 			</li>
 			<li class='container-3 r-newnew' data-query-words='media,background,image,preview,post'>
 				<span class='menu-item-icon icon-show icon-hide-blurred-media-background'></span>
@@ -1152,6 +1148,25 @@
 					</label>
 				</div>
 				<p class='info' data-lang='AutoplayMediaInfo'></p>
+			</li>
+			<li id='media-links' class='sub-header r-newnew'>
+				<span data-lang='Links'></span>
+			</li>
+			<li class='container-3 r-newnew' data-query-words='post,link'>
+				<span class='menu-item-icon icon-compress icon-compact-post-link-preview'></span>
+				<span data-lang='CompactPostLinkPreview'></span>
+				<label class='switch'>
+					<input id='checkbox-compact-post-link-preview' type='checkbox' />
+					<span class='indicator'></span>
+				</label>
+			</li>
+			<li class='container-3 r-newnew' data-query-words='post,link,preview,text'>
+				<span class='menu-item-icon icon-background icon-replace-post-link-preview-with-text-link'></span>
+				<span data-lang='ReplacePostLinkPreviewWithTextLink'></span>
+				<label class='switch'>
+					<input id='checkbox-replace-post-link-preview-with-text-link' type='checkbox' />
+					<span class='indicator'></span>
+				</label>
 			</li>
 			<li id='media-text' class='sub-header r-newnew'>
 				<span data-lang='Text'></span>
@@ -1379,6 +1394,17 @@
 					<input id='checkbox-show-upvote-ratio' type='checkbox' />
 					<span class='indicator'></span>
 				</label>
+			</li>
+			<li class='container r-newnew' data-query-words='upvote,downvote,vote,count,exact'>
+				<div class='container-3'>
+					<span class='menu-item-icon icon-arrow-up icon-show-exact-votes'></span>
+					<span data-lang='ShowExactVotes'></span>
+					<label class='switch'>
+						<input id='checkbox-show-exact-votes' type='checkbox' />
+						<span class='indicator'></span>
+					</label>
+				</div>
+				<p class='info' data-lang='ShowExactVotesInfo'></p>
 			</li>
 			<li class='container-3 r-old' data-query-words='force,vote'>
 				<span class='menu-item-icon icon-arrow-up-down icon-force-show-vote-buttons'></span>
@@ -2119,7 +2145,7 @@
 			<li id='style-post' class='sub-header r-old r-newnew'>
 				<span data-lang='Post'></span>
 			</li>
-			<li class='container r-newnew' data-query-words='comment,thread,lines'>
+			<li class='container r-old r-newnew' data-query-words='comment,thread,lines'>
 				<div class='container-3'>
 					<span class='menu-item-icon icon-comment-threadlines icon-multicoloured-comment-thread-lines'></span>
 					<span data-lang='MulticolouredCommentThreadLines'></span>

@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "链接"
 	},
+	"Links": {
+		"message": "链接"
+	},
 	"Loading": {
 		"message": "加载中..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "在信息流中用链接替换图片"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "用文本链接替换链接预览"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "在信息流中用链接替换视频"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "过滤社区列表"
+	},
+	"ShowExactVotes": {
+		"message": "显示准确的赞成票/反对票"
+	},
+	"ShowExactVotesInfo": {
+		"message": "根据帖子的分数和赞成率估算赞成票和反对票。当比例接近50%时隐藏，因为此时估算变得不稳定。"
+	},
+	"ShowExactVotesTooltip": {
+		"message": "根据帖子的分数和赞成率估算得出。"
 	},
 	"ShowMemberCount": {
 		"message": "显示旧版 Reddit 子版块成员数量"

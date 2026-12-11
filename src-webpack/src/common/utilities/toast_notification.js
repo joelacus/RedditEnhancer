@@ -31,7 +31,8 @@ export function showToast(type, message, options) {
 		container.style.cssText = `
 			position: fixed;
 			top: 1rem;
-			right: 1rem;
+			left: 50%;
+			transform: translateX(-50%);
 			display: flex;
 			flex-direction: column;
 			width: fit-content;
@@ -46,12 +47,12 @@ export function showToast(type, message, options) {
 		style.id = 're-toast-animations';
 		style.textContent = `
 			@keyframes re-toast-slide-in {
-				from { opacity: 0; transform: translateX(100%); }
+				from { opacity: 0; transform: translateY(-100%); }
 				to { opacity: 1; transform: translateX(0); }
 			}
 			@keyframes re-toast-fade-out {
-				from { opacity: 1; transform: translateX(0); }
-				to { opacity: 0; transform: translateX(100%); }
+				from { opacity: 1; transform: translateY(0); }
+				to { opacity: 0; transform: translateX(-100%); }
 			}
 		`;
 		document.head.appendChild(style);
@@ -83,6 +84,7 @@ export function showToast(type, message, options) {
 		padding: 0.75rem 1.5rem;
 		border-radius: var(--re-theme-border-radius, 8px);
 		font-weight: 600;
+		font-size: 1rem;
 		box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 		animation: re-toast-slide-in 0.3s ease-out;
 		opacity: 1;

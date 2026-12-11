@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "lenke"
 	},
+	"Links": {
+		"message": "Lenker"
+	},
 	"Loading": {
 		"message": "Laster inn..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Erstatt bilder med lenker i feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Erstatt koblingsforhåndsvisning med en tekstkobling"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Erstatt videoer med lenker i feeds"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrer samfunnsliste"
+	},
+	"ShowExactVotes": {
+		"message": "Vis eksakte opp-/nedstemmer"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estimerer positive og negative stemmer fra poengsummen til innlegget og andelen positive stemmer. Skjult nær 50%, der estimatet blir ustabilt."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimert fra poengsummen til innlegget og andelen positive stemmer."
 	},
 	"ShowMemberCount": {
 		"message": "Vis antall medlemmer i det gamle subreddit"

@@ -11,6 +11,9 @@
 	"OpenPostInNewTabInfoLink": {
 		"message": "Ajustes de usuario > Ajustes de feed > Abrir posts en pestañas nuevas"
 	},
+	"ShowExactVotesInfo": {
+		"message": "Estima los votos a favor y en contra a partir de la puntuación de la publicación y la proporción de votos positivos. Se oculta cerca de una proporción del 50%, donde la estimación se vuelve inestable."
+	},
 	"SubredditBlockInfoScopes": {
 		"message": "Oculta las publicaciones de los subreddits listados en los feeds y bloquea sus páginas de publicaciones/comentarios. Los bloqueos con alcance de página también bloquean las páginas propias del subreddit. Define los alcances de cada subreddit en el Administrador de bloqueos."
 	}

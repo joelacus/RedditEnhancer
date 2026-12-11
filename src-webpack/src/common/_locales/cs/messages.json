@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Odkaz"
 	},
+	"Links": {
+		"message": "Odkazy"
+	},
 	"Loading": {
 		"message": "Načítání..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Nahrazovat obrázky odkazy na straumách"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Nahraďte náhled odkazu textovým odkazem"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Nahrazovat videa odkazy v feedech"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrovat seznam komunit"
+	},
+	"ShowExactVotes": {
+		"message": "Zobrazit přesné hlasy pro/proti"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Odhaduje kladné a záporné hlasy z hodnocení příspěvku a poměru kladných hlasů. Skryto v blízkosti poměru 50%, kde se odhad stává nestabilním."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Odhadnuto z hodnocení příspěvku a poměru kladných hlasů."
 	},
 	"ShowMemberCount": {
 		"message": "Zobrazit počet členů zkopírovaného subreddit"

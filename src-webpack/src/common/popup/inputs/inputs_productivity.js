@@ -591,6 +591,13 @@ document.querySelector('#checkbox-show-upvote-ratio').addEventListener('change',
 	document.querySelector('.icon-show-upvote-ratio').style.backgroundColor = this.checked ? 'var(--accent)' : '';
 });
 
+// Toggle - Show Exact Votes
+document.querySelector('#checkbox-show-exact-votes').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ showExactVotes: this.checked });
+	sendMessage({ showExactVotes: this.checked });
+	document.querySelector('.icon-show-exact-votes').style.backgroundColor = this.checked ? 'var(--accent)' : '';
+});
+
 // Toggle - View Crossposts
 document.querySelector('#checkbox-view-crossposts').addEventListener('change', function () {
 	BROWSER_API.storage.sync.set({ viewCrossposts: this.checked });

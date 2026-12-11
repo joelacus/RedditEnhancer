@@ -116,6 +116,14 @@ function addDownloadButtonToPost(post) {
 		btn.setAttribute('slot', 'ssr-share-button');
 		btn.style.height = 'var(--size-button-sm-h)';
 		shareButton.after(btn);
+	} else if (post.getAttribute('view-type') === 'compactView') {
+		const ctaRow = getCompactCtaRow(post);
+		btn.style.cssText = 'margin: 4px 0;height:var(--size-button-sm-h);';
+		if (ctaRow) {
+			ctaRow.appendChild(btn);
+		} else {
+			post.appendChild(btn);
+		}
 	} else {
 		btn.style.cssText = 'position:absolute;bottom:0.5rem;right:1rem;z-index:99;height:var(--size-button-sm-h);';
 		post.appendChild(btn);
@@ -167,6 +175,13 @@ function getOldRedditHlsUrl(thing) {
 		console.warn('[RedditEnhancer] downloadVideo: could not parse cached expando:', error);
 		return null;
 	}
+}
+
+// The desktop and mobile CTA rows are shown at different viewport widths.
+function getCompactCtaRow(post) {
+	const desktopRow = post.querySelector('[slot="desktop-cta-row"]');
+	if (desktopRow && getComputedStyle(desktopRow).display !== 'none') return desktopRow;
+	return post.querySelector('[slot="mobile-cta-row"]') || desktopRow;
 }
 
 // Disable Add Download Video Button - All

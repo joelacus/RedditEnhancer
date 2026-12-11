@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"Loading": {
 		"message": "Laden..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Ersetzen Sie Bilder durch Links auf Feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Ersetzen Sie die Linkvorschau durch einen Textlink"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Ersetzen Sie Videos durch Links auf Feeds"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Community-Liste filtern"
+	},
+	"ShowExactVotes": {
+		"message": "Genaue Upvotes/Downvotes anzeigen"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Schätzt Upvotes und Downvotes anhand der Beitragsbewertung und des Upvote-Verhältnisses. Wird bei einem Verhältnis nahe 50% ausgeblendet, da die Schätzung dort instabil wird."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Geschätzt anhand der Beitragsbewertung und des Upvote-Verhältnisses."
 	},
 	"ShowMemberCount": {
 		"message": "Legacy Subreddit Mitglied zählen"

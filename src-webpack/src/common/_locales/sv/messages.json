@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Länk"
 	},
+	"Links": {
+		"message": "Länkar"
+	},
 	"Loading": {
 		"message": "Belastning..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Ersätt bilder med länkar i flöden"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Ersätt länkförhandsgranskning med en textlänk"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Ersätt videor med länkar i flöden"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrera communitylista"
+	},
+	"ShowExactVotes": {
+		"message": "Visa exakta upp-/nedröster"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Uppskattar positiva och negativa röster utifrån inläggets poäng och andelen positiva röster. Dolt vid en andel nära 50%, där uppskattningen blir instabil."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Uppskattat utifrån inläggets poäng och andelen positiva röster."
 	},
 	"ShowMemberCount": {
 		"message": "Visa antalet medlemmar i det gamla subredditet"

@@ -603,6 +603,15 @@ export function restorePopupProductivityOptions() {
 		console.log('Show Upvote Ratio: ' + checked);
 	});
 
+	// Show Exact Votes
+	BROWSER_API.storage.sync.get(['showExactVotes'], function (result) {
+		const checked = result.showExactVotes === true;
+		document.querySelector('#checkbox-show-exact-votes').checked = checked;
+		document.querySelector('.icon-show-exact-votes').style.backgroundColor = checked === true ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('productivity-tweaks');
+		console.log('Show Exact Votes: ' + checked);
+	});
+
 	// View Crossposts
 	BROWSER_API.storage.sync.get(['viewCrossposts'], function (result) {
 		const checked = result.viewCrossposts === true;

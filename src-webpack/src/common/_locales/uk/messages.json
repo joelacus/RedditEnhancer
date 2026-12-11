@@ -989,6 +989,9 @@
 	"Link": {
 		"message": "Посилання"
 	},
+	"Links": {
+		"message": "Посилання"
+	},
 	"Loading": {
 		"message": "Завантаження..."
 	},
@@ -1277,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Замінити зображення на посилання у стрічках"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Замініть попередній перегляд посилання на текстове посилання"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Замінити відео на посилання у стрічках"
 	},
@@ -1417,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Фільтрувати список спільнот"
+	},
+	"ShowExactVotes": {
+		"message": "Показати точні голоси за/проти"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Оцінює позитивні та негативні голоси за балом допису та часткою позитивних голосів. Приховано поблизу частки 50%, де оцінка стає нестабільною."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Оцінено за балом допису та часткою позитивних голосів."
 	},
 	"ShowMemberCount": {
 		"message": "Показати кількість учасників старого сабреддіта"

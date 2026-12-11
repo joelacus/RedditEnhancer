@@ -285,6 +285,17 @@ export function restorePopupMediaOptions() {
 		console.log('Compact Post Link Preview: ' + checked);
 	});
 
+	// Replace Post Link Preview With Text Link
+	BROWSER_API.storage.sync.get(['replacePostLinkPreviewWithTextLink'], function (result) {
+		const checked = result.replacePostLinkPreviewWithTextLink === true;
+		document.querySelector('#checkbox-replace-post-link-preview-with-text-link').checked = checked;
+		const icon = document.querySelector('.icon-replace-post-link-preview-with-text-link');
+		icon.classList.replace(checked ? 'icon-background' : 'icon-link', checked ? 'icon-link' : 'icon-background');
+		icon.style.backgroundColor = checked ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('media-tweaks');
+		console.log('Replace Post Link Preview With Text Link: ' + checked);
+	});
+
 	// Full Width Expandos
 	BROWSER_API.storage.sync.get(['fullWidthExpandos'], function (result) {
 		const checked = result.fullWidthExpandos === true;
