@@ -98,8 +98,9 @@ function attachStylesheet() {
 			shreddit-app[routename="post_page"] shreddit-post.re-votes-left {
 				padding-left: 2rem !important;
 			}
-			shreddit-app shreddit-post.re-votes-left.re-has-upvote-ratio {
-				padding-left: 3rem !important;
+			shreddit-app shreddit-post.re-votes-left.re-has-upvote-ratio,
+			shreddit-app shreddit-post.re-votes-left.re-has-exact-votes {
+				padding-left: 3.75rem !important;
 			}
 			shreddit-post::part(re-vote-container) {
 				position: absolute !important;
@@ -122,6 +123,12 @@ function attachStylesheet() {
 				width: 3rem;
 				margin-left: 0 !important;
 				margin-top: 0.25rem;
+			}
+			shreddit-post.re-votes-left.re-has-exact-votes {
+				min-height: 134px;
+			}
+			shreddit-post.re-votes-left.re-has-exact-votes.re-has-upvote-ratio {
+				min-height: 155px;
 			}
 			`;
 		document.head.insertBefore(styleElement, document.head.firstChild);

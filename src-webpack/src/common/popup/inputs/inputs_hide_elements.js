@@ -660,6 +660,15 @@ document.querySelector('#checkbox-hide-repost-button').addEventListener('change'
 	icon.classList.replace(this.checked ? 'icon-show' : 'icon-hide', this.checked ? 'icon-hide' : 'icon-show');
 });
 
+// Toggle - Hide Posts With 0 Or Negative Karma
+document.querySelector('#checkbox-hide-low-karma-posts').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ hideLowKarmaPosts: this.checked });
+	sendMessage({ hideLowKarmaPosts: this.checked });
+	const icon = document.querySelector('.icon-hide-low-karma-posts');
+	icon.style.backgroundColor = this.checked ? 'var(--accent)' : '';
+	icon.classList.replace(this.checked ? 'icon-show' : 'icon-hide', this.checked ? 'icon-hide' : 'icon-show');
+});
+
 // Toggle - Hide Page Footer Text
 document.querySelector('#checkbox-hide-page-footer').addEventListener('change', function () {
 	BROWSER_API.storage.sync.set({ hidePageFooter: this.checked });

@@ -185,26 +185,34 @@ function enableExpandContentRV3() {
 			div.main-container.grid,
 			div.main-container.flex {
 				display: grid;
-            	grid-template-columns: 1fr minmax(0,316px);
-            	gap: 1.25rem;
-            	margin: 0 auto;
-            }
+				grid-template-columns: 1fr;
+				gap: 1.25rem;
+				margin: 0 auto;
+			}
+			div.main-container.grid:has(> #right-sidebar-container),
+			div.main-container.flex:has(> #right-sidebar-container) {
+				grid-template-columns: 1fr fit-content(316px);
+				column-gap: 0;
+			}
+			div.main-container > #right-sidebar-container {
+				margin-left: 1.25rem;
+			}
 			.masthead {
 				align-self: center;
 				padding: 0 !important;
 				background-color: var(--re-theme-sub-header-bg);
 			}
-            .masthead > div,
-            .masthead > section {
-            	margin: 0 auto;
-            }
-            shreddit-gallery-carousel > li {
-            	padding: 0 !important;
+			.masthead > div,
+			.masthead > section {
+				margin: 0 auto;
 			}
-            community-appearance-entrypoint[target="banner"] {
-                margin-bottom: 5rem !important;
-            }
-        }`;
+			shreddit-gallery-carousel > li {
+				padding: 0 !important;
+			}
+			community-appearance-entrypoint[target="banner"] {
+				margin-bottom: 5rem !important;
+			}
+		}`;
 	if (!snap) {
 		styleElement.textContent += `
 			@media (min-width: 960px) {

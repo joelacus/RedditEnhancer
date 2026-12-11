@@ -1,12 +1,14 @@
 {
 	"name": "reddit_enhancer_webpack",
-	"version": "3.7.0",
+	"version": "3.8.0",
 	"description": "",
 	"scripts": {
-		"build-c": "NODE_ENV=production webpack --config ./webpack-chrome.conf.js",
-		"build-f": "NODE_ENV=production webpack --config ./webpack-firefox.conf.js",
+		"build-c": "NODE_ENV=production webpack --config ./webpack-chrome.conf.js && node ./build/verify_no_wall_bypass.js dist/chrome",
+		"build-f": "NODE_ENV=production webpack --config ./webpack-firefox.conf.js && node ./build/verify_no_wall_bypass.js dist/firefox",
 		"build-dev-c": "NODE_ENV=development webpack --config ./webpack-chrome.conf.js",
 		"build-dev-f": "NODE_ENV=development webpack --config ./webpack-firefox.conf.js",
+		"build-c-wall-bypass": "NODE_ENV=production INCLUDE_WALL_BYPASS=1 webpack --config ./webpack-chrome.conf.js",
+		"build-f-wall-bypass": "NODE_ENV=production INCLUDE_WALL_BYPASS=1 webpack --config ./webpack-firefox.conf.js",
 		"lmt": "python3 src/common/_locales/localisation_management_tool.py -p src/common/_locales/"
 	},
 	"keywords": [],
@@ -30,7 +32,7 @@
 		"fuse.js": "^7.0.0",
 		"i18next": "^27.1.1",
 		"i18next-http-backend": "^4.0.0",
-		"npm": "^12.0.1",
+		"npm": "^12.2.3",
 		"pako": "^3.0.2",
 		"semver": "^7.6.3",
 		"sortablejs": "^1.15.6"

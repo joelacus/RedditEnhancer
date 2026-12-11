@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Přidat tag uživatele"
 	},
+	"Advanced": {
+		"message": "Pokročilé"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Vždy zobrazit možnosti komentáře"
 	},
@@ -144,7 +147,7 @@
 		"message": "Lepší pole pro komentáře"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automaticky zobrazit možnosti formátování při komentování, přidat zkratku Ctrl/Cmd + Enter pro odeslání komentářů a skrýt lištu nástrojů pro přepnutí do editoru pro zobrazení bohatého textu při nastavení kompozitoru Markdown jako výchozí."
+		"message": "Automaticky zobrazit možnosti formátování při komentování a přidat zkratku Ctrl/Cmd + Enter pro odeslání komentáře."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionický barevný fond"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Kup mi kávu"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Obejít přihlašovací zeď starého Redditu (experimentální)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Načte starý Reddit i bez přihlášení pomocí user-agenta prohledávače. Je to experimentální, může přestat fungovat a Reddit to může považovat za porušení uživatelské smlouvy. Používejte na vlastní riziko."
+	},
 	"Cancel": {
 		"message": "Zrušit"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Barva"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Barva komentáře hypertextového odkazu"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Komentář Hypertextový odkaz Navštívená barva"
 	},
 	"CommentImageThumbnails": {
 		"message": "Komentář Miniatury obrázků"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Nezobrazovat znovu"
+	},
+	"DownloadingAudio": {
+		"message": "Stahování zvuku…"
+	},
+	"DownloadingVideo": {
+		"message": "Stahování videa…"
+	},
+	"DownloadVideo": {
+		"message": "Stáhnout video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Toto video nelze stáhnout."
+	},
+	"DownloadVideoMerging": {
+		"message": "Sloučení zvuku a videa…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Příprava videa…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Stahování videa zahájeno."
 	},
 	"DownvoteColour": {
 		"message": "Příspěvek: Downvote barevnost"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Skryjte logo Reddit v vyhledávací liště"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Skrýt příspěvky s nulovým nebo záporným karou"
+	},
 	"HideModerationButton": {
 		"message": "Skryjte tlačítko „Moderování“"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Odkaz"
 	},
+	"Links": {
+		"message": "Odkazy"
+	},
 	"Loading": {
 		"message": "Načítání..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Starý / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Obcházení přihlašovací zdi bylo vypnuto, protože jste přihlášeni."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Obejití se nepodařilo zapnout. Zkuste to prosím znovu."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Můžete dál procházet starý Reddit bez přihlášení, nebo pokračovat v novém rozhraní Redditu."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Otevřít bez přihlášení"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit nyní vyžaduje účet pro starý Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Přejít na reddit.com"
+	},
 	"OldUI": {
 		"message": "Staré"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Stránka"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Obnovte stránku, aby se změny projevily."
 	},
 	"PositionHorizontally": {
 		"message": "Horizontální umístění pozice"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Nahrazovat obrázky odkazy na straumách"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Nahraďte náhled odkazu textovým odkazem"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Nahrazovat videa odkazy v feedech"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Nahraďte „Find anything“ na „Search Reddit“."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Nahraďte vložené položky YouTube odkazy"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Skrývá YouTube video vložky ve příspěvcích a zobrazí místo toho odkaz na video."
 	},
 	"ReplyNotifications": {
 		"message": "Upozornění na odpověď"
@@ -1245,7 +1317,7 @@
 		"message": "Změnit velikost písma"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Vytvořit příspěvek, Výsledky vyhledávání a stránky wiki"
+		"message": "& r/popular, News, Explore, Vytvořit příspěvek, Výsledky vyhledávání a stránky wiki"
 	},
 	"ResizeLayout": {
 		"message": "Změnit Velikost Zdroje / Příspěvku"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrovat seznam komunit"
+	},
+	"ShowExactVotes": {
+		"message": "Zobrazit přesné hlasy pro/proti"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Odhaduje kladné a záporné hlasy z hodnocení příspěvku a poměru kladných hlasů. Skryto v blízkosti poměru 50%, kde se odhad stává nestabilním."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Odhadnuto z hodnocení příspěvku a poměru kladných hlasů."
 	},
 	"ShowMemberCount": {
 		"message": "Zobrazit počet členů zkopírovaného subreddit"

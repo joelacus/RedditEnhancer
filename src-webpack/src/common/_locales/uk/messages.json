@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Додати тег користувача"
 	},
+	"Advanced": {
+		"message": "Додатково"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Завжди показувати параметри коментарів"
 	},
@@ -144,7 +147,7 @@
 		"message": "Краще поле для коментарів"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Автоматично відображати опції форматування під час коментування, додайте швидку клавішу Ctrl/Cmd + Enter для надсилання коментарів та приховуючи панель інструментів для перемикання на редактор із розширеним форматуванням при встановленні Markdown-композитора за замовчуванням."
+		"message": "Автоматично відображати параметри форматування під час коментування та додавати комбінацію клавіш Ctrl/Cmd + Enter для надсилання коментарів."
 	},
 	"BionicBackgroundColour": {
 		"message": "Біонічний колір фону"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Купи мені каву"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Обійти стіну входу старого Reddit (експериментально)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Завантажує старий Reddit без входу, надсилаючи user-agent сканера. Це експериментально, може перестати працювати, і Reddit може вважати це порушенням Угоди користувача. Використовуйте на власний ризик."
+	},
 	"Cancel": {
 		"message": "Скасувати"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Колір"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Колір гіперпосилання коментаря"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Колір відвіданого гіперпосилання коментаря"
 	},
 	"CommentImageThumbnails": {
 		"message": "Ескізи зображень коментарів"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Не показувати знову"
+	},
+	"DownloadingAudio": {
+		"message": "Завантаження аудіо…"
+	},
+	"DownloadingVideo": {
+		"message": "Завантаження відео…"
+	},
+	"DownloadVideo": {
+		"message": "Завантажити відео"
+	},
+	"DownloadVideoFailed": {
+		"message": "Не вдалося завантажити це відео."
+	},
+	"DownloadVideoMerging": {
+		"message": "Об’єднання аудіо та відео…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Підготовка відео…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Розпочато завантаження відео."
 	},
 	"DownvoteColour": {
 		"message": "Пост: Проголосувати проти кольору"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Приховати логотип Reddit у рядку пошуку"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Приховати публікації з нульовою або негативною кармою"
+	},
 	"HideModerationButton": {
 		"message": "Сховати кнопку «Модерація»"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Посилання"
 	},
+	"Links": {
+		"message": "Посилання"
+	},
 	"Loading": {
 		"message": "Завантаження..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Старий / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Обхід стіни входу вимкнено, оскільки ви ввійшли в систему."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Не вдалося ввімкнути обхід. Спробуйте ще раз."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Ви можете й далі переглядати старий Reddit без входу або перейти до нового інтерфейсу Reddit."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Відкрити без входу"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit тепер вимагає обліковий запис для старого Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Перейти на reddit.com"
+	},
 	"OldUI": {
 		"message": "Старий"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Сторінка"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Щоб зміни набули чинності, оновіть сторінку."
 	},
 	"PositionHorizontally": {
 		"message": "Горизонтальне положення"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Замінити зображення на посилання у стрічках"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Замініть попередній перегляд посилання на текстове посилання"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Замінити відео на посилання у стрічках"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Замініть «Find anything» на «Search Reddit»"
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Замініть вставки YouTube на посилання"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Приховує вбудовані відео YouTube у публікаціях і замість цього показує посилання на відео."
 	},
 	"ReplyNotifications": {
 		"message": "Сповіщення про відповідь"
@@ -1245,7 +1317,7 @@
 		"message": "Змінити розмір шрифту"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Створити допис, Результати пошуку та сторінки вікі"
+		"message": "& r/popular, News, Explore, Створити допис, Результати пошуку та сторінки вікі"
 	},
 	"ResizeLayout": {
 		"message": "Змінити розмір каналу / публікацію"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Фільтрувати список спільнот"
+	},
+	"ShowExactVotes": {
+		"message": "Показати точні голоси за/проти"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Оцінює позитивні та негативні голоси за балом допису та часткою позитивних голосів. Приховано поблизу частки 50%, де оцінка стає нестабільною."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Оцінено за балом допису та часткою позитивних голосів."
 	},
 	"ShowMemberCount": {
 		"message": "Показати кількість учасників старого сабреддіта"

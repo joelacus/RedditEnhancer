@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Agregar etiqueta de usuario"
 	},
+	"Advanced": {
+		"message": "Avanzado"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Mostrar siempre las opciones de comentario"
 	},
@@ -144,7 +147,7 @@
 		"message": "Mejor cuadro de comentarios"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Muestre automáticamente las opciones de formato al comentar, agregue la combinación Ctrl/Cmd + Intro para enviar comentarios y oculte la barra de herramientas para cambiar al editor de texto enriquecido al configurar el compositor de Markdown como predeterminado."
+		"message": "Muestre automáticamente las opciones de formato al comentar y agregue el acceso directo Ctrl/Cmd + Enter para enviar comentarios."
 	},
 	"BionicBackgroundColour": {
 		"message": "Color de fondo biónico"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Cómprame un café"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Omitir el muro de inicio de sesión de Reddit antiguo (experimental)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Carga Reddit antiguo sin iniciar sesión enviando un user-agent de rastreador. Es experimental, puede dejar de funcionar y Reddit puede considerarlo un incumplimiento de su Acuerdo de Usuario. Úsalo bajo tu responsabilidad."
+	},
 	"Cancel": {
 		"message": "Cancelar"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Color"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Color del hipervínculo del comentario"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Comentario Hipervínculo Visitado Color"
 	},
 	"CommentImageThumbnails": {
 		"message": "Miniaturas de imágenes de comentarios"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "No mostrar de nuevo"
+	},
+	"DownloadingAudio": {
+		"message": "Descargando audio…"
+	},
+	"DownloadingVideo": {
+		"message": "Descargando vídeo…"
+	},
+	"DownloadVideo": {
+		"message": "Descargar Vídeo"
+	},
+	"DownloadVideoFailed": {
+		"message": "No se pudo descargar este vídeo."
+	},
+	"DownloadVideoMerging": {
+		"message": "Fusionando audio y vídeo..."
+	},
+	"DownloadVideoPreparing": {
+		"message": "Preparando vídeo..."
+	},
+	"DownloadVideoStarted": {
+		"message": "Se inició la descarga del vídeo."
 	},
 	"DownvoteColour": {
 		"message": "Publicación: Color del voto negativo"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Ocultar el logotipo de Reddit en la barra de búsqueda"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Ocultar publicaciones con 0 o karma negativo"
+	},
 	"HideModerationButton": {
 		"message": "Ocultar el botón «Moderación»"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Enlace"
 	},
+	"Links": {
+		"message": "Enlaces"
+	},
 	"Loading": {
 		"message": "Cargando..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Vieja / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "El bypass del muro de inicio de sesión se desactivó porque has iniciado sesión."
+	},
+	"OldRedditLoginWallError": {
+		"message": "No se pudo activar la omisión. Inténtalo de nuevo."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Puedes seguir navegando por Reddit antiguo sin iniciar sesión o continuar con la nueva interfaz de Reddit."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Abrir sin iniciar sesión"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit ahora requiere una cuenta para Reddit antiguo"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Ir a reddit.com"
+	},
 	"OldUI": {
 		"message": "Vieja"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Página"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Actualice la página para que los cambios surtan efecto."
 	},
 	"PositionHorizontally": {
 		"message": "Posicionamiento horizontal"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Reemplazar imágenes por enlaces en los feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Reemplazar la vista previa del enlace con un enlace de texto"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Reemplazar videos con enlaces en feeds"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Reemplazar «Find anything» por «Search Reddit»"
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Reemplace las incrustaciones de YouTube con enlaces"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Oculta publicaciones con videos de YouTube y muestra en su lugar un enlace al vídeo."
 	},
 	"ReplyNotifications": {
 		"message": "Notificaciones de respuesta"
@@ -1245,7 +1317,7 @@
 		"message": "Cambiar el tamaño de la fuente"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, crear publicaciones, resultados de búsqueda y páginas wiki"
+		"message": "& r/popular, News, Explore, crear publicaciones, resultados de búsqueda y páginas wiki"
 	},
 	"ResizeLayout": {
 		"message": "Cambiar el tamaño del feed / de la publicación"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrar lista de comunidades"
+	},
+	"ShowExactVotes": {
+		"message": "Mostrar votos a favor/en contra exactos"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estima los votos positivos y negativos a partir de la puntuación de la publicación y la proporción de votos positivos. Se oculta cerca de una proporción del 50%, donde la estimación se vuelve inestable."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimado a partir de la puntuación de la publicación y la proporción de votos positivos."
 	},
 	"ShowMemberCount": {
 		"message": "Mostrar el recuento de miembros del subreddit heredado"

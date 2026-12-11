@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Dodaj etykietę użytkownika"
 	},
+	"Advanced": {
+		"message": "Zaawansowane"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Zawsze wyświetlaj opcje komentarza"
 	},
@@ -144,7 +147,7 @@
 		"message": "Lepsze pole komentarzy"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automatycznie wyświetlaj opcje formatowania podczas komentowania, dodaj skrót Ctrl/Cmd + Enter do wysyłania komentarzy i ukryj pasek narzędzi przełączający się do edytora tekstu formatowanego, gdy ustawisz edytor składu Markdown jako domyślny."
+		"message": "Automatycznie pokazuj opcje formatowania podczas komentowania i dodaj skrót Ctrl/Cmd + Enter, aby przesyłać komentarze."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bioniczny kolor tła"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Kup mi kawę"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Obejdź ścianę logowania starego Reddita (eksperymentalne)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Ładuje starego Reddita bez logowania, wysyłając user-agent indeksującego. Funkcja jest eksperymentalna, może przestać działać, a Reddit może uznać to za naruszenie Umowy użytkownika. Używaj na własne ryzyko."
+	},
 	"Cancel": {
 		"message": "Anuluj"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Kolor"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Skomentuj Kolor hiperłącza"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Skomentuj Hiperłącze Odwiedzone Kolor"
 	},
 	"CommentImageThumbnails": {
 		"message": "Miniatury obrazów komentarzy"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Nie pokazuj ponownie"
+	},
+	"DownloadingAudio": {
+		"message": "Pobieram dźwięk…"
+	},
+	"DownloadingVideo": {
+		"message": "Pobieram film…"
+	},
+	"DownloadVideo": {
+		"message": "Pobierz wideo"
+	},
+	"DownloadVideoFailed": {
+		"message": "Nie można pobrać tego filmu."
+	},
+	"DownloadVideoMerging": {
+		"message": "Łączenie dźwięku i obrazu…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Przygotowuję film…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Rozpoczęło się pobieranie wideo."
 	},
 	"DownvoteColour": {
 		"message": "Wpis: Kolor oceny negatywnej"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Ukryj logo Reddit w pasku wyszukiwania"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Ukryj posty z zerowym lub ujemnym karą"
+	},
 	"HideModerationButton": {
 		"message": "Ukryj przycisk „Moderacja”"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Linki"
+	},
 	"Loading": {
 		"message": "Załadunek..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Stary / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Obejście ściany logowania zostało wyłączone, ponieważ jesteś zalogowany."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Nie udało się włączyć obejścia. Spróbuj ponownie."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Możesz dalej przeglądać starego Reddita bez logowania lub przejść do nowego interfejsu Reddita."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Otwórz bez logowania"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit wymaga teraz konta dla starego Reddita"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Przejdź do reddit.com"
+	},
 	"OldUI": {
 		"message": "Stary"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Strona"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Odśwież stronę, aby zmiany zaczęły obowiązywać."
 	},
 	"PositionHorizontally": {
 		"message": "Ustaw poziomo"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Zamień obrazy na linki w feedach"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Zamień podgląd łącza na łącze tekstowe"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Zamień filmy na linki w widżetach"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Zastąp „Find anything” na „Search Reddit“."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Zastąp osadzone treści YouTube linkami"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Ukrywa wstawienia wideo YouTube w postach i zamiast tego wyświetla link do wideo."
 	},
 	"ReplyNotifications": {
 		"message": "Powiadomienia o odpowiedziach"
@@ -1245,7 +1317,7 @@
 		"message": "Zmień rozmiar czcionki"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/wszystkie, r/popularne, Utwórz post, Wyniki wyszukiwania i strony wiki"
+		"message": "& r/popular, News, Explore, Utwórz post, Wyniki wyszukiwania i strony wiki"
 	},
 	"ResizeLayout": {
 		"message": "Zmień Rozmiar Kanału / Opublikuj"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrowanie listy społeczności"
+	},
+	"ShowExactVotes": {
+		"message": "Pokaż dokładne głosy za/przeciw"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Szacuje głosy pozytywne i negatywne na podstawie wyniku posta i wskaźnika głosów pozytywnych. Ukryte przy wskaźniku bliskim 50%, gdzie oszacowanie staje się niestabilne."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Oszacowane na podstawie wyniku posta i wskaźnika głosów pozytywnych."
 	},
 	"ShowMemberCount": {
 		"message": "Pokaż liczbę członków starego subreddit"

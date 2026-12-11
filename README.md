@@ -102,10 +102,11 @@ I welcome any help if you would like to improve or contribute new language trans
 |Autoplay GIFs|Autoplay GIFs on feeds (not videos).|3|
 |Autoplay Comment GIFs|Autoplay GIFs in comments on post pages.|3|
 |Numbered Post Images|Append numbers to each image in a post gallery.|3<br>1|
-|Add "Download Video" Button|Adds a button to video posts to download the video. It currently only supports mp4 URLs, not m3u8, so some posts will not have the download button.|3|
+|Add "Download Video" Button|Adds a button to video posts to download the video. HLS (m3u8) videos are downloaded as their best video and audio renditions and muxed into a single MP4 with sound.|3<br>1|
 |Add fade effect to text post previews|Adds a fade effect to the bottom of long text posts.|3|
 |Add Scrollbars To Images|Add a scrollbar to tall images so you can see the full width of the image, but scroll on the image to see more.|3|
 |Compact Post Link Previews|Makes the website image preview of link posts smaller and more compact.|3|
+|Replace Link Preview with a Text Link|Hides the link preview on link posts and shows a simple text link instead. On feeds only the thumbnail is hidden, since the text link is already shown.|3|
 |Hide Background Blur Behind Image Previews|Hides the blurred background on image posts.|3|
 |Just Open The Image|Opens just the image in a new tab when you click on it, instead of embedding it in a page.|3<br>1|
 |Max Image Post Height|Sets the maximum height of the post content. Note: This may set the image width to less than the "Max Image Width" value to keep the correct aspect ratio if "Scale Post To Fit Image" is enabled.|3|
@@ -116,7 +117,8 @@ I welcome any help if you would like to improve or contribute new language trans
 |Click Lightbox Background To Close|Close the image lightbox by clicking the background outside the image.|3|
 |Comment Image Hyperlink Thumbnails|Show an inline thumbnail for image links in comments. Click a thumbnail to open a fullscreen preview; imgur, postimg and ibb page links are resolved too. Includes a thumbnail width slider and an option to hide the original link.|3<br>1|
 |Replace Images with Links on Feeds|Hide post images and show text links instead on feeds. (Currently does not work with NSFW images).|3|
-|Replace Videos with Links on Feeds|Hide post videos and show text links instead on feeds. (Only works with .mp4 and .gif videos, .m3u8 links may be unplayable in other players).|3|
+|Replace Videos with Links on Feeds|Hide post videos and show text links instead on feeds. (Only works with .mp4 and .gif videos).|3|
+|Replace YouTube Embeds with Links|Hide YouTube video embeds in posts and show a link to the video instead. Timestamps and playlists in the original post link are kept.|3|
 |Scale Post To Fit Image|Dynamically scale the post vertically to fit the maximum height of the image.|3|
 |Scale Post To Fit Video|Dynamically scale the post vertically to fit the maximum height of the video.|3|
 |Hide recommended posts when video ends|Hide the end card of recommended posts when a video ends.|3|
@@ -131,6 +133,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Hide Thumbnails in Compact View|Hides the thumbnails on posts when viewing a feed in compact view.|3<br>1|
 |Hide Comment Karma|Hide the karma on comments.|3<br>1|
 |Hide Post Karma|Hide the karma on posts.|3<br>1|
+|Hide Posts With 0 Or Negative Karma|Hide posts in feeds that have 0 or negative karma.|3<br>1|
 |Hide "Community Highlights"|Hide the "Community Highlights" section at the top of some subreddits.|3|
 |Hide Community Status|Hide the community status icons next to the subreddit name in feeds and the sidebar.|3|
 |Hide Get New Reddit|Hides the "Get New Reddit" button on old reddit.|1|
@@ -189,14 +192,14 @@ I welcome any help if you would like to improve or contribute new language trans
 |Add a button to each post to mark it as read|Adds a button to each post in Compact view to mark it as read by adding the post URL to the browser history (requires the history permission). Requires "Mark posts as read when opening expandos" to be enabled.|3|
 |Mark posts as read when opening expandos in Compact view|When you open a Compact view comment, it will add the post URL to your browser history to mark it as visited/read.|3|
 |Add link to view crossposts in other subreddits|View crossposts of a post on the comments page, bringing back the "View discussions in other communities" link.|3|
-|Add Post Numbers|Number each post to keep track of how many you have scrolled passed.|3|
+|Add Post Numbers|Number each post to keep track of how many you have scrolled past. Works on any feed: home, popular, news, subreddit, profile, topic and custom feeds.|3|
 |Always Show Post Options|Moves the items in the post overflow menu into the post action bar for quicker access. You can toggle off any buttons you do not want to see.|3|
 |Always Show Comment Options|Moves the items in the comment overflow menu into the comment action bar for quicker access. You can toggle off any buttons you do not want to see.|3|
 |Remove icons from most comment buttons|This will hide any icons from the buttons in the action bar, if "Always Show Comment Options" is enabled.|3|
 |Auto Collapse AutoModerator Comment|Automatically collapses the top comment made by AutoModerator.|3<br>1|
 |Auto Expand & Load More Comments|Automatically load more and expand hidden comments on a post as you scroll down the page. This optionally can just be applied to negative karma comments that are collapsed by default.|3<br>1|
 |Show Profile Pictures On Comments|Add user profile pictures to the author's name on comments on Old Reddit.|1|
-|Better Comment Box|Automatically shows the formatting options when commenting, adds a Ctrl/Cmd + Enter shortcut to submit the comment, and hides the rich-text-editor toolbar toggle.|3|
+|Better Comment Box|Automatically shows the formatting options when commenting and adds a Ctrl/Cmd + Enter shortcut to submit the comment.|3|
 |Canned Messages|Create a list of frequently used messages/comments and copy them to the clipboard from the right click menu.|3<br>1|
 |Clean Link|Add a share option to copy post/comment links without tracking parameters. Optionally shorten to redd.it format.|3<br>1|
 |Default Feed Tab|Choose whether the home feed opens on "For You" or "Following" every time, or leave Reddit's remembered tab alone. Ignored while "Default Home Feed Sort Option" is enabled.|3|
@@ -213,9 +216,10 @@ I welcome any help if you would like to improve or contribute new language trans
 |Show Absolute Timestamps On Posts|Show the full time and date a post was published next to the relative timestamp in the post credit bar. The date and time format can be customised.|3<br>1|
 |Show navigation buttons to scroll to the next/previous root comment on a post|Scroll to the next/previous root/first comments on a post.|3<br>1|
 |Show Post Author|Shows the missing post author on the home, news and other feeds.|3|
-|Show Post Flair|Shows the missing post flair on the home and other feeds.|3|
+|Show Post Flair|Shows the post flair on any feed where Reddit omits it, such as the home, popular and news feeds. Posts whose flair Reddit already shows are left alone.|3|
 |Show Subreddit Member Count|Show the legacy subreddit member count on subreddit pages.|3<br>1|
 |Show Upvote Percentage in Post View|Show the upvote ratio/percentage next to the post karma. Also applied to comment pages.|3|
+|Show Exact Upvotes/Downvotes|Show the estimated upvote and downvote counts around the post score, and replace the abbreviated score with the exact number. Estimates are hidden near a 50% upvote ratio, where they are unstable.|3|
 |Sticky Sort|This keeps the feed sort options "Best, Hot, New, etc" at the top even when you scroll down the page.|1|
 |Username Hover Popup Delay|Set a custom delay for when hovering over a username before the user info card pops up.|3|
 
@@ -238,7 +242,7 @@ I welcome any help if you would like to improve or contribute new language trans
 |Drop Shadows|This adds a drop shadow around the feed, post and other elements so that they stand out more if you use a background image, or light mode. You can also use custom CSS.|3|
 |Force Reddit Dark Mode|Force Reddit to use dark mode by replacing the theme-light and theme-beta classes with theme-dark.|3|
 |Full Width Subreddit Banner|Stretch the subreddit banners to take the entire width of the browser window. Also moves the sort dropdown.|3|
-|Multicoloured Comment Thread Lines|Change the colours of the comment thread lines on the post page. You can set custom colours.|3|
+|Multicoloured Comment Thread Lines|Change the colours of the comment thread lines on the post page. You can set custom colours.|3<br>1|
 |Show the subreddit display name in its banner|Show the display name in the subreddit banner as well as the sub link name. Only applies on screens 960px wide or wider.|3|
 |Show vote buttons on the left|Move the post vote buttons to the left of the post instead of at the bottom.|3|
 |Highlight comments from the original poster (OP)|On a post comment page, highlight any comments made by the original poster.|3|
@@ -313,6 +317,8 @@ Build for Firefox:
 Build for Chromium based browsers:
 - development: `npm run build-dev-c`
 - production: `npm run build-c`
+
+[Optional login wall bypass build](https://github.com/joelacus/RedditEnhancer/wiki/Wall-Bypass-Build)
 
 # Privacy Policy
 Reddit Enhancer is a browser extension that provides tweaks and features for reddit.com. It is in no way officially endorsed or affiliated with Reddit in any way. 

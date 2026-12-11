@@ -228,6 +228,17 @@ export function restorePopupMediaOptions() {
 		console.log('Replace Post Videos With Links: ' + checked);
 	});
 
+	// Replace YouTube Embeds With Links
+	BROWSER_API.storage.sync.get(['replaceYouTubeEmbedsWithLinks'], function (result) {
+		const checked = result.replaceYouTubeEmbedsWithLinks === true;
+		const icon = document.querySelector('.icon-replace-youtube-embeds-with-links');
+		icon.classList.replace(checked ? 'icon-film' : 'icon-link', checked ? 'icon-link' : 'icon-film');
+		if (checked) highlightMenuIcon('media-tweaks');
+		document.querySelector('#checkbox-replace-youtube-embeds-with-links').checked = checked;
+		icon.style.backgroundColor = checked ? 'var(--accent)' : '';
+		console.log('Replace YouTube Embeds With Links: ' + checked);
+	});
+
 	/* = Text = */
 
 	// Text Post Preview Max Height
@@ -272,6 +283,17 @@ export function restorePopupMediaOptions() {
 		document.querySelector('.icon-compact-post-link-preview').style.backgroundColor = checked ? 'var(--accent)' : '';
 		if (checked) highlightMenuIcon('media-tweaks');
 		console.log('Compact Post Link Preview: ' + checked);
+	});
+
+	// Replace Post Link Preview With Text Link
+	BROWSER_API.storage.sync.get(['replacePostLinkPreviewWithTextLink'], function (result) {
+		const checked = result.replacePostLinkPreviewWithTextLink === true;
+		document.querySelector('#checkbox-replace-post-link-preview-with-text-link').checked = checked;
+		const icon = document.querySelector('.icon-replace-post-link-preview-with-text-link');
+		icon.classList.replace(checked ? 'icon-background' : 'icon-link', checked ? 'icon-link' : 'icon-background');
+		icon.style.backgroundColor = checked ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('media-tweaks');
+		console.log('Replace Post Link Preview With Text Link: ' + checked);
 	});
 
 	// Full Width Expandos

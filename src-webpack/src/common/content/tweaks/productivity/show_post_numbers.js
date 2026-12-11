@@ -4,15 +4,12 @@
  * @name showPostNumbers
  * @description Display the number count of posts in feeds.
  *
- * RE will actively scan and count posts in feeds, then display the post numbers in the info bar (Card view), next to
- * post titles (Classic view), or between the vote buttons and post information (Compact view). Post count resets when
- * navigating between pages or switching between views.
+ * RE scans the feed for posts and prefixes each post's credit bar with its position, resetting the count when the
+ * page or view changes. Any page that renders a shreddit-feed is numbered (home, popular, news, subreddit, profile,
+ * topic and custom feeds), so there is no route list to keep up to date.
  *
- * To mimic the Old UI style of post numbers where stickied posts are not counted, RE attempts to fetch the post data
- * of the first two posts if data-scroller-first is blank, which almost exclusively happens on subreddit pages.
- *
- * NOTE: on v3 UI, posts are dynamically loaded and replaced with a placeholder (i.e. not shreddit-post). Post number
- * track therefore may be lost if something wrong happens while user scrolls mid-page.
+ * NOTE: on v3 UI, posts are dynamically loaded and replaced with a placeholder (i.e. not shreddit-post). The post
+ * number track therefore may be lost if something goes wrong while the user scrolls mid-page.
  *
  * Compatibility: RV3 (New New UI) (2023-)
  */
@@ -33,65 +30,85 @@ let isAttaching = false;
 // Global variables to keep track of current view
 let postNumber, view;
 
+// Route + URL of the feed the counter belongs to, so SPA navigation starts a new count
+let feedKey = null;
+
 // Store cleanup function for the observer
 let observerCleanup = null;
 
 // ─── Enable/Disable The Feature ─────────────────────────────────────────────
 
 export function showPostNumbers(value) {
-	// Do not run post numbers on post and settings pages
-	const routeName = document.querySelector('shreddit-app')?.getAttribute('routename');
-	const feedRoutesv3 = ['frontpage', 'popular', 'subreddit', 'custom_feed'];
-
-	if (value) {
-		// Prevent the counter from resetting when navigating between SPA pages
-		if (!document.querySelector('.re-post-number')) postNumber = 1;
-		getCurrentView();
-		if (redditVersion === 'newnew' && feedRoutesv3.includes(routeName)) {
-			// Initial pass
-			attachPostCountRV3();
-			// Register with centralised observer manager
-			// Clean up any existing observer first
-			if (observerCleanup) {
-				observerCleanup();
-			}
-			const feed = document.querySelector('shreddit-feed');
-			if (feed) {
-				observerCleanup = registerMutationCallback(
-					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										let previousView = view;
-										getCurrentView();
-										if (view !== previousView) {
-											postNumber = 1;
-										}
-										attachPostCountRV3();
-									}, 1000);
-								}
-							});
-						});
-					},
-					{ childList: true, subtree: true },
-					'showPostNumbers',
-				);
-			}
-		}
-	} else {
-		// Cleanup observer
-		if (observerCleanup) {
-			observerCleanup();
-			observerCleanup = null;
-		}
-		const numbers = document.querySelectorAll('.re-post-number');
-		numbers.forEach((el) => {
-			el.remove();
-		});
-		postNumber = 1;
+	if (!value) {
+		teardownPostNumbers();
+		return;
 	}
+
+	// Drop the previous page's observer before attaching to the current feed.
+	teardownObserver();
+
+	if (redditVersion !== 'newnew') return;
+
+	// Post, comment, search and settings pages have no feed to number.
+	const feed = document.querySelector('shreddit-feed');
+	if (!feed) return;
+
+	// Restart at 1 when the SPA loads another feed (including another subreddit, sort or view), or when
+	// Reddit replaced the feed while keeping this one attached.
+	const currentFeedKey = getFeedKey();
+	if (currentFeedKey !== feedKey || !document.querySelector('.re-post-number')) {
+		resetCounter();
+	}
+	feedKey = currentFeedKey;
+
+	getCurrentView();
+
+	// Initial pass
+	attachPostCountRV3();
+
+	// Register with centralised observer manager
+	observerCleanup = registerMutationCallback(
+		feed,
+		() => {
+			let previousView = view;
+			getCurrentView();
+			if (view !== previousView) {
+				// A new view renders new posts, so number them from the start.
+				resetCounter();
+			}
+			attachPostCountRV3();
+		},
+		{ childList: true, subtree: true },
+		'showPostNumbers',
+		100, // Debounce; Reddit inserts the post and then fills in its credit bar
+	);
+}
+
+// Identify the feed currently shown. Reddit reuses the same components between routes, so the URL is the
+// only reliable signal that the numbering should start over.
+function getFeedKey() {
+	const routeName = document.querySelector('shreddit-app')?.getAttribute('routename') || '';
+	return `${routeName}|${location.pathname}${location.search}`;
+}
+
+function resetCounter() {
+	document.querySelectorAll('.re-post-number').forEach((el) => {
+		el.remove();
+	});
+	postNumber = 1;
+}
+
+function teardownObserver() {
+	if (observerCleanup) {
+		observerCleanup();
+		observerCleanup = null;
+	}
+}
+
+function teardownPostNumbers() {
+	teardownObserver();
+	resetCounter();
+	feedKey = null;
 }
 
 function getCurrentView() {
@@ -101,36 +118,25 @@ function getCurrentView() {
 }
 
 function attachPostCountRV3() {
-	const isCommentPage = window.location.href.match('https://.*.reddit.com/r/.*/comments/.*');
-	if (isAttaching || isCommentPage) return;
+	if (isAttaching) return;
 	isAttaching = true;
 
-	// Get a NodeList of currently displaying posts and convert it to an array
+	try {
+		document.querySelectorAll('shreddit-post').forEach((post) => {
+			if (post.querySelector('.re-post-number')) return;
 
-	const posts = document.querySelectorAll('shreddit-post');
-	let postArray = [...posts];
+			// The credit bar exists in both card and compact view (span and div).
+			// Posts without one yet are skipped; a later mutation retries them.
+			const el = post.querySelector('[id*="feed-post-credit-bar-t3_"]');
+			if (!el) return;
 
-	postArray.forEach((post) => {
-		if (!post.querySelector('.re-post-number')) {
-			let el, span;
-
-			switch (view) {
-				case 'cardView':
-					el = post.querySelector('span[id*="feed-post-credit-bar-t3_"]');
-					break;
-				case 'compactView':
-					el = post.querySelector('div[id*="feed-post-credit-bar-t3_"]');
-					break;
-			}
-
-			span = document.createElement('span');
+			const span = document.createElement('span');
 			span.className = 're-post-number';
 			span.textContent = `${postNumber++} •`;
-
 			el.insertBefore(span, el.firstChild);
-		}
-	});
-
-	// Finished attaching post numbers. Let's reset the flag
-	isAttaching = false;
+		});
+	} finally {
+		// Always reset, otherwise one missing credit bar would silently stop the numbering.
+		isAttaching = false;
+	}
 }

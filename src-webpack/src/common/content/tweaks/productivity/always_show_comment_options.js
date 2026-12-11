@@ -7,19 +7,63 @@
  * Compatibility: RV3 (New New UI) (2023-)
  */
 
+import i18next from 'i18next';
 import { debounce } from '../../../utilities/debounce';
-import { showBannerMessage } from '../../banner_message';
+import { showToast } from '../../../utilities/toast_notification';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
+const defaultOverflowButtons = ['award', 'share', 'save', 'report', 'follow', 'edit', 'delete', 'brand-affiliate', 'reply-notifications'];
+
 let hideCommentBtnIcons = false;
-let overflowButtons = ['award', 'share', 'save', 'report', 'follow', 'edit', 'delete', 'brand-affiliate', 'reply-notifications'];
+let overflowButtons = [...defaultOverflowButtons];
 let otherButtons = [];
+
+// Move the overflow menu buttons to the action row
+const menuActions = [
+	{
+		name: 'save',
+		slot: 'comment-save',
+		selector: '.save-comment-menu-button > div',
+	},
+	{
+		name: 'follow',
+		slot: 'comment-follow',
+		selector: '.follow-comment-menu-button > div',
+	},
+	{
+		name: 'report',
+		slot: 'comment-report',
+		selector: 'faceplate-tracker[noun="report"] li div',
+	},
+	{
+		name: 'edit',
+		slot: 'comment-edit',
+		selector: 'faceplate-tracker[noun="edit"] li div',
+	},
+	{
+		name: 'delete',
+		slot: 'comment-delete',
+		selector: 'faceplate-tracker[noun="delete"] li div',
+	},
+	{
+		name: 'brand-affiliate',
+		slot: 'comment-brand-affiliate',
+		selector: '.brand-affiliate-menu-button > div',
+	},
+	{
+		name: 'reply-notifications',
+		slot: 'comment-send-replies',
+		selector: 'faceplate-tracker[noun^="overflow_send_replies_"] li div',
+	},
+];
 
 export function loadAlwaysShowCommentOptions() {
 	BROWSER_API.storage.sync.get(['alwaysShowCommentOptions', 'hideCommentAwardOption', 'hideCommentShareOption', 'hideCommentSaveOption', 'hideCommentReportOption', 'hideCommentFollowOption', 'hideCommentEditOption', 'hideCommentDeleteOption', 'hideCommentBrandAffiliateOption', 'hideCommentReplyNotificationsOption', 'removeCommentButtonIcons'], function (result) {
 		if (result.alwaysShowCommentOptions === true) {
-			hideCommentBtnIcons = result.removeCommentButtonIcons;
+			hideCommentBtnIcons = result.removeCommentButtonIcons === true;
+			overflowButtons = [...defaultOverflowButtons];
+			otherButtons = [];
 			if (result.hideCommentAwardOption === true && !otherButtons.includes('award')) otherButtons.push('award');
 			if (result.hideCommentShareOption === true && !otherButtons.includes('share')) otherButtons.push('share');
 			if (result.hideCommentSaveOption === true) overflowButtons = overflowButtons.filter((action) => action !== 'save');
@@ -34,10 +78,32 @@ export function loadAlwaysShowCommentOptions() {
 	});
 }
 
-let borderRadius;
-
 // Store cleanup function for the scroll event
 let commentsScrollCleanup = null;
+
+// Invalidates pending retries when the feature is reloaded or disabled.
+let attachRetryToken = 0;
+
+// Rows attached in the current batch, re-checked once the menu has had time to
+// render late items.
+const pendingMenuChecks = new Set();
+const recheckCommentMenus = debounce(() => {
+	pendingMenuChecks.forEach((commentActionRow) => {
+		if (commentActionRow.isConnected) refreshCommentMenu(commentActionRow);
+	});
+	pendingMenuChecks.clear();
+}, 1000);
+
+// Some menus only render (some of) their items once the comment is in view, so
+// retry a few times even when the page is not scrolled.
+function scheduleAttachRetries(token) {
+	[1000, 3000, 6000, 10000].forEach((delay) => {
+		setTimeout(() => {
+			if (token !== attachRetryToken) return;
+			document.querySelectorAll('shreddit-comment-action-row').forEach(attachOrRefreshCommentRow);
+		}, delay);
+	});
+}
 
 // ─── Enable/Disable The Feature ─────────────────────────────────────────────
 
@@ -45,32 +111,43 @@ export function alwaysShowCommentOptions(value) {
 	const routeName = document.querySelector('shreddit-app')?.getAttribute('routename');
 	const feedRoutes = ['post_page', 'comments_page'];
 	if (redditVersion === 'newnew' && value && feedRoutes.includes(routeName)) {
-		// Attach menu options to posts and comment action rows already present on the page
+		// Attach menu options to comment action rows already present on the page
 		document.querySelectorAll('shreddit-comment-action-row').forEach(attachCommentMenu);
+
+		// Retry rows whose menu rendered after the first pass
+		const token = ++attachRetryToken;
+		scheduleAttachRetries(token);
 
 		// Clean up any existing scroll events first
 		if (commentsScrollCleanup) {
 			commentsScrollCleanup();
 		}
 
-		// Add scroll event listener for post_detail pages with debounce
-		if (document.querySelector('shreddit-app[pagetype="post_detail"]')) {
-			const debouncedScrollHandler = debounce(() => {
-				document.querySelectorAll('shreddit-comment-action-row:not(.re-comment-options-attached)').forEach(attachCommentMenu);
-			}, 100);
+		// Comments are added as the page scrolls on both post and single comment pages.
+		const debouncedScrollHandler = debounce(() => {
+			document.querySelectorAll('shreddit-comment-action-row:not(.re-comment-options-attached)').forEach(attachCommentMenu);
+		}, 100);
 
-			window.addEventListener('scroll', debouncedScrollHandler);
-			commentsScrollCleanup = () => {
-				window.removeEventListener('scroll', debouncedScrollHandler);
-			};
-		}
+		window.addEventListener('scroll', debouncedScrollHandler);
+		commentsScrollCleanup = () => {
+			window.removeEventListener('scroll', debouncedScrollHandler);
+		};
 	} else {
-		// Cleanup scroll event listener
+		// Cancel pending retries and clean up the scroll event listener
+		attachRetryToken++;
 		if (commentsScrollCleanup) {
 			commentsScrollCleanup();
 			commentsScrollCleanup = null;
 		}
-		showBannerMessage('info', '[RedditEnhancer] Please refresh the page for the changes to take effect.');
+		showToast('warn', `${i18next.t('PleaseRefreshThePage.message')}`, { noTimeout: true });
+	}
+}
+
+function attachOrRefreshCommentRow(commentActionRow) {
+	if (commentActionRow.classList.contains('re-comment-options-attached')) {
+		refreshCommentMenu(commentActionRow);
+	} else {
+		attachCommentMenu(commentActionRow);
 	}
 }
 
@@ -78,114 +155,51 @@ function attachCommentMenu(commentActionRow) {
 	if (commentActionRow.classList.contains('re-comment-options-attached')) return;
 
 	// Check for all necessary elements
-	commentActionRow.classList.add('overflow-y-hidden');
 	const overflowMenuContainer = commentActionRow.querySelector('shreddit-overflow-menu');
 	if (!overflowMenuContainer) return;
-	overflowMenuContainer.removeAttribute('should-use-bottom-sheet');
-	overflowMenuContainer.setAttribute('slot', 'comment-overflow-menu');
 	const overflowSlot = commentActionRow.shadowRoot?.querySelector('slot[name="overflow"]');
 	const overflowMenu = overflowMenuContainer.shadowRoot?.querySelector('faceplate-dropdown-menu, faceplate-bottom-sheet, faceplate-menu');
 	if (!overflowSlot || !overflowMenu) return;
 
-	// Initialise the shadow DOM slots for the buttons, appending after the overflow slot
-	['overflow-menu', 'send-replies', 'brand-affiliate', 'delete', 'edit', 'follow', 'report', 'save', 'share-as-post', 'share'].forEach(function (action) {
-		const slot = document.createElement('slot');
-		slot.name = `comment-${action}`;
-		overflowSlot.insertAdjacentElement('afterend', slot);
-	});
-	//overflowSlot.remove();
+	// Don't attach before Reddit has rendered the menu: the row would be marked
+	// as attached with nothing moved and would never be retried. An existing but
+	// empty menu is still ready, so its orphaned trigger can be hidden.
+	const menuReady = overflowMenu.children.length > 0 || !!overflowMenuContainer.querySelector('[slot="devvit-context-actions"]');
+	if (!menuReady) return;
 
-	// Move the overflow menu buttons to the action row
-	[
-		{
-			name: 'save',
-			slot: 'comment-save',
-			selector: '.save-comment-menu-button > div',
-			remove: '.save-comment-menu-button',
-		},
-		{
-			name: 'follow',
-			slot: 'comment-follow',
-			selector: '.follow-comment-menu-button > div',
-			remove: '.follow-comment-menu-button',
-		},
-		{
-			name: 'report',
-			slot: 'comment-report',
-			selector: 'faceplate-tracker[noun="report"] li div',
-			remove: 'faceplate-tracker[noun="report"]',
-		},
-		{
-			name: 'edit',
-			slot: 'comment-edit',
-			selector: 'faceplate-tracker[noun="edit"] li div',
-			remove: 'faceplate-tracker[noun="edit"]',
-		},
-		{
-			name: 'delete',
-			slot: 'comment-delete',
-			selector: 'faceplate-tracker[noun="delete"] li div',
-			remove: 'faceplate-tracker[noun="delete"]',
-		},
-		{
-			name: 'brand-affiliate',
-			slot: 'comment-brand-affiliate',
-			selector: '.brand-affiliate-menu-button > div',
-			remove: '.brand-affiliate-menu-button',
-		},
-		{
-			name: 'reply-notifications',
-			slot: 'comment-send-replies',
-			selector: 'faceplate-tracker[noun="overflow_send_replies_disable"] li div',
-			remove: 'faceplate-tracker[noun="overflow_send_replies_disable"]',
-		},
-	]
-		.filter((action) => overflowButtons.includes(action.name))
-		.map((action) => {
-			const button = overflowMenu.querySelector(action.selector);
-			if (button) {
-				// Special handling for award and share: just hide them
-				if (action.slot === 'comment-edit') {
-					const dropdown = commentActionRow.querySelector('shreddit-overflow-menu').shadowRoot.querySelector('rpl-dropdown');
-					dropdown.append(button);
-					dropdown.querySelector('faceplate-tracker').style.display = 'none';
-					button.setAttribute('style', '');
-					button.className = 'button border-md relative text-caption-1 button-plain-weak inline-flex items-center p-2xs font-semibold rounded-sm';
-					if (borderRadius) button.style.borderRadius = `${borderRadius}px`;
-					const text = button.querySelector('.text-14')?.textContent ?? button.querySelector('.text-body-2')?.textContent ?? 'Edit Comment';
-					const span = document.createElement('span');
-					span.className = 'text-12';
-					span.textContent = text;
-					button.replaceChildren(span);
-				} else {
-					Object.assign(button, {
-						slot: action.slot,
-						className: 'button border-md relative text-caption-1 button-plain-weak inline-flex items-center p-2xs font-semibold rounded-sm',
-						style: '',
-					});
-					button.querySelector(':scope span').className = 'flex items-center';
-					const icon = button.querySelector('span > span');
-					icon.className = 'flex text-body-1';
-					button.querySelector('svg')?.setAttribute('height', '16');
-					const text = button.querySelector('span > span + span > span');
-					button.querySelector('.text-body-2').className = '';
-					if (icon && text) {
-						icon.classList.remove('h-xl', 'w-xl');
-						if (hideCommentBtnIcons) icon.classList.add('hidden');
-					}
-					button.querySelector('span > span + span')?.classList.remove('py-[var(--rem6)]');
-					if (text) {
-						text.classList.replace('text-14', 'text-12');
-					}
-					button.querySelector('span + span > .h-lg')?.classList.remove('h-lg');
-					commentActionRow.appendChild(button);
-					//overflowMenu.querySelector(action.remove)?.remove();
-				}
-			}
+	commentActionRow.classList.add('overflow-y-hidden');
+	overflowMenuContainer.removeAttribute('should-use-bottom-sheet');
+	overflowMenuContainer.setAttribute('slot', 'comment-overflow-menu');
+	overflowMenuContainer.style.flexShrink = '0';
+
+	// Initialise the shadow DOM slots for the buttons, appending after the overflow slot
+	if (!commentActionRow.shadowRoot.querySelector('slot[name="comment-save"]')) {
+		['overflow-menu', 'send-replies', 'brand-affiliate', 'delete', 'edit', 'follow', 'report', 'save', 'share-as-post', 'share'].forEach(function (action) {
+			const slot = document.createElement('slot');
+			slot.name = `comment-${action}`;
+			overflowSlot.insertAdjacentElement('afterend', slot);
 		});
+	}
+
+	// Move the buttons that have rendered, then set the trigger visibility.
+	moveMenuButtons(commentActionRow, overflowMenuContainer, overflowMenu);
+	updateOverflowTrigger(commentActionRow);
+
+	// Let the action bar wrap instead of scrolling horizontally when it overflows.
+	const actionsBar = commentActionRow.shadowRoot.querySelector('.comment-actions');
+	const actionsInner = actionsBar?.querySelector(':scope > div');
+	if (actionsBar) {
+		actionsBar.style.maxHeight = 'none';
+		actionsBar.style.height = 'auto';
+	}
+	if (actionsInner) {
+		actionsInner.style.flexWrap = 'wrap';
+		actionsInner.style.maxHeight = 'none';
+		actionsInner.style.rowGap = '4px';
+	}
 
 	// Hide other buttons in the action bar
-	otherButtons.map((name) => {
+	otherButtons.forEach((name) => {
 		if (name === 'award') {
 			document.querySelectorAll('award-button').forEach((el) => {
 				el.style.display = 'none';
@@ -196,17 +210,6 @@ function attachCommentMenu(commentActionRow) {
 			});
 		}
 	});
-
-	// If comment-overflow-menu is empty, remove it
-	/*if (!overflowMenuContainer.querySelector('div[slot="devvit-context-actions"]') && !overflowMenu.querySelector('faceplate-tracker[noun="edit"]')) {
-		overflowMenuContainer.remove();
-	} else {
-		const button = overflowMenuContainer.shadowRoot?.querySelector('button');
-		if (button) {
-			button.className = 'button border-md relative text-caption-1 button-plain-weak inline-flex items-center p-2xs font-semibold rounded-sm';
-			button.setAttribute('style', 'height: initial;');
-		}
-	}*/
 
 	// Stylise the current options on screen: reply, share, award, insight
 	const commentBtn = commentActionRow.querySelector('faceplate-tracker[noun="reply_comment"] button, faceplate-tracker[noun="reply"] a');
@@ -254,41 +257,141 @@ function attachCommentMenu(commentActionRow) {
 	}
 
 	commentActionRow.classList.add('re-comment-options-attached');
+	pendingMenuChecks.add(commentActionRow);
+	recheckCommentMenus();
 }
+
+// Re-run the moves and the trigger visibility for an attached row, picking up
+// menu items that rendered after the first pass.
+function refreshCommentMenu(commentActionRow) {
+	const overflowMenuContainer = commentActionRow.querySelector('shreddit-overflow-menu');
+	const overflowMenu = overflowMenuContainer?.shadowRoot?.querySelector('faceplate-dropdown-menu, faceplate-bottom-sheet, faceplate-menu');
+	if (!overflowMenuContainer || !overflowMenu) return;
+
+	moveMenuButtons(commentActionRow, overflowMenuContainer, overflowMenu);
+	updateOverflowTrigger(commentActionRow);
+}
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+
+// Move whatever menu items are currently rendered. Safe to call again: moved
+// buttons are no longer descendants of the menu, so they are skipped.
+function moveMenuButtons(commentActionRow, overflowMenuContainer, overflowMenu) {
+	menuActions
+		.filter((action) => overflowButtons.includes(action.name))
+		.forEach((action) => {
+			const button = overflowMenu.querySelector(action.selector);
+			if (!button) return;
+
+			if (action.slot === 'comment-edit') {
+				// Keep the edit button inside the dropdown so its click handler keeps working,
+				// but lay it out inline before the overflow trigger.
+				const dropdown = overflowMenuContainer.shadowRoot.querySelector('rpl-dropdown');
+				const triggerTracker = dropdown?.querySelector('faceplate-tracker[noun="overflow_menu"]');
+				if (!dropdown || !triggerTracker) return;
+				const editTracker = button.closest('faceplate-tracker');
+				dropdown.insertBefore(button, triggerTracker);
+				if (editTracker) editTracker.style.display = 'none';
+				styleCommentButton(button);
+				button.dataset.reInlineEdit = '';
+				dropdown.style.display = 'inline-flex';
+				dropdown.style.alignItems = 'center';
+				dropdown.style.gap = '4px';
+			} else {
+				styleCommentButton(button);
+				button.slot = action.slot;
+				commentActionRow.appendChild(button);
+			}
+		});
+}
+
+// Apply the compact inline button style shared by the moved menu actions.
+function styleCommentButton(button) {
+	button.className = 'button border-md relative text-caption-1 button-plain-weak inline-flex items-center p-2xs font-semibold rounded-sm';
+	button.setAttribute('style', '');
+
+	const leading = button.querySelector(':scope > span') || button.querySelector('span');
+	if (leading) leading.className = 'flex items-center';
+
+	const icon = button.querySelector('span > span');
+	if (icon) {
+		icon.className = 'flex text-body-1';
+		if (hideCommentBtnIcons) icon.classList.add('hidden');
+	}
+
+	button.querySelector('svg')?.setAttribute('height', '16');
+
+	button.querySelector('.text-body-2')?.classList.remove('text-body-2');
+	button.querySelector('span > span + span')?.classList.remove('py-[var(--rem6)]');
+	button.querySelector('span > span + span > span')?.classList.replace('text-14', 'text-12');
+	button.querySelector('span + span > .h-lg')?.classList.remove('h-lg');
+}
+
+// Whether the overflow menu still has anything to show once the moved buttons are gone.
+function menuHasVisibleItems(overflowMenuContainer, overflowMenu) {
+	if (overflowMenuContainer.querySelector('[slot="devvit-context-actions"]')) return true;
+
+	return [...overflowMenu.children].some((item) => {
+		if (item.tagName === 'SLOT') return false;
+		if (getComputedStyle(item).display === 'none') return false;
+
+		const listItem = item.matches('li') ? item : item.querySelector('li');
+		if (listItem && getComputedStyle(listItem).display === 'none') return false;
+
+		return item.textContent.trim() !== '';
+	});
+}
+
+// Show the "..." button only when the menu has items, and keep the inline edit button reachable.
+function updateOverflowTrigger(commentActionRow) {
+	const overflowMenuContainer = commentActionRow.querySelector('shreddit-overflow-menu');
+	const shadowRoot = overflowMenuContainer?.shadowRoot;
+	const overflowMenu = shadowRoot?.querySelector('faceplate-dropdown-menu, faceplate-bottom-sheet, faceplate-menu');
+	const triggerTracker = shadowRoot?.querySelector('faceplate-tracker[noun="overflow_menu"]');
+	const dropdown = shadowRoot?.querySelector('rpl-dropdown');
+	if (!overflowMenuContainer || !overflowMenu || !triggerTracker || !dropdown) return;
+
+	const hasMenuItems = menuHasVisibleItems(overflowMenuContainer, overflowMenu);
+	const hasInlineEdit = !!dropdown.querySelector('[data-re-inline-edit]');
+	triggerTracker.style.display = hasMenuItems ? '' : 'none';
+	overflowMenuContainer.style.display = hasMenuItems || hasInlineEdit ? '' : 'none';
+}
+
+// ─── Popup Change Handlers ──────────────────────────────────────────────────
 
 export function hideCommentAwardOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentBrandAffiliateOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentDeleteOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentEditOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentFollowOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentReplyNotificationsOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentReportOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentSaveOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function hideCommentShareOption() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 export function removeCommentButtonIcons() {
-	refreshRequiredBanner();
+	refreshRequiredToast();
 }
 
-function refreshRequiredBanner() {
+function refreshRequiredToast() {
 	BROWSER_API.storage.sync.get(['alwaysShowCommentOptions'], function (result) {
-		if (result.alwaysShowCommentOptions === true) showBannerMessage('info', '[RedditEnhancer] Change requires a page refresh to take effect.');
+		if (result.alwaysShowCommentOptions === true) showToast('warn', `${i18next.t('PleaseRefreshThePage.message')}`, { noTimeout: true });
 	});
 }

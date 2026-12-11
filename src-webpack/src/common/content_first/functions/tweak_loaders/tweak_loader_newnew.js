@@ -38,6 +38,7 @@ import { loadHideHomeSidebar, loadHidePostSidebar, loadHideRelatedPostsSection, 
 import { loadHideJoinButtonOnPosts } from '../../../content/tweaks/hide_elements/hide_post_join_button';
 import { loadHideJoinConversation } from '../../../content/tweaks/hide_elements/hide_join_conversation';
 import { loadHideJoinConversationPageBottom } from '../../../content/tweaks/hide_elements/hide_join_conversation_page_bottom';
+import { loadHideLowKarmaPosts } from '../../../content/tweaks/hide_elements/hide_low_karma_posts';
 import { loadHidePageFooter } from '../../../content/tweaks/hide_elements/hide_page_footer';
 import { loadHidePostBackButton } from '../../../content/tweaks/hide_elements/hide_post_back_button';
 import { loadHidePostComments } from '../../../content/tweaks/hide_elements/hide_post_comments';
@@ -108,6 +109,7 @@ export function tweakLoaderNewNew() {
 	loadHideCommunityHighlights();
 	loadHideSearchSidebarNsfwUsers();
 	loadHideHomeFeed();
+	loadHideLowKarmaPosts();
 	loadPostFontWeight();
 	loadHidePostDivider();
 	loadHideBlurredMediaBackground();

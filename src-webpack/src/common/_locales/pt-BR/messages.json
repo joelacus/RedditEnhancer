@@ -26,11 +26,23 @@
 	"KeywordsBlockInfoScopes": {
 		"message": "Bloqueia publicações quando uma palavra-chave corresponde ao título ou ao conteúdo da publicação, dependendo dos escopos selecionados no Gerenciador de bloqueio."
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"New": {
 		"message": "Novos"
 	},
 	"OpenPostInNewTabInfoLink": {
 		"message": "Configurações de usuário > Configurações dos feeds > Abrir posts em nova aba"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Esconde publicações com incorporações de vídeo do YouTube e exibe, em vez disso, um link para o vídeo."
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estima votos positivos e negativos a partir da pontuação da publicação e da proporção de votos positivos. Oculto perto de uma proporção de 50%, onde a estimativa se torna instável."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimado a partir da pontuação da publicação e da proporção de votos positivos."
 	},
 	"SubredditBlockInfoScopes": {
 		"message": "Oculta as publicações dos subreddits listados nos feeds e bloqueia suas páginas de publicações/comentários. Os bloqueios com escopo de página também bloqueiam as páginas próprias do subreddit. Defina os escopos de cada subreddit no Gerenciador de Bloqueios."

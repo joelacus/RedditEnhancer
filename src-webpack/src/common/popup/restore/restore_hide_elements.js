@@ -714,6 +714,17 @@ export function restorePopupHideElementsOptions() {
 		console.log('Hide Repost Button: ' + checked);
 	});
 
+	// Hide Posts With 0 Or Negative Karma
+	BROWSER_API.storage.sync.get(['hideLowKarmaPosts'], function (result) {
+		const checked = result.hideLowKarmaPosts === true;
+		document.querySelector('#checkbox-hide-low-karma-posts').checked = checked;
+		const icon = document.querySelector('.icon-hide-low-karma-posts');
+		icon.style.backgroundColor = checked === true ? 'var(--accent)' : '';
+		icon.classList.replace(checked ? 'icon-show' : 'icon-hide', checked ? 'icon-hide' : 'icon-show');
+		if (checked) highlightMenuIcon('hide-elements');
+		console.log('Hide Low Karma Posts: ' + checked);
+	});
+
 	// Hide Related Communities
 	BROWSER_API.storage.sync.get(['hideRelatedCommunities'], function (result) {
 		const checked = result.hideRelatedCommunities === true;

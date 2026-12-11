@@ -116,13 +116,15 @@ function loadTheme() {
 	});
 
 	// Add theme styles while the page is still loading.
-	BROWSER_API.storage.sync.get(['themeHeaderBackgroundColour', 'themeHeaderTextColour', 'themePostBackgroundColour', 'themePostBorderColour', 'themePostCommentsTextColour1', 'themePostCommentsTextColour2', 'themePostContentAndCommentsLinkColour', 'themePostTextColour1', 'themeCodeBlockColourCSS', 'themePostTextColour2', 'themePostFollowedTextColour', 'themePostVisitedTextColour', 'themeSearchbarBgColour', 'themeSearchbarBorderColour', 'themeSearchbarDropdownBgColour', 'themeSidebarBgColour', 'themeSidebarTextColour', 'themeSidemenuBgColour', 'themeSidemenuButtonHoverColour', 'themeSidemenuTextColour', 'themePostUpvoteColour', 'themePostDownvoteColour', 'themePostCommentActionRowColour', 'themePostTableBorderColour', 'themeSubHeaderBackgroundColour', 'themeProfileHeaderBgColour'], function (result) {
+	BROWSER_API.storage.sync.get(['themeHeaderBackgroundColour', 'themeHeaderTextColour', 'themePostBackgroundColour', 'themePostBorderColour', 'themePostCommentsTextColour1', 'themePostCommentsTextColour2', 'themeCommentHyperlinkColour', 'themeCommentHyperlinkVisitedColour', 'themePostContentAndCommentsLinkColour', 'themePostTextColour1', 'themeCodeBlockColourCSS', 'themePostTextColour2', 'themePostFollowedTextColour', 'themePostVisitedTextColour', 'themeSearchbarBgColour', 'themeSearchbarBorderColour', 'themeSearchbarDropdownBgColour', 'themeSidebarBgColour', 'themeSidebarTextColour', 'themeSidemenuBgColour', 'themeSidemenuButtonHoverColour', 'themeSidemenuTextColour', 'themePostUpvoteColour', 'themePostDownvoteColour', 'themePostCommentActionRowColour', 'themePostTableBorderColour', 'themeSubHeaderBackgroundColour', 'themeProfileHeaderBgColour'], function (result) {
 		themeHeaderBackgroundColour(result.themeHeaderBackgroundColour);
 		themeHeaderTextColour(result.themeHeaderTextColour);
 		themePostBackgroundColour(result.themePostBackgroundColour);
 		themePostBorderColour(result.themePostBorderColour);
 		themePostCommentsTextColour1(result.themePostCommentsTextColour1);
 		themePostCommentsTextColour2(result.themePostCommentsTextColour2);
+		themeCommentHyperlinkColour(result.themeCommentHyperlinkColour);
+		themeCommentHyperlinkVisitedColour(result.themeCommentHyperlinkVisitedColour);
 		themePostContentAndCommentsLinkColour(result.themePostContentAndCommentsLinkColour);
 		themePostTextColour1(result.themePostTextColour1);
 		themePostTableBorderColour(result.themePostTableBorderColour);
@@ -312,6 +314,9 @@ export function themeSubHeaderBackgroundColour(value) {
 									div.masthead:not(:has(#subreddit-banner-img[class*="image:var"])) #subreddit-banner-img {
 										border-bottom-left-radius: 0 !important;
 										border-bottom-right-radius: 0 !important;
+									}
+									#right-sidebar-container {
+										margin-top: 1.5rem;
 									}`;
 		document.head.insertBefore(styleElement, document.head.firstChild);
 	} else {
@@ -704,6 +709,70 @@ export function themePostCommentsTextColour2CSS(value) {
 	if (redditVersion === 'newnew') {
 		BROWSER_API.storage.sync.get(['themePostCommentsTextColour2'], function (result) {
 			if (result.themePostCommentsTextColour2) setThemeProperty('--re-theme-post-comments-text-2', value);
+		});
+	}
+}
+
+// Comment Hyperlink Colour
+export function themeCommentHyperlinkColour(value) {
+	if (redditVersion === 'newnew' && value) {
+		BROWSER_API.storage.sync.get(['themeCommentHyperlinkColourCSS'], function (result) {
+			themeCommentHyperlinkColourCSS(result.themeCommentHyperlinkColourCSS);
+		});
+		if (document.head.querySelector('style[id="re-theme-comment-hyperlink-colour"]')) return;
+		const styleElement = document.createElement('style');
+		styleElement.id = 're-theme-comment-hyperlink-colour';
+		styleElement.textContent = `shreddit-comment .md a[href],
+									shreddit-profile-comment .md a[href] {
+										color: var(--re-theme-comment-hyperlink-fg, var(--color-a-default)) !important;
+									}`;
+		document.head.insertBefore(styleElement, document.head.firstChild);
+	} else {
+		document.documentElement.style.removeProperty('--re-theme-comment-hyperlink-fg');
+		const dynamicStyleElements = document.querySelectorAll('style[id="re-theme-comment-hyperlink-colour"]');
+		dynamicStyleElements.forEach((element) => {
+			element.remove();
+		});
+	}
+}
+
+// Comment Hyperlink Colour CSS
+export function themeCommentHyperlinkColourCSS(value) {
+	if (redditVersion === 'newnew') {
+		BROWSER_API.storage.sync.get(['themeCommentHyperlinkColour'], function (result) {
+			if (result.themeCommentHyperlinkColour) setThemeProperty('--re-theme-comment-hyperlink-fg', value);
+		});
+	}
+}
+
+// Comment Hyperlink Visited Colour
+export function themeCommentHyperlinkVisitedColour(value) {
+	if (redditVersion === 'newnew' && value) {
+		BROWSER_API.storage.sync.get(['themeCommentHyperlinkVisitedColourCSS'], function (result) {
+			themeCommentHyperlinkVisitedColourCSS(result.themeCommentHyperlinkVisitedColourCSS);
+		});
+		if (document.head.querySelector('style[id="re-theme-comment-hyperlink-visited-colour"]')) return;
+		const styleElement = document.createElement('style');
+		styleElement.id = 're-theme-comment-hyperlink-visited-colour';
+		styleElement.textContent = `shreddit-comment .md a[href]:visited,
+									shreddit-profile-comment .md a[href]:visited {
+										color: var(--re-theme-comment-hyperlink-fg-visited, var(--color-a-visited, var(--color-a-default))) !important;
+									}`;
+		document.head.insertBefore(styleElement, document.head.firstChild);
+	} else {
+		document.documentElement.style.removeProperty('--re-theme-comment-hyperlink-fg-visited');
+		const dynamicStyleElements = document.querySelectorAll('style[id="re-theme-comment-hyperlink-visited-colour"]');
+		dynamicStyleElements.forEach((element) => {
+			element.remove();
+		});
+	}
+}
+
+// Comment Hyperlink Visited Colour CSS
+export function themeCommentHyperlinkVisitedColourCSS(value) {
+	if (redditVersion === 'newnew') {
+		BROWSER_API.storage.sync.get(['themeCommentHyperlinkVisitedColour'], function (result) {
+			if (result.themeCommentHyperlinkVisitedColour) setThemeProperty('--re-theme-comment-hyperlink-fg-visited', value);
 		});
 	}
 }

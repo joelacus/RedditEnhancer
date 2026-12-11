@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Lisää käyttäjän tagi"
 	},
+	"Advanced": {
+		"message": "Lisäasetukset"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Näytä aina kommentointivaihtoehdot"
 	},
@@ -144,7 +147,7 @@
 		"message": "Parempi kommenttilaatikko"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Näytä automaattisesti muotoiluvaihtoehdot kommentoinnin yhteydessä, lisää Ctrl/Cmd+Enter -ohjeistus kommenttien lähettämiseksi ja piilota työkalupalkki siirryttäessä rikastetun tekstieditorin käyttöön, kun asetetaan Markdown-muotoilija oletusarvoon."
+		"message": "Näytä muotoiluasetukset automaattisesti kommentoiessasi ja lisää kommenttien lähettämiseen pikanäppäin Ctrl/Cmd + Enter."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bioninen taustaväri"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Osta minulle kahvia"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Ohita vanhan Redditin kirjautumismuuri (kokeellinen)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Lataa vanhan Redditin ilman kirjautumista lähettämällä indeksoijan user-agent. Tämä on kokeellinen, voi lakkautua toimimasta ja Reddit voi pitää sitä käyttöehtojen rikkomuksena. Käytä omalla vastuullasi."
+	},
 	"Cancel": {
 		"message": "Peruuta"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "väri"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentoi Hyperlinkin väri"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentoi Hyperlinkki Vierailtu väri"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommentoi kuvien pikkukuvat"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Älä näytä uudelleen"
+	},
+	"DownloadingAudio": {
+		"message": "Ladataan ääntä…"
+	},
+	"DownloadingVideo": {
+		"message": "Ladataan videota…"
+	},
+	"DownloadVideo": {
+		"message": "Lataa video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Tätä videota ei voitu ladata."
+	},
+	"DownloadVideoMerging": {
+		"message": "Yhdistetään ääntä ja videota…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Valmistellaan videota…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Videon lataus aloitettu."
 	},
 	"DownvoteColour": {
 		"message": "Viesti: Äänestä väriä vastaan"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Piilota Reddit-logon hakupalkista"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Piilottele nollalla tai negatiivisella karolla varustetut viestit"
+	},
 	"HideModerationButton": {
 		"message": "Piilota \"Moderaatio\" -painike"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "linkki"
 	},
+	"Links": {
+		"message": "Linkit"
+	},
 	"Loading": {
 		"message": "Ladataan..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Vanha / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Kirjautumismuurin ohitus poistettiin käytöstä, koska olet kirjautunut sisään."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Ohituksen käyttöönotto epäonnistui. Yritä uudelleen."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Voit jatkaa vanhan Redditin selaamista kirjautumatta tai siirtyä uuteen Reddit-käyttöliittymään."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Avaa kirjautumatta"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit vaatii nyt tilin vanhaa Redditiä varten"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Siirry reddit.comiin"
+	},
 	"OldUI": {
 		"message": "Vanha"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Sivu"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Päivitä sivu, jotta muutokset tulevat voimaan."
 	},
 	"PositionHorizontally": {
 		"message": "Horisontaalinen paikan asettaminen"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Korvaa kuvat linkeillä syötteissä"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Korvaa linkin esikatselu tekstilinkillä"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Korvaa videot linkeillä syötteissä"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Korvaa \"Find anything\" tekstillä \"Search Reddit\""
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Korvaa YouTube-upotukset linkeillä"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Piilottaa YouTube-video-viestit ja näyttää niiden sijaan videon linkin."
 	},
 	"ReplyNotifications": {
 		"message": "Vastausilmoitukset"
@@ -1245,7 +1317,7 @@
 		"message": "Muuta fonttikokoa"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, luo postitus, hakutulokset ja wikisivut"
+		"message": "& r/popular, News, Explore, luo postitus, hakutulokset ja wikisivut"
 	},
 	"ResizeLayout": {
 		"message": "Muuta syötteen/viestin kokoa"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Suodata yhteisöluettelon"
+	},
+	"ShowExactVotes": {
+		"message": "Näytä tarkat plus-/miinusäänet"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Arvioi positiiviset ja negatiiviset äänet viestin pistemäärän ja positiivisten äänten suhteen perusteella. Piilotetaan lähellä 50%:n suhdetta, jossa arvio muuttuu epävakaaksi."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Arvioitu viestin pistemäärän ja positiivisten äänten suhteen perusteella."
 	},
 	"ShowMemberCount": {
 		"message": "Näytä vanhan subreddit-jäsenmäärä"

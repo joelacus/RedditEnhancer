@@ -1,3 +1,30 @@
+version 3.8.0
+v [Latest UI V3 & Old UI V1]
+  - Added "Hide Posts With 0 Or Negative Karma" to hide posts in feeds that have 0 or negative karma.
+  - "Add 'Download Video' Button" now supports downloading HLS (m3u8) videos by muxing their best video and audio renditions into a single MP4 (most videos should now be downloadable). This feature now supports old Reddit.
+  - Fixed "Compact Post Link Previews" not compacting link posts that also have a text body.
+  - Fixed an issue where 4+ lines of tags in the presets list was pushing the action buttons out of the add/edit user popover.
+  - Minor base theme tweaks.
+v [Latest UI V3]
+  - Added "Comment Hyperlink Colour" and "Comment Hyperlink Visited Colour" theme colour pickers to change the link colours inside comments.
+  - Added "Replace YouTube Embeds with Links" to hide YouTube embeds in posts and show a link to the video instead, on feeds and post pages.
+  - Added "Replace Link Preview with a Text Link" to hide post link previews and show a plain text link instead. On feeds, only the thumbnail is hidden, since the text link is already shown.
+  - Added "Show Exact Upvotes/Downvotes" to show the estimated upvote and downvote counts next to the post score, with the exact score instead of the abbreviated one (e.g. 4.2K -> 4231).
+  - "Show Upvote Percentage in Post View" now reads the upvote ratio directly from the post instead of making an API request, making it render the percentage much quicker.
+  - "Hide 'Give Awards' Button" now keeps awards a comment already has visible, and only hides the button in the comment action row.
+  - Fixed "Show Post Flair" not working on any feed. Flairs are now loaded from each post's JSON (the old API endpoint is blocked) and shown on the home, popular, news and other feeds where Reddit omits them, without duplicating natively shown flairs.
+  - Fixed "Always Show Comment Options" hiding the comment "..." button when options were left in the menu, showing it when the menu was empty, and missing options when the menu loaded late.
+  - Fixed "Expand Feed/Post" leaving an empty sidebar column and squeezing the feed when the right sidebar is hidden.
+  - Fixed "Add Post Numbers" not numbering the news and profile feeds, and no longer stops numbering when a post has no credit bar yet. The count now restarts from 1 when you navigate to another feed.
+  - Fixed "Better Comment Box" removing the Markdown editor's header bar when a comment box was switched to Markdown, which also removed the "Switch to Rich Text Editor" button and left no way back to rich text. The header bar, the "Markdown Editor" label and the switch button now always stay, and Ctrl/Cmd + Enter works in both editors without stacking duplicate submit handlers.
+  - Fixed the post view and post action menus appearing behind posts when using a base theme.
+  - "Always Show Post Options" now also works in compact view, keeping hidden options in the overflow menu.
+  - Moved "Compact Post Link Previews" into its own sub category "Links" under "Media".
+v [Old UI V1]
+  - "Multicoloured Comment Thread Lines" is now supported on old Reddit.
+  - Fixed old Reddit's "load more comments" and other jQuery actions failing in Firefox, caused by the extension overwriting window.onfocus.
+  - Fixed the background image blur not working on old Reddit.
+
 version 3.7.0
 v [Latest UI V3 & Old UI V1]
   - Added 11 base themes: Catppuccin Latte, Frappé, Macchiato and Mocha, Nord, Dracula Light and Dark, Monokai, and Rosé Pine, Moon and Dawn. These themes style the Reddit UI, but can be overridden by the individual theme colour pickers.

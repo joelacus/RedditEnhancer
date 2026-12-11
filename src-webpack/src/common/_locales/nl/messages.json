@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Voeg gebruikerslabel toe"
 	},
+	"Advanced": {
+		"message": "Geavanceerd"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Reactieopties altijd weergeven"
 	},
@@ -144,7 +147,7 @@
 		"message": "Beter commentaarvak"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Geef automatisch opmaakopties weer bij het becommentariëren, voeg Ctrl/Cmd + Snelkoppeling toe om opmerkingen in te dienen en verberg de werkbalk voor het overschakelen naar Rich-Text-editor bij het instellen van Markdown Composer als standaard."
+		"message": "Toon automatisch opmaakopties bij het plaatsen van opmerkingen en voeg de sneltoets Ctrl/Cmd + Enter toe om opmerkingen in te dienen."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionische achtergrondkleur"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Koop me een koffie"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Inlogmuur van oude Reddit omzeilen (experimenteel)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Laadt oude Reddit zonder inloggen door een crawler-user-agent te sturen. Dit is experimenteel, werkt mogelijk niet meer en Reddit kan het als een schending van de gebruikersovereenkomst beschouwen. Gebruik op eigen risico."
+	},
 	"Cancel": {
 		"message": "Annuleren"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Kleur"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Opmerking Hyperlinkkleur"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Commentaar Hyperlink Bezocht Kleur"
 	},
 	"CommentImageThumbnails": {
 		"message": "Reageer op miniatuurafbeeldingen"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Niet meer tonen"
+	},
+	"DownloadingAudio": {
+		"message": "Audio downloaden…"
+	},
+	"DownloadingVideo": {
+		"message": "Video downloaden…"
+	},
+	"DownloadVideo": {
+		"message": "Video downloaden"
+	},
+	"DownloadVideoFailed": {
+		"message": "Kan deze video niet downloaden."
+	},
+	"DownloadVideoMerging": {
+		"message": "Audio en video samenvoegen…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Video voorbereiden…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Videodownload gestart."
 	},
 	"DownvoteColour": {
 		"message": "Bericht: Kleur van downvote"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Verberg het Reddit-logo in de zoekbalk"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Berichten verbergen met 0 of negatief Karma"
+	},
 	"HideModerationButton": {
 		"message": "Verberg de knop “Moderatie”"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"Loading": {
 		"message": "Laden..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Oud / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "De omzeiling van de inlogmuur is uitgeschakeld omdat je bent ingelogd."
+	},
+	"OldRedditLoginWallError": {
+		"message": "De omzeiling kon niet worden ingeschakeld. Probeer het opnieuw."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Je kunt oude Reddit blijven bekijken zonder in te loggen of doorgaan naar de nieuwe Reddit-interface."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Openen zonder inloggen"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit vereist nu een account voor oude Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Naar reddit.com"
+	},
 	"OldUI": {
 		"message": "Oud"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Pagina"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Vernieuw de pagina zodat de wijzigingen van kracht worden."
 	},
 	"PositionHorizontally": {
 		"message": "Horizontaal positioneren"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Vervang afbeeldingen door links op feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Vervang het linkvoorbeeld door een tekstlink"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Vervang video's door links op feeds"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Vervang \"Find anything\" door \"Search Reddit\"."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Vervang YouTube-insluitingen door links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Berichten met YouTube-video's verbergen en in plaats daarvan een link naar het video tonen."
 	},
 	"ReplyNotifications": {
 		"message": "Antwoordmeldingen"
@@ -1245,7 +1317,7 @@
 		"message": "Formaat van lettertype wijzigen"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/populair, maak bericht, zoekresultaten en wiki-pagina's"
+		"message": "& r/popular, News, Explore, maak bericht, zoekresultaten en wiki-pagina's"
 	},
 	"ResizeLayout": {
 		"message": "Formaat van Feed / Post wijzigen"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Communitylijst filteren"
+	},
+	"ShowExactVotes": {
+		"message": "Toon exacte upvotes/downvotes"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Schat positieve en negatieve stemmen op basis van de score van de post en de verhouding positieve stemmen. Verborgen bij een verhouding rond 50%, waar de schatting onstabiel wordt."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Geschat op basis van de score van de post en de verhouding positieve stemmen."
 	},
 	"ShowMemberCount": {
 		"message": "Toon het aantal leden van de oude subreddit"

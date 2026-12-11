@@ -345,6 +345,8 @@ export function restorePopupProductivityOptions() {
 			}
 			const text = document.querySelector(`#select-default-feed-tab-menu [data-value="${value}"]`).textContent;
 			document.querySelector('#select-default-feed-tab .select').querySelector('span').textContent = text;
+			const default_feed_tab_icon = document.querySelector('.icon-default-feed-tab');
+			default_feed_tab_icon.style.backgroundColor = value !== 'default' ? 'var(--accent)' : '';
 			console.log('Default Feed Tab: ' + value);
 		}, 500);
 	});
@@ -599,6 +601,15 @@ export function restorePopupProductivityOptions() {
 		document.querySelector('.icon-show-upvote-ratio').style.backgroundColor = checked === true ? 'var(--accent)' : '';
 		if (checked) highlightMenuIcon('productivity-tweaks');
 		console.log('Show Upvote Ratio: ' + checked);
+	});
+
+	// Show Exact Votes
+	BROWSER_API.storage.sync.get(['showExactVotes'], function (result) {
+		const checked = result.showExactVotes === true;
+		document.querySelector('#checkbox-show-exact-votes').checked = checked;
+		document.querySelector('.icon-show-exact-votes').style.backgroundColor = checked === true ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('productivity-tweaks');
+		console.log('Show Exact Votes: ' + checked);
 	});
 
 	// View Crossposts

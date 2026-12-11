@@ -7,6 +7,8 @@
  * Compatibility: RV1 (Old UI) (2005-)
  */
 
+import i18next from 'i18next';
+import { showToast } from '../../../utilities/toast_notification';
 import { loadCustomBackground } from '../background/custom_background';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
@@ -22,7 +24,7 @@ export function loadModerniseOldReddit() {
 
 export function moderniseOldReddit(value) {
 	const link = window.location.href;
-	if (value) {
+	if (redditVersion === 'old' && value) {
 		loadCustomBackground();
 		styleModerniseOldReddit();
 		document.querySelector('body').classList.add('re-modernise');
@@ -125,6 +127,8 @@ export function moderniseOldReddit(value) {
 			const main = document.querySelector('#re-main');
 			body.insertBefore(main, header.nextSibling);
 		}
+	} else {
+		showToast('warn', `${i18next.t('PleaseRefreshThePage.message')}`, { noTimeout: true });
 	}
 }
 
@@ -186,8 +190,14 @@ function styleModerniseOldReddit() {
 									#header-bottom-right {
 										display: flex;
 									}
-									#siteTable {
+									#siteTable,
+									.commentarea {
 										margin: 0 24px 0 24px;
+									}
+									.commentarea > .panestack-title,
+									.commentarea > .menuarea,
+									.commentarea > [id^="form"]{
+										padding: 0 24px 0 24px;
 									}
 									.content > .menuarea {
 										margin-right: 24px

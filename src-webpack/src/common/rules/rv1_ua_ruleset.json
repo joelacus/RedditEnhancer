@@ -1,0 +1,31 @@
+[
+	{
+		"id": 1,
+		"priority": 1,
+		"action": {
+			"type": "modifyHeaders",
+			"requestHeaders": [
+				{
+					"header": "User-Agent",
+					"operation": "set",
+					"value": "Mozilla/5.0 (compatible; FeedFetcher-Google; +http://www.google.com/feedfetcher.html)"
+				}
+			]
+		},
+		"condition": {
+			"urlFilter": "||old.reddit.com",
+			"resourceTypes": ["main_frame", "xmlhttprequest"]
+		}
+	},
+	{
+		"id": 2,
+		"priority": 2,
+		"action": {
+			"type": "allow"
+		},
+		"condition": {
+			"regexFilter": "^https://old\\.reddit\\.com/(login|register|password|verification|oauth|api/login|api/register)",
+			"resourceTypes": ["main_frame", "xmlhttprequest"]
+		}
+	}
+]

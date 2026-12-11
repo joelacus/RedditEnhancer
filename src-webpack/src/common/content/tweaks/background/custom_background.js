@@ -70,9 +70,16 @@ function enableUseCustomBackgroundRV1() {
 	const styleElement = document.createElement('style');
 	styleElement.id = 're-custom-background';
 	styleElement.textContent = `body {
-									background: var(--re-background-image) !important;
-									backdrop-filter: blur(var(--re-background-blur));
-									background-attachment: fixed !important;
+									background: none !important;
+								}
+								body:before {
+									content: "";
+									position: fixed;
+									inset: calc(-1 * var(--re-background-blur, 0px));
+									background: var(--re-background-image);
+									z-index: -1;
+									filter: blur(var(--re-background-blur, 0px));
+									pointer-events: none;
 								}`;
 	document.head.insertBefore(styleElement, document.head.firstChild);
 }

@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Aggiungi tag utente"
 	},
+	"Advanced": {
+		"message": "Avanzate"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Mostra sempre le opzioni commento"
 	},
@@ -144,7 +147,7 @@
 		"message": "Casella commenti migliorata"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Mostra automaticamente le opzioni di formattazione quando si commenta, aggiungi il collegamento Ctrl/Cmd + Invio per inviare commenti e nascondi la barra degli strumenti per passare all'editor rich-text quando si imposta il compositore Markdown come predefinito."
+		"message": "Mostra automaticamente le opzioni di formattazione quando commenti e aggiungi la scorciatoia Ctrl/Cmd + Enter per inviare commenti."
 	},
 	"BionicBackgroundColour": {
 		"message": "Colore di sfondo bionico"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Comprami un caffè"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Aggira il muro di accesso di old Reddit (sperimentale)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Carica old Reddit senza accedere inviando uno user-agent da crawler. È sperimentale, potrebbe smettere di funzionare e Reddit potrebbe considerarlo una violazione del Contratto utente. Usa a tuo rischio."
+	},
 	"Cancel": {
 		"message": "Annullare"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "colore"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Colore collegamento ipertestuale commento"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Commento Collegamento ipertestuale visitato Colore"
 	},
 	"CommentImageThumbnails": {
 		"message": "Miniature delle immagini dei commenti"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Non mostrarlo più"
+	},
+	"DownloadingAudio": {
+		"message": "Download dell'audio…"
+	},
+	"DownloadingVideo": {
+		"message": "Download del video…"
+	},
+	"DownloadVideo": {
+		"message": "Scarica video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Impossibile scaricare questo video."
+	},
+	"DownloadVideoMerging": {
+		"message": "Unione di audio e video…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Preparazione del video..."
+	},
+	"DownloadVideoStarted": {
+		"message": "È iniziato il download del video."
 	},
 	"DownvoteColour": {
 		"message": "Post: Colore del downvote"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Nascondi il logo di Reddit nella barra di ricerca"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Nascondi i post con 0 o karma negativo"
+	},
 	"HideModerationButton": {
 		"message": "Nascondi il pulsante \"Moderazione\""
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Link"
+	},
 	"Loading": {
 		"message": "Caricamento..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Vecchio / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Il bypass del muro di accesso è stato disattivato perché hai effettuato l'accesso."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Impossibile attivare l'aggiramento. Riprova."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Puoi continuare a navigare old Reddit senza accedere oppure passare alla nuova interfaccia di Reddit."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Apri senza accedere"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit ora richiede un account per old Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Vai su reddit.com"
+	},
 	"OldUI": {
 		"message": "Vecchio"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Pagina"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Aggiorna la pagina affinché le modifiche abbiano effetto."
 	},
 	"PositionHorizontally": {
 		"message": "Posizionare orizzontalmente"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Sostituire immagini con collegamenti nei feed"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Sostituisci l'anteprima del collegamento con un collegamento testuale"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Sostituire i video con collegamenti nei feed"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Sostituisci \"Find anything\" con \"Search Reddit\""
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Sostituisci gli incorporamenti di YouTube con i collegamenti"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Nasconde le incorporazioni video YouTube nei post e mostra al loro posto un link al video."
 	},
 	"ReplyNotifications": {
 		"message": "Notifiche di risposta"
@@ -1245,7 +1317,7 @@
 		"message": "Ridimensiona carattere"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/all, r/popolari, Crea post, Risultati di ricerca e pagine wiki"
+		"message": "& r/popular, News, Explore, Crea post, Risultati di ricerca e pagine wiki"
 	},
 	"ResizeLayout": {
 		"message": "Ridimensiona Feed / Post"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtra lista comunità"
+	},
+	"ShowExactVotes": {
+		"message": "Mostra voti positivi/negativi esatti"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Stima i voti positivi e negativi dal punteggio del post e dal rapporto di voti positivi. Nascosto quando il rapporto è vicino al 50%, dove la stima diventa instabile."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Stimato dal punteggio del post e dal rapporto di voti positivi."
 	},
 	"ShowMemberCount": {
 		"message": "Mostra il conteggio dei membri del subreddit legacy"

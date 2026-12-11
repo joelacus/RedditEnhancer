@@ -375,7 +375,7 @@ h1 {
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-bottom: 1rem;
-	max-height: 150px;
+	max-height: 90px;
 	overflow-y: auto;
 }
 

@@ -92,7 +92,8 @@ function createKeyboardNavigator(containerSelector, elementSelector, RedditVersi
 			} else if (RedditVersion === 'RV1') {
 				const isNsfw = elements[index].querySelector('.nsfw-stamp') ?? false;
 				const showNsfwPost = isNsfw ? showNsfw : true;
-				if (showNsfwPost && notHidden && !elements[index].classList.contains('promoted')) {
+				const notDisplayNone = window.getComputedStyle(elements[index]).display === 'none' ? false : true;
+				if (showNsfwPost && notHidden && notDisplayNone && !elements[index].classList.contains('promoted')) {
 					return index;
 				}
 			}

@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Legg til brukeretikett"
 	},
+	"Advanced": {
+		"message": "Avansert"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Vis alltid kommentarfeltalternativer"
 	},
@@ -144,7 +147,7 @@
 		"message": "Bedre kommentarfelt"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Vis automatisk formateringsalternativer når du kommenterer, legg til snarveien Ctrl/Cmd + Enter for å sende kommentarer og skjule verktøylinjen for å bytte til riktig tekstredigerer når du setter Markdown-kompositoren som standard."
+		"message": "Vis formateringsalternativer automatisk når du kommenterer og legg til Ctrl/Cmd + Enter-snarveien for å sende inn kommentarer."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionic bakgrunnsfarge"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Kjøp meg en kaffe"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Omgå påloggingsveggen på gamle Reddit (eksperimentell)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Laster gamle Reddit uten innlogging ved å sende en crawler-user-agent. Dette er eksperimentelt, kan slutte å fungere, og Reddit kan betrakte det som brudd på brukeravtalen. Bruk på egen risiko."
+	},
 	"Cancel": {
 		"message": "Avbryt"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Farge"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentar Hyperlink Color"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentar Hyperlink besøkt farge"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommenter bildeminiatyrbilder"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Ikke vis igjen"
+	},
+	"DownloadingAudio": {
+		"message": "Laster ned lyd …"
+	},
+	"DownloadingVideo": {
+		"message": "Laster ned video …"
+	},
+	"DownloadVideo": {
+		"message": "Last ned video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Kunne ikke laste ned denne videoen."
+	},
+	"DownloadVideoMerging": {
+		"message": "Slår sammen lyd og video …"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Forbereder video …"
+	},
+	"DownloadVideoStarted": {
+		"message": "Videonedlasting startet."
 	},
 	"DownvoteColour": {
 		"message": "Innlegg: Farge for nedstemning"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Skjul Reddit-logoet i søkefeltet"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Skjul innlegg med 0 eller negativt Karma"
+	},
 	"HideModerationButton": {
 		"message": "Skjul 'Moderasjon' knappen"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "lenke"
 	},
+	"Links": {
+		"message": "Lenker"
+	},
 	"Loading": {
 		"message": "Laster inn..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Gammel / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Omkjøringen av påloggingsmuren ble slått av fordi du er logget inn."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Kunne ikke aktivere omgåelsen. Prøv igjen."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Du kan fortsette å bla gjennom gamle Reddit uten å logge inn, eller gå videre til det nye Reddit-grensesnittet."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Åpne uten innlogging"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit krever nå en konto for gamle Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Gå til reddit.com"
+	},
 	"OldUI": {
 		"message": "Gammel"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Side"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Oppdater siden for at endringene skal tre i kraft."
 	},
 	"PositionHorizontally": {
 		"message": "Plasser Horisontalt"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Erstatt bilder med lenker i feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Erstatt koblingsforhåndsvisning med en tekstkobling"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Erstatt videoer med lenker i feeds"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Erstatt \"Find anything\" med \"Search Reddit\"."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Erstatt YouTube-innbygginger med koblinger"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Döljer YouTube-videoer i innlegga og viser stedet en lenke til videoen."
 	},
 	"ReplyNotifications": {
 		"message": "Svarvarsler"
@@ -1245,7 +1317,7 @@
 		"message": "Endre størrelse på skrift"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/all, r/popular, Opprett innlegg, søkeresultater og Wiki-sider og Wiki-sider"
+		"message": "& r/popular, News, Explore, Opprett innlegg, søkeresultater og Wiki-sider og Wiki-sider"
 	},
 	"ResizeLayout": {
 		"message": "Endre Størrelse på Feed / Innlegg"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrer samfunnsliste"
+	},
+	"ShowExactVotes": {
+		"message": "Vis eksakte opp-/nedstemmer"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estimerer positive og negative stemmer fra poengsummen til innlegget og andelen positive stemmer. Skjult nær 50%, der estimatet blir ustabilt."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimert fra poengsummen til innlegget og andelen positive stemmer."
 	},
 	"ShowMemberCount": {
 		"message": "Vis antall medlemmer i det gamle subreddit"

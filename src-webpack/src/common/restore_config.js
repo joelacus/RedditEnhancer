@@ -189,6 +189,10 @@ document.querySelector('#restore-backup').addEventListener('click', function () 
 // Restore Backup
 async function restoreBackup(json) {
 	var validKeys = [];
+	const conditionalValidKeys = [];
+	if (INCLUDE_WALL_BYPASS) {
+		conditionalValidKeys.push('bypassOldRedditLoginWall');
+	}
 	for (var key in json) {
 		if (
 			[
@@ -256,6 +260,7 @@ async function restoreBackup(json) {
 				'feedPostContentFontWeight',
 				'feedPostTitleFontSize',
 				'feedPostTitleFontWeight',
+				'forceCustomBgOldUI',
 				'forceDarkMode',
 				'forceShowVoteButtons',
 				'fullWidthBanner',
@@ -281,8 +286,13 @@ async function restoreBackup(json) {
 				'hideBlurredMediaBackground',
 				'hideChatButton',
 				'hideCommentAwardOption',
+				'hideCommentBrandAffiliateOption',
+				'hideCommentDeleteOption',
+				'hideCommentEditOption',
 				'hideCommentFollowOption',
 				'hideCommentImageLinks',
+				'hideCommentKarma',
+				'hideCommentReplyNotificationsOption',
 				'hideCommentReportOption',
 				'hideCommentSaveOption',
 				'hideCommentShareOption',
@@ -305,6 +315,7 @@ async function restoreBackup(json) {
 				'hideJoinConversationPageBottom',
 				'hideKarma',
 				'hideLogoInSearch',
+				'hideLowKarmaPosts',
 				'hideModerationButton',
 				'hideNotificationButton',
 				'hideNSFW',
@@ -357,6 +368,7 @@ async function restoreBackup(json) {
 				'hideUserProfilePics',
 				'hideUserSidebar',
 				'hideVideoRecommendations',
+				'hideVoteButtons',
 				'imageScroll',
 				'justOpenTheImage',
 				'language',
@@ -379,6 +391,7 @@ async function restoreBackup(json) {
 				'moderniseOldReddit',
 				'moderniseOldRedditLight',
 				'multicolouredThreadLines',
+				'multicolouredThreadLinesColours',
 				'nonStickyHeaderBar',
 				'numberedPostImages',
 				'openPostInNewTab',
@@ -404,8 +417,10 @@ async function restoreBackup(json) {
 				'replacePostImagesWithLinks',
 				'replacePostImagesWithLinksHome',
 				'replacePostImagesWithLinksSubreddits',
+				'replacePostLinkPreviewWithTextLink',
 				'replacePostVideosWithLinks',
 				'replaceSearchPlaceholderText',
+				'replaceYouTubeEmbedsWithLinks',
 				'resizeMainContainerWidth',
 				'rightSidePostThumbnails',
 				'scalePostToFitImage',
@@ -417,12 +432,15 @@ async function restoreBackup(json) {
 				'shortenCleanLink',
 				'showCommentAbsoluteTimestamp',
 				'showCommunitiesFilter',
+				'showExactVotes',
+				'showMemberCount',
 				'showPostAbsoluteTimestamp',
 				'showPostAuthor',
 				'showPostFlair',
 				'showPostNumbers',
 				'showToTopButton',
 				'showToTopButtonFloat',
+				'showUpvoteRatio',
 				'sidebarToggleButton',
 				'sideMenuIconsOnly',
 				'sideMenuToggleButton',
@@ -438,6 +456,10 @@ async function restoreBackup(json) {
 				'textPostPreviewMaxHeight',
 				'themeBlur',
 				'themeCodeBlockColourCSS',
+				'themeCommentHyperlinkColour',
+				'themeCommentHyperlinkColourCSS',
+				'themeCommentHyperlinkVisitedColour',
+				'themeCommentHyperlinkVisitedColourCSS',
 				'themeExceptionMode',
 				'themeExceptionsEnable',
 				'themeExceptionSubList',
@@ -451,10 +473,13 @@ async function restoreBackup(json) {
 				'themePostBackgroundColourCSS',
 				'themePostBorderColour',
 				'themePostBorderColourCSS',
+				'themePostCommentActionRowColour',
 				'themePostCommentsTextColour1',
 				'themePostCommentsTextColour1CSS',
 				'themePostCommentsTextColour2',
 				'themePostCommentsTextColour2CSS',
+				'themePostContentAndCommentsLinkColour',
+				'themePostContentAndCommentsLinkColourCSS',
 				'themePostDownvoteColour',
 				'themePostDownvoteColourCSS',
 				'themePostFollowedTextColour',
@@ -504,7 +529,8 @@ async function restoreBackup(json) {
 				//'dragImageToResize',
 				//'dragImageToResizeInitialSize',
 				//'limitInfinityScroll',
-			].includes(key)
+			].includes(key) ||
+			conditionalValidKeys.includes(key)
 		) {
 			validKeys.push(key);
 		}

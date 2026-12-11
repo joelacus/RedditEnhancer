@@ -347,11 +347,31 @@ document.querySelector('#checkbox-replace-post-videos-with-links').addEventListe
 	document.querySelector('.icon-replace-post-videos-with-links').style.backgroundColor = this.checked ? 'var(--accent)' : '';
 });
 
+// Toggle - Replace YouTube Embeds With Links
+document.querySelector('#checkbox-replace-youtube-embeds-with-links').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ replaceYouTubeEmbedsWithLinks: this.checked });
+	sendMessage({ replaceYouTubeEmbedsWithLinks: this.checked });
+	const icon = document.querySelector('.icon-replace-youtube-embeds-with-links');
+	this.checked ? icon.classList.remove('icon-film') : icon.classList.add('icon-film');
+	this.checked ? icon.classList.add('icon-link') : icon.classList.remove('icon-link');
+	icon.style.backgroundColor = this.checked ? 'var(--accent)' : '';
+});
+
 // Toggle - Compact Post Link Preview
 document.querySelector('#checkbox-compact-post-link-preview').addEventListener('change', function () {
 	BROWSER_API.storage.sync.set({ compactPostLinkPreview: this.checked });
 	sendMessage({ compactPostLinkPreview: this.checked });
 	document.querySelector('.icon-compact-post-link-preview').style.backgroundColor = this.checked ? 'var(--accent)' : '';
+});
+
+// Toggle - Replace Post Link Preview With Text Link
+document.querySelector('#checkbox-replace-post-link-preview-with-text-link').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ replacePostLinkPreviewWithTextLink: this.checked });
+	sendMessage({ replacePostLinkPreviewWithTextLink: this.checked });
+	const icon = document.querySelector('.icon-replace-post-link-preview-with-text-link');
+	this.checked ? icon.classList.remove('icon-background') : icon.classList.add('icon-background');
+	this.checked ? icon.classList.add('icon-link') : icon.classList.remove('icon-link');
+	icon.style.backgroundColor = this.checked ? 'var(--accent)' : '';
 });
 
 // Toggle - Full Width Expandos

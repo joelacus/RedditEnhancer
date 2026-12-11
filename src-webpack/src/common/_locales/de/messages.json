@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Benutzer-Tag hinzufügen"
 	},
+	"Advanced": {
+		"message": "Erweitert"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Kommentaroptionen immer anzeigen"
 	},
@@ -144,7 +147,7 @@
 		"message": "Besseres Kommentarbox"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Zeigen Sie beim Kommentieren automatisch Formatierungsoptionen an, fügen Sie Ctrl/Cmd + hinzu, um Shortcut einzugeben, um Kommentare einzureichen, und verbergen Sie die Symbolleiste zum Wechsel zum Rich-Text-Editor, wenn Sie den Markdown-Komponisten als Standardeinstellung festlegen."
+		"message": "Zeigen Sie beim Kommentieren automatisch Formatierungsoptionen an und fügen Sie die Tastenkombination Ctrl/Cmd + Enter zum Senden von Kommentaren hinzu."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionische Hintergrundfarbe"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Kaufen Sie mir einen Kaffee"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Alte-Reddit-Anmeldesperre umgehen (experimentell)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Lädt das alte Reddit auch ohne Anmeldung, indem ein Crawler-User-Agent gesendet wird. Dies ist experimentell, funktioniert möglicherweise nicht mehr und Reddit kann es als Verstoß gegen die Nutzungsbedingungen ansehen. Nutzung auf eigene Gefahr."
+	},
 	"Cancel": {
 		"message": "Abbrechen"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Farbe"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentar-Hyperlink-Farbe"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentar Hyperlink besuchte Farbe"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommentarbild-Miniaturansichten"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Nicht mehr anzeigen"
+	},
+	"DownloadingAudio": {
+		"message": "Audio wird heruntergeladen…"
+	},
+	"DownloadingVideo": {
+		"message": "Video wird heruntergeladen…"
+	},
+	"DownloadVideo": {
+		"message": "Video herunterladen"
+	},
+	"DownloadVideoFailed": {
+		"message": "Dieses Video konnte nicht heruntergeladen werden."
+	},
+	"DownloadVideoMerging": {
+		"message": "Audio und Video zusammenführen…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Video wird vorbereitet…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Video-Download gestartet."
 	},
 	"DownvoteColour": {
 		"message": "Beitrag: Downvote Farbe"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Das Reddit-Logo in der Suchleiste ausblenden"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Beiträge mit 0 oder negativem Karma ausblenden"
+	},
 	"HideModerationButton": {
 		"message": "Ausblenden der „Moderation“ Schaltfläche"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"Loading": {
 		"message": "Laden..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Alt / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Die Umgehung der Anmeldewand wurde deaktiviert, weil du angemeldet bist."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Die Umgehung konnte nicht aktiviert werden. Bitte versuche es erneut."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Du kannst das alte Reddit weiterhin ohne Anmeldung nutzen oder mit der neuen Reddit-Oberfläche fortfahren."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Ohne Anmeldung öffnen"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit verlangt jetzt ein Konto für das alte Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Zu reddit.com wechseln"
+	},
 	"OldUI": {
 		"message": "Alt"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Seite"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Bitte aktualisieren Sie die Seite, damit die Änderungen wirksam werden."
 	},
 	"PositionHorizontally": {
 		"message": "Horizontal positionieren"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Ersetzen Sie Bilder durch Links auf Feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Ersetzen Sie die Linkvorschau durch einen Textlink"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Ersetzen Sie Videos durch Links auf Feeds"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Ersetzen Sie „Find anything“ durch „Search Reddit“."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Ersetzen Sie YouTube-Einbettungen durch Links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Versteckt YouTube-Video-Einbettungen in Beiträgen und zeigt stattdessen einen Link zum Video an."
 	},
 	"ReplyNotifications": {
 		"message": "Antwortbenachrichtigungen"
@@ -1245,7 +1317,7 @@
 		"message": "Schriftgröße ändern"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Beiträge, Suchergebnisse und Wiki-Seiten erstellen"
+		"message": "& r/popular, News, Explore, Beiträge, Suchergebnisse und Wiki-Seiten erstellen"
 	},
 	"ResizeLayout": {
 		"message": "Größe des Feeds/Beitrags ändern"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Community-Liste filtern"
+	},
+	"ShowExactVotes": {
+		"message": "Genaue Upvotes/Downvotes anzeigen"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Schätzt Upvotes und Downvotes anhand der Beitragsbewertung und des Upvote-Verhältnisses. Wird bei einem Verhältnis nahe 50% ausgeblendet, da die Schätzung dort instabil wird."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Geschätzt anhand der Beitragsbewertung und des Upvote-Verhältnisses."
 	},
 	"ShowMemberCount": {
 		"message": "Legacy Subreddit Mitglied zählen"

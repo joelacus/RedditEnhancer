@@ -4,7 +4,7 @@
  * @name multicolouredThreadLines
  * @description Set the post page comment thread lines to different colours depending on the comment depth.
  *
- * Compatibility: RV3 (New New UI) (2023-)
+ * Compatibility: RV1 (Old UI) (2005-), RV3 (New New UI) (2023-)
  */
 
 import { registerMutationCallback } from '../../observer_manager';
@@ -12,6 +12,7 @@ import { registerMutationCallback } from '../../observer_manager';
 // Module state
 let observerCleanups = [];
 let currentColours = [];
+let oldRedditRescanTimer = null;
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -24,27 +25,51 @@ export function loadMulticolouredThreadLines() {
 // ─── Enable/Disable The Feature ─────────────────────────────────────────────
 
 export function multicolouredThreadLines(value, colours) {
-	const routeName = document.querySelector('shreddit-app')?.getAttribute('routename');
-	const feedRoutes = ['post_page', 'comments_page'];
-	if (redditVersion === 'newnew' && value && feedRoutes.includes(routeName)) {
-		enableMulticolouredThreadLinesRV3(colours);
-	} else {
-		disableMulticolouredThreadLinesRV3();
+	if (!value) {
+		disableMulticolouredThreadLines();
+		return;
+	}
+
+	if (redditVersion === 'newnew') {
+		const routeName = document.querySelector('shreddit-app')?.getAttribute('routename');
+		if (['post_page', 'comments_page'].includes(routeName)) {
+			enableMulticolouredThreadLinesRV3(colours);
+		} else {
+			disableMulticolouredThreadLinesRV3();
+		}
+	} else if (redditVersion === 'old') {
+		enableMulticolouredThreadLinesRV1();
 	}
 }
+
+function disableMulticolouredThreadLines() {
+	if (redditVersion === 'newnew') {
+		disableMulticolouredThreadLinesRV3();
+	} else if (redditVersion === 'old') {
+		disableMulticolouredThreadLinesRV1();
+	}
+}
+
+// ─── Colours ────────────────────────────────────────────────────────────────
+
+const DEFAULT_COLOURS = ['#3D8AB4', '#813AB4', '#789B36', '#DF8A35', '#C7433C', '#C73D7B', '#51DBA6'];
+
+function getThreadLineColours(result) {
+	let colours = [...DEFAULT_COLOURS, ...DEFAULT_COLOURS];
+	if (result.multicolouredThreadLinesColours) {
+		colours = result.multicolouredThreadLinesColours.replaceAll(' ', '').split(',');
+		colours.push(...DEFAULT_COLOURS);
+	}
+	return colours;
+}
+
+// ─── RV3 ────────────────────────────────────────────────────────────────────
 
 // Enable Multicoloured Thread Lines - RV3
 function enableMulticolouredThreadLinesRV3() {
 	BROWSER_API.storage.sync.get(['multicolouredThreadLinesColours'], function (result) {
 		// Get Colours, or set default
-		const default_colours = ['#3D8AB4', '#813AB4', '#789B36', '#DF8A35', '#C7433C', '#C73D7B', '#51DBA6'];
-
-		let colours = default_colours;
-		colours.push.apply(colours, default_colours);
-		if (result.multicolouredThreadLinesColours) {
-			colours = result.multicolouredThreadLinesColours.replaceAll(' ', '').split(',');
-			colours.push.apply(colours, default_colours);
-		}
+		const colours = getThreadLineColours(result);
 
 		// Store current colours for mutation observer
 		currentColours = colours;
@@ -108,6 +133,65 @@ function enableMulticolouredThreadLinesRV3() {
 function disableMulticolouredThreadLinesRV3() {
 	document.querySelectorAll('shreddit-comment').forEach((comment) => {
 		comment.style.removeProperty('--color-tone-4');
+	});
+	if (observerCleanups.length > 0) {
+		observerCleanups.forEach((cleanup) => cleanup());
+		observerCleanups = [];
+	}
+}
+
+// ─── RV1 ────────────────────────────────────────────────────────────────────
+
+// On old Reddit each comment's replies live in a `.child` element whose left
+// border draws the thread line, so the border colour is set per depth.
+function enableMulticolouredThreadLinesRV1() {
+	BROWSER_API.storage.sync.get(['multicolouredThreadLinesColours'], function (result) {
+		currentColours = getThreadLineColours(result);
+		applyMulticolouredThreadLinesRV1();
+
+		observerCleanups.forEach((cleanup) => cleanup());
+		observerCleanups = [];
+
+		const commentArea = document.querySelector('.commentarea');
+		if (commentArea) {
+			observerCleanups.push(
+				registerMutationCallback(
+					commentArea,
+					() => {
+						clearTimeout(oldRedditRescanTimer);
+						oldRedditRescanTimer = setTimeout(applyMulticolouredThreadLinesRV1, 500);
+					},
+					{ childList: true, subtree: true },
+					'multicolouredThreadlines',
+				),
+			);
+		}
+	});
+}
+
+function applyMulticolouredThreadLinesRV1() {
+	document.querySelectorAll('.commentarea .comment').forEach((comment) => {
+		const depth = getOldRedditCommentDepth(comment);
+		const colour = currentColours[depth + 1] || currentColours[currentColours.length - 1];
+		const child = comment.querySelector(':scope > .child');
+		if (child) child.style.setProperty('border-left-color', colour, 'important');
+	});
+}
+
+function getOldRedditCommentDepth(comment) {
+	let depth = 0;
+	let parent = comment.parentElement;
+	while (parent && !parent.classList.contains('commentarea')) {
+		if (parent.classList.contains('comment')) depth++;
+		parent = parent.parentElement;
+	}
+	return depth;
+}
+
+function disableMulticolouredThreadLinesRV1() {
+	clearTimeout(oldRedditRescanTimer);
+	document.querySelectorAll('.commentarea .comment > .child').forEach((child) => {
+		child.style.removeProperty('border-left-color');
 	});
 	if (observerCleanups.length > 0) {
 		observerCleanups.forEach((cleanup) => cleanup());

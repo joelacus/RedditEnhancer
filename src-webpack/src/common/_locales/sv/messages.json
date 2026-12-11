@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "Lägg till användartagg"
 	},
+	"Advanced": {
+		"message": "Avancerat"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "Visa alltid kommenteralternativen"
 	},
@@ -144,7 +147,7 @@
 		"message": "Bättre kommentarsfält"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Visa automatiskt formateringsalternativ när du kommenterar, lägg till genvägen Ctrl/Cmd + Enter för att skicka in kommentarer och dölj verktygsfältet för att växla till en rikt textredigerare när du ställer in Markdown-kompositorn som standard."
+		"message": "Visa formateringsalternativ automatiskt när du kommenterar och lägg till genvägen Ctrl/Cmd + Enter för att skicka kommentarer."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionisk bakgrundsfärg"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "Köp mig en kaffe"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Kringgå inloggningsväggen på gamla Reddit (experimentell)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Laddar gamla Reddit utan inloggning genom att skicka en crawler-user-agent. Detta är experimentellt, kan sluta fungera och Reddit kan se det som ett brott mot användaravtalet. Använd på egen risk."
+	},
 	"Cancel": {
 		"message": "Avbryt"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "Färg"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Kommentar Hyperlänk färg"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Kommentar Hyperlänk Besökt färg"
 	},
 	"CommentImageThumbnails": {
 		"message": "Kommentera bildminiatyrer"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Visa inte igen"
+	},
+	"DownloadingAudio": {
+		"message": "Laddar ned ljud..."
+	},
+	"DownloadingVideo": {
+		"message": "Laddar ned video..."
+	},
+	"DownloadVideo": {
+		"message": "Ladda ner video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Det gick inte att ladda ner den här videon."
+	},
+	"DownloadVideoMerging": {
+		"message": "Slår ihop ljud och video..."
+	},
+	"DownloadVideoPreparing": {
+		"message": "Förbereder video..."
+	},
+	"DownloadVideoStarted": {
+		"message": "Nedladdning av video har startat."
 	},
 	"DownvoteColour": {
 		"message": "Inlägg: Rösta ner Färg"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Dölja Reddit-logotypen i sökfältet"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Dölja inlägg med 0 eller negativt Karma"
+	},
 	"HideModerationButton": {
 		"message": "Dölj 'Måtta' knappen"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "Länk"
 	},
+	"Links": {
+		"message": "Länkar"
+	},
 	"Loading": {
 		"message": "Belastning..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "Gammal / Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "Kringgåendet av inloggningsväggen stängdes av eftersom du är inloggad."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Det gick inte att aktivera kringgåendet. Försök igen."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "Du kan fortsätta bläddra på gamla Reddit utan att logga in eller gå vidare till det nya Reddit-gränssnittet."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Öppna utan inloggning"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit kräver nu ett konto för gamla Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Gå till reddit.com"
+	},
 	"OldUI": {
 		"message": "Gammal"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "Sida"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Uppdatera sidan för att ändringarna ska träda i kraft."
 	},
 	"PositionHorizontally": {
 		"message": "Placera Horisontellt"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Ersätt bilder med länkar i flöden"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Ersätt länkförhandsgranskning med en textlänk"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Ersätt videor med länkar i flöden"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Ersätt \"Find anything\" med \"Search Reddit\"."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Ersätt YouTube-inbäddningar med länkar"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Döljer YouTube-video inlägg och visar istället en länk till videon."
 	},
 	"ReplyNotifications": {
 		"message": "Svaraviseringar"
@@ -1245,7 +1317,7 @@
 		"message": "Ändra storlek på teckensnitt"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "r/all, r/popular, Skapa inlägg, Sökresultat och Wiki-sidor"
+		"message": "& r/popular, News, Explore, Skapa inlägg, Sökresultat och Wiki-sidor"
 	},
 	"ResizeLayout": {
 		"message": "Ändra Storlek på Feed / Inlägg"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filtrera communitylista"
+	},
+	"ShowExactVotes": {
+		"message": "Visa exakta upp-/nedröster"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Uppskattar positiva och negativa röster utifrån inläggets poäng och andelen positiva röster. Dolt vid en andel nära 50%, där uppskattningen blir instabil."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Uppskattat utifrån inläggets poäng och andelen positiva röster."
 	},
 	"ShowMemberCount": {
 		"message": "Visa antalet medlemmar i det gamla subredditet"

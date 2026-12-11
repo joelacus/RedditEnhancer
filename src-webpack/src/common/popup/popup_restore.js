@@ -23,6 +23,8 @@ window.onload = function () {
 	restoreOptions();
 	fetchLatestVersion();
 
+	if (IS_DEV_BUILD) document.querySelector('#dev-build').classList.remove('hidden');
+
 	// Pre-Select Search Input
 	setTimeout(() => {
 		document.querySelector('#search').focus();

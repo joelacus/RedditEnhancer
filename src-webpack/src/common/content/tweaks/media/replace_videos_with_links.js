@@ -9,7 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
-import { getBestQualityMp4Url } from './add_download_video_button';
+import { getBestVideoSourceUrl } from './add_download_video_button';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -102,10 +102,11 @@ function enableReplacePostVideosWithLinks() {
 	// Initial Video Posts
 	document.querySelectorAll('shreddit-feed shreddit-post:not([data-re-link]):has(shreddit-player)').forEach((post) => {
 		if (post.querySelector('shreddit-blurred-container')) return;
-		const packagedMediaJson = post.querySelector('[packaged-media-json]')?.getAttribute('packaged-media-json');
-		if (!packagedMediaJson) return;
-		const video_url = getBestQualityMp4Url(packagedMediaJson);
-		post.querySelector('[slot="post-media-container"]').style.display = 'none';
+		const video_url = getBestVideoSourceUrl(post);
+		// HLS-only videos have no link worth showing, so leave them embedded.
+		if (!video_url || video_url.includes('.m3u8')) return;
+		const mediaContainer = post.querySelector('[slot="post-media-container"]');
+		if (mediaContainer) mediaContainer.style.display = 'none';
 		appendLink(post, video_url);
 		post.setAttribute('data-re-link', 'true');
 	});

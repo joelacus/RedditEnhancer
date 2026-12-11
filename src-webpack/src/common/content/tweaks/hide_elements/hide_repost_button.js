@@ -55,8 +55,6 @@ export function hideRepostButton(value) {
 			);
 		}
 	} else {
-		// Remove the CSS class that hides award buttons and disconnect the observer
-		document.documentElement.classList.remove('re-hide-awards');
 		if (postObserverCleanup) {
 			postObserverCleanup();
 			postObserverCleanup = null;

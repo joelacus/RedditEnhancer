@@ -7,6 +7,9 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 var webpack = require('webpack');
+const wallBypass = process.env.INCLUDE_WALL_BYPASS === '1';
+const stripWallBypassLocales = require('./build/strip_wall_bypass_locales');
+const addWallBypassManifest = require('./build/add_wall_bypass_manifest');
 
 module.exports = {
 	mode: mode,
@@ -54,6 +57,14 @@ module.exports = {
 					filename: './icons/ui/[name][ext][query]',
 				},
 			},
+			...(wallBypass
+				? []
+				: [
+						{
+							test: /_locales[/\\][^/\\]+[/\\]messages\.json$/,
+							loader: path.resolve(__dirname, 'build/strip_wall_bypass_locales.js'),
+						},
+					]),
 		],
 	},
 	plugins: [
@@ -64,11 +75,13 @@ module.exports = {
 					context: path.resolve(__dirname, 'src/common/_locales'),
 					from: '**/*.json',
 					to: '_locales',
+					transform: wallBypass ? undefined : stripWallBypassLocales,
 				},
 				{
 					context: path.resolve(__dirname, 'src/common/rules'),
 					from: '*.json',
 					to: 'rules',
+					filter: wallBypass ? undefined : (resourcePath) => !resourcePath.endsWith('rv1_ua_ruleset.json'),
 				},
 				{
 					context: path.resolve(__dirname, 'src/common/icons'),
@@ -79,6 +92,7 @@ module.exports = {
 					context: path.resolve(__dirname, 'src/manifest_firefox'),
 					from: 'manifest.json',
 					to: 'manifest.json',
+					transform: wallBypass ? addWallBypassManifest : undefined,
 				},
 				{
 					context: path.resolve(__dirname, 'src/common'),
@@ -138,6 +152,8 @@ module.exports = {
 			BROWSER_API: 'browser',
 			CHECK_LEGACY_FIREFOX: true,
 			IS_CHROME: false,
+			IS_DEV_BUILD: mode === 'development' ? true : false,
+			INCLUDE_WALL_BYPASS: JSON.stringify(wallBypass),
 		}),
 	],
 	optimization: {

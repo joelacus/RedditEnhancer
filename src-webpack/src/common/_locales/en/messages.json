@@ -1,6 +1,6 @@
 {
 	"extensionVersion": {
-		"message": "3.7.0"
+		"message": "3.8.0"
 	},
 	"extensionName": {
 		"message": "Reddit Enhancer"
@@ -40,6 +40,9 @@
 	},
 	"AddUserTag": {
 		"message": "Add User Tag"
+	},
+	"Advanced": {
+		"message": "Advanced"
 	},
 	"AlwaysShowCommentOptions": {
 		"message": "Always Show Comment Options"
@@ -147,7 +150,7 @@
 		"message": "Better Comment Box"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "Automatically show formatting options when commenting, add Ctrl/Cmd + Enter shortcut to submit comments, and hide the toolbar for switching to rich-text editor when setting Markdown composer as default."
+		"message": "Automatically show formatting options when commenting and add the Ctrl/Cmd + Enter shortcut to submit comments."
 	},
 	"BionicBackgroundColour": {
 		"message": "Bionic Background Colour"
@@ -269,6 +272,12 @@
 	"BuyMeACoffee": {
 		"message": "Buy Me A Coffee"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "Bypass Old Reddit Login Wall (Experimental)"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "Loads old Reddit while logged out by sending a crawler user-agent. This is experimental, may stop working, and Reddit may consider it a breach of its User Agreement. Use at your own risk."
+	},
 	"Cancel": {
 		"message": "Cancel"
 	},
@@ -319,6 +328,12 @@
 	},
 	"Colour": {
 		"message": "Colour"
+	},
+	"CommentHyperlinkColour": {
+		"message": "Comment Hyperlink Colour"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "Comment Hyperlink Visited Colour"
 	},
 	"CommentImageThumbnails": {
 		"message": "Comment Image Hyperlink Thumbnails"
@@ -460,6 +475,27 @@
 	},
 	"DontShowAgain": {
 		"message": "Don't show again"
+	},
+	"DownloadingAudio": {
+		"message": "Downloading audio…"
+	},
+	"DownloadingVideo": {
+		"message": "Downloading video…"
+	},
+	"DownloadVideo": {
+		"message": "Download Video"
+	},
+	"DownloadVideoFailed": {
+		"message": "Could not download this video."
+	},
+	"DownloadVideoMerging": {
+		"message": "Merging audio and video…"
+	},
+	"DownloadVideoPreparing": {
+		"message": "Preparing video…"
+	},
+	"DownloadVideoStarted": {
+		"message": "Video download started."
 	},
 	"DownvoteColour": {
 		"message": "Post: Downvote Colour"
@@ -707,6 +743,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "Hide the Reddit logo in the Search Bar"
 	},
+	"HideLowKarmaPosts": {
+		"message": "Hide Posts With 0 Or Negative Karma"
+	},
 	"HideModerationButton": {
 		"message": "Hide the \"Moderation\" Button"
 	},
@@ -953,6 +992,9 @@
 	"Link": {
 		"message": "Link"
 	},
+	"Links": {
+		"message": "Links"
+	},
 	"Loading": {
 		"message": "Loading..."
 	},
@@ -1058,6 +1100,24 @@
 	"Old": {
 		"message": "Old"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "The login wall bypass was turned off because you are logged in."
+	},
+	"OldRedditLoginWallError": {
+		"message": "Could not enable the bypass. Please try again."
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "You can keep browsing old Reddit without logging in, or continue on the new Reddit UI."
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "Open without logging in"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit now requires an account for old Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "Go to reddit.com"
+	},
 	"OldUI": {
 		"message": "Old UI"
 	},
@@ -1096,6 +1156,9 @@
 	},
 	"Page": {
 		"message": "Page"
+	},
+	"PleaseRefreshThePage": {
+		"message": "Please refresh the page for the changes to take effect."
 	},
 	"PositionHorizontally": {
 		"message": "Position Horizontally"
@@ -1220,6 +1283,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "Replace Images with Links on Feeds"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "Replace Link Preview with a Text Link"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "Replace Videos with Links on Feeds"
 	},
@@ -1231,6 +1297,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "Replace \"Find anything\" with \"Search Reddit\"."
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "Replace YouTube Embeds with Links"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "Hides YouTube video embeds in posts and shows a link to the video instead."
 	},
 	"ReplyNotifications": {
 		"message": "Reply Notifications"
@@ -1248,7 +1320,7 @@
 		"message": "Resize Font"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "& r/all, r/popular, Create Post, Search Results, and Wiki pages"
+		"message": "& r/popular, News, Explore, Create Post, Search Results, and Wiki pages"
 	},
 	"ResizeLayout": {
 		"message": "Resize Feed / Post"
@@ -1354,6 +1426,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "Filter Communities List"
+	},
+	"ShowExactVotes": {
+		"message": "Show Exact Upvotes/Downvotes"
+	},
+	"ShowExactVotesInfo": {
+		"message": "Estimates upvotes and downvotes from the post score and upvote ratio. Hidden near a 50% ratio, where the estimate becomes unstable."
+	},
+	"ShowExactVotesTooltip": {
+		"message": "Estimated from the post score and upvote ratio."
 	},
 	"ShowMemberCount": {
 		"message": "Show legacy subreddit member count"

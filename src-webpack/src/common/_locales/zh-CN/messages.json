@@ -38,6 +38,9 @@
 	"AddUserTag": {
 		"message": "添加用户标签"
 	},
+	"Advanced": {
+		"message": "高级"
+	},
 	"AlwaysShowCommentOptions": {
 		"message": "始终显示评论选项"
 	},
@@ -144,7 +147,7 @@
 		"message": "更好的评论框"
 	},
 	"BetterCommentBoxInfo": {
-		"message": "评论时自动显示格式选项，添加 Ctrl/Cmd + Enter 快捷方式提交评论，并在将 Markdown 编辑器设置为默认时隐藏用于切换到富文本编辑器的工具栏。"
+		"message": "评论时自动显示格式选项，并添加 Ctrl/Cmd + Enter 快捷键来提交评论。"
 	},
 	"BionicBackgroundColour": {
 		"message": "仿生背景颜色"
@@ -266,6 +269,12 @@
 	"BuyMeACoffee": {
 		"message": "请我喝杯咖啡"
 	},
+	"BypassOldRedditLoginWall": {
+		"message": "绕过旧版 Reddit 登录墙（实验性）"
+	},
+	"BypassOldRedditLoginWallInfo": {
+		"message": "通过发送爬虫 user-agent 在未登录状态下加载旧版 Reddit。此功能为实验性，可能随时失效，Reddit 可能将其视为违反用户协议。请自行承担风险。"
+	},
 	"Cancel": {
 		"message": "取消"
 	},
@@ -316,6 +325,12 @@
 	},
 	"Colour": {
 		"message": "颜色"
+	},
+	"CommentHyperlinkColour": {
+		"message": "评论超链接颜色"
+	},
+	"CommentHyperlinkVisitedColour": {
+		"message": "评论超链接已访问颜色"
 	},
 	"CommentImageThumbnails": {
 		"message": "评论图像缩略图"
@@ -457,6 +472,27 @@
 	},
 	"DontShowAgain": {
 		"message": "不再显示"
+	},
+	"DownloadingAudio": {
+		"message": "正在下载音频..."
+	},
+	"DownloadingVideo": {
+		"message": "正在下载视频..."
+	},
+	"DownloadVideo": {
+		"message": "下载视频"
+	},
+	"DownloadVideoFailed": {
+		"message": "无法下载该视频。"
+	},
+	"DownloadVideoMerging": {
+		"message": "合并音频和视频..."
+	},
+	"DownloadVideoPreparing": {
+		"message": "正在准备视频..."
+	},
+	"DownloadVideoStarted": {
+		"message": "视频下载开始。"
 	},
 	"DownvoteColour": {
 		"message": "帖子：点踩颜色"
@@ -704,6 +740,9 @@
 	"HideLogoInTheSearchBar": {
 		"message": "隐藏搜索栏中的 Reddit 徽标"
 	},
+	"HideLowKarmaPosts": {
+		"message": "隐藏带有 0 或负面声望的帖子"
+	},
 	"HideModerationButton": {
 		"message": "隐藏“审核”按钮"
 	},
@@ -950,6 +989,9 @@
 	"Link": {
 		"message": "链接"
 	},
+	"Links": {
+		"message": "链接"
+	},
 	"Loading": {
 		"message": "加载中..."
 	},
@@ -1055,6 +1097,24 @@
 	"Old": {
 		"message": "旧版"
 	},
+	"OldRedditLoginWallAutoDisabled": {
+		"message": "由于您已登录，登录墙绕过已关闭。"
+	},
+	"OldRedditLoginWallError": {
+		"message": "无法启用绕过功能。请重试。"
+	},
+	"OldRedditLoginWallInfo": {
+		"message": "你可以继续在不登录的情况下浏览旧版 Reddit，或继续使用新版 Reddit 界面。"
+	},
+	"OldRedditLoginWallOpen": {
+		"message": "不登录直接打开"
+	},
+	"OldRedditLoginWallTitle": {
+		"message": "Reddit 现在要求登录才能使用旧版 Reddit"
+	},
+	"OldRedditLoginWallWww": {
+		"message": "前往 reddit.com"
+	},
 	"OldUI": {
 		"message": "旧用户界面"
 	},
@@ -1093,6 +1153,9 @@
 	},
 	"Page": {
 		"message": "页面"
+	},
+	"PleaseRefreshThePage": {
+		"message": "请刷新页面以使更改生效。"
 	},
 	"PositionHorizontally": {
 		"message": "水平放置"
@@ -1217,6 +1280,9 @@
 	"ReplacePostImagesWithLinks": {
 		"message": "在信息流中用链接替换图片"
 	},
+	"ReplacePostLinkPreviewWithTextLink": {
+		"message": "用文本链接替换链接预览"
+	},
 	"ReplacePostVideosWithLinks": {
 		"message": "在信息流中用链接替换视频"
 	},
@@ -1228,6 +1294,12 @@
 	},
 	"ReplaceSearchPlaceholderInfo": {
 		"message": "将“查找任何内容”替换为“搜索 Reddit”。"
+	},
+	"ReplaceYouTubeEmbedsWithLinks": {
+		"message": "用链接替换 ​​YouTube 嵌入内容"
+	},
+	"ReplaceYouTubeEmbedsWithLinksInfo": {
+		"message": "在帖子中隐藏 YouTube 视频嵌入，并显示视频的链接。"
 	},
 	"ReplyNotifications": {
 		"message": "回复通知"
@@ -1245,7 +1317,7 @@
 		"message": "调整字体大小"
 	},
 	"resizeHomeAlsoAffects": {
-		"message": "同时影响 r/all、r/popular、创建帖子、搜索结果和 Wiki 页面"
+		"message": "同时影响 r/popular、News、Explore、创建帖子、搜索结果和 Wiki 页面"
 	},
 	"ResizeLayout": {
 		"message": "调整提要/帖子的大小"
@@ -1351,6 +1423,15 @@
 	},
 	"ShowCommunitiesFilter": {
 		"message": "过滤社区列表"
+	},
+	"ShowExactVotes": {
+		"message": "显示准确的赞成票/反对票"
+	},
+	"ShowExactVotesInfo": {
+		"message": "根据帖子的分数和赞成率估算赞成票和反对票。当比例接近50%时隐藏，因为此时估算变得不稳定。"
+	},
+	"ShowExactVotesTooltip": {
+		"message": "根据帖子的分数和赞成率估算得出。"
 	},
 	"ShowMemberCount": {
 		"message": "显示旧版 Reddit 子版块成员数量"

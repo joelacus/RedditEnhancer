@@ -234,9 +234,6 @@ const PRESET_STYLE_ID = 're-preset-theme';
 const PRESET_CLASS = 're-preset-theme';
 const PRESET_SHADOW_STYLE_ID = 're-preset-theme-shadow';
 const PRESET_SHADOW_CSS = `
-	.reddit-search-bar {
-		backdrop-filter: blur(var(--re-theme-blur, 10px)) !important;
-	}
 	.reddit-search-bar > div > form {
 		border-radius: var(--re-theme-border-radius, var(--radius-md, 1.25rem));
 	}`;
@@ -927,6 +924,12 @@ function buildV3Css() {
 		margin: 0.5rem 0;
 	}
 
+	/* Keep dropdown menus above feed posts. */
+	html.re-preset-theme #interest-feed-header {
+		position: relative;
+		z-index: 9;
+	}
+
 	/* Individual colour pickers layer on top of the base theme. Each picker is
 	   used as-is, including any alpha the user picked, so Theme Opacity keeps
 	   affecting only the base palette. The base aliases avoid self-referencing
@@ -949,8 +952,11 @@ function buildV3Css() {
 	html.re-preset-theme reddit-search-large {
 		--re-p-surface-lo: var(--re-theme-searchbar-bg, var(--re-p-base-surface-lo));
 		--re-p-surface-lo-trans: var(--re-theme-searchbar-bg, var(--re-p-base-surface-lo-trans));
-		--color-neutral-background: var(--re-theme-searchbar-dropdown-bg, var(--re-theme-searchbar-bg, var(--re-p-base-surface-lo-trans))) !important;
-		--color-secondary-background: var(--re-theme-searchbar-bg, var(--re-p-base-surface-hi-trans)) !important;
+		/* Opaque defaults: the closed field uses the secondary surface, the open
+		   field and suggestions dropdown use the neutral surface. An explicitly
+		   picked searchbar colour keeps its own alpha. */
+		--color-neutral-background: var(--re-theme-searchbar-dropdown-bg, var(--re-theme-searchbar-bg-opaque, var(--re-p-base-surface-lo))) !important;
+		--color-secondary-background: var(--re-theme-searchbar-bg, var(--re-p-surface-hi)) !important;
 	}
 
 	/* Side menu */
@@ -979,6 +985,7 @@ function buildV3Css() {
 
 	/* Right sidebar cards */
 	html.re-preset-theme #right-sidebar-contents aside,
+	html.re-preset-theme #right-sidebar-contents faceplate-partial[name^="ModGuidanceUnit_"] > div,
 	html.re-preset-theme [pagetype="search_results"] #right-sidebar-container > div > div {
 		--color-neutral-background-weak: var(--re-theme-sidebar-bg, var(--re-p-base-surface-trans)) !important;
 		--color-neutral-background-hover: var(--re-theme-sidebar-bg, var(--re-p-base-surface-hi-trans)) !important;
@@ -993,12 +1000,36 @@ function buildV3Css() {
 		--color-primary: var(--re-theme-post-content-and-comments-link, var(--re-p-link)) !important;
 	}
 
+	/* In Feed Cards */
+	in-feed-community-recommendations {
+		background: var(--re-p-surface);
+  		border-radius: var(--re-theme-border-radius, var(--radius-md, 1.25rem));
+		--color-neutral-background: transparent;
+	}
+
+	/* Settings Page */
+	shreddit-app[routename="settings-account-page"] .main-container,
+	shreddit-app[routename="settings-profile-page"] .main-container,
+	shreddit-app[routename="settings-privacy-page"] .main-container,
+	shreddit-app[routename="settings-preferences-page"] .main-container,
+	shreddit-app[routename="settings-notifications-page"] .main-container,
+	shreddit-app[routename="settings-email-page"] .main-container {
+		background: var(--re-p-surface);
+	}
+
 	/* Fixes */
 	html.re-preset-theme shreddit-app[routename='post_page'] shreddit-post,
 	html.re-preset-theme shreddit-app[pagetype='single_comment_thread'] shreddit-post,
 	html.re-preset-theme #pdp-credit-bar,
 	html.re-preset-theme shreddit-overflow-menu {
 		background: transparent !important;
+	}
+	/* The post page's post is transparent, so its backdrop blur is invisible,
+	   but the backdrop-filter still traps the mod-actions menu in a stacking
+	   context. Drop it on post pages only; feed posts keep their blur. */
+	html.re-preset-theme shreddit-app[routename='post_page'] shreddit-post,
+	html.re-preset-theme shreddit-app[pagetype='single_comment_thread'] shreddit-post {
+		backdrop-filter: none !important;
 	}
 	html.re-preset-theme shreddit-post:hover {
 		--color-neutral-background: var(--re-p-surface-trans) !important;

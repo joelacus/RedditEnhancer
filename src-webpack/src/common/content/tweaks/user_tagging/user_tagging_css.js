@@ -295,8 +295,10 @@ export function getUserTaggingCSS() {
 		.re-tag-popover-presets-list {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 6px;
-			margin-bottom: 2rem;
+			gap: 0.5rem;
+			margin-bottom: 1rem;
+			max-height: 90px;
+			overflow-y: auto;
 		}
 		.re-tag-popover-presets-list > span {
 			font-size: 12px;
