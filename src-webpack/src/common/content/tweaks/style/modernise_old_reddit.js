@@ -127,7 +127,7 @@ export function moderniseOldReddit(value) {
 			const main = document.querySelector('#re-main');
 			body.insertBefore(main, header.nextSibling);
 		}
-	} else {
+	} else if (redditVersion === 'old' && value === false) {
 		showToast('warn', `${i18next.t('PleaseRefreshThePage.message')}`, { noTimeout: true });
 	}
 }
@@ -318,7 +318,7 @@ function styleModerniseOldReddit() {
 										text-overflow: ellipsis;
 									}
 									#header a, #header span {
-										color: var(--re-text-primary) !important
+										color: var(--re-text-primary);
 									}
 									#search {
 										position: relative;
@@ -603,7 +603,7 @@ function styleModerniseOldReddit() {
 									}
 									.tabmenu li.selected a {
 										background-color: var(--re-background-tertiary) !important;
-										color: var(--re-text-highlight) !important;
+										color: var(--re-text-highlight);
 									}
 									.nav-buttons {
 										display:flex;

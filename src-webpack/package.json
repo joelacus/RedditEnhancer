@@ -1,6 +1,6 @@
 {
 	"name": "reddit_enhancer_webpack",
-	"version": "3.8.0",
+	"version": "3.8.1",
 	"description": "",
 	"scripts": {
 		"build-c": "NODE_ENV=production webpack --config ./webpack-chrome.conf.js && node ./build/verify_no_wall_bypass.js dist/chrome",

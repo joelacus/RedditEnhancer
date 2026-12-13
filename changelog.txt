@@ -1,3 +1,9 @@
+version 3.8.1
+- Moved the "Download Video" button into the post action row so it no longer covers the mod actions.
+- "Default Home Feed Sort Option" now switches the home feed to the "Following" tab, instead of doing nothing when "For You" is selected.
+- Fixed an empty toast notification from appearing on Old Reddit.
+- Fixed a few minor colour issues with "Modernise Old Reddit".
+
 version 3.8.0
 v [Latest UI V3 & Old UI V1]
   - Added "Hide Posts With 0 Or Negative Karma" to hide posts in feeds that have 0 or negative karma.

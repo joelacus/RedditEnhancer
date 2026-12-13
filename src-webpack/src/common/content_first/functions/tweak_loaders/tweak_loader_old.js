@@ -37,7 +37,7 @@ import { loadResizeFont } from '../../../content/tweaks/font/resize_font';
 import { loadRightSidePostThumbnails } from '../../../content/tweaks/style/right_side_post_thumbnails';
 import { loadSolidColourBackground } from '../../../content/tweaks/background/bg_solid_colour';
 import { loadStickySort } from '../../../content/tweaks/productivity/sticky_sort';
-import { moderniseOldReddit } from '../../../content/tweaks/style/modernise_old_reddit';
+import { loadModerniseOldReddit } from '../../../content/tweaks/style/modernise_old_reddit';
 import { loadLargerClassicPost } from '../../../content/tweaks/style/larger_classic_post';
 
 export function tweakLoaderOld() {
@@ -52,7 +52,7 @@ export function tweakLoaderOld() {
 	loadHideUsernameAndKarma();
 	loadHideSideMenuOld();
 	loadHidePromotedPosts();
-	moderniseOldReddit();
+	loadModerniseOldReddit();
 	loadResizeFont();
 	loadHideHomeFeed();
 	loadHideLowKarmaPosts();

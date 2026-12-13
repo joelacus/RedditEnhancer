@@ -99,7 +99,7 @@ export function addDownloadVideoButton(value) {
 }
 
 function addDownloadButtonToPost(post) {
-	if (!post || post.querySelector('.re-video-download-btn')) return;
+	if (!post || post.querySelector('.re-video-download-btn') || post.shadowRoot?.querySelector('.re-video-download-btn')) return;
 	const sources = getVideoSources(post);
 	if (!sources.mp4Url && !sources.hlsUrl) return;
 
@@ -123,6 +123,17 @@ function addDownloadButtonToPost(post) {
 			ctaRow.appendChild(btn);
 		} else {
 			post.appendChild(btn);
+		}
+	} else if (post.shadowRoot?.querySelector('[data-testid="action-row"]')) {
+		const actionRow = post.shadowRoot.querySelector('[data-testid="action-row"]');
+		const actionShare = actionRow.querySelector('shreddit-post-share-button');
+		const anchor = actionShare?.parentElement?.tagName === 'SLOT' ? actionShare.parentElement : actionShare;
+		btn.classList.add('h-xl');
+		btn.style.height = 'var(--size-button-sm-h)';
+		if (anchor && actionRow.contains(anchor)) {
+			anchor.after(btn);
+		} else {
+			actionRow.append(btn);
 		}
 	} else {
 		btn.style.cssText = 'position:absolute;bottom:0.5rem;right:1rem;z-index:99;height:var(--size-button-sm-h);';
@@ -187,6 +198,9 @@ function getCompactCtaRow(post) {
 // Disable Add Download Video Button - All
 function disableAddVideoDownloadButtonAll() {
 	document.querySelectorAll('.re-video-download-btn').forEach((btn) => btn.remove());
+	document.querySelectorAll('shreddit-post').forEach((post) => {
+		post.shadowRoot?.querySelectorAll('.re-video-download-btn').forEach((btn) => btn.remove());
+	});
 }
 
 // ─── Video Sources ──────────────────────────────────────────────────────────
