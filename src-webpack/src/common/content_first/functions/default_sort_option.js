@@ -77,8 +77,9 @@ export async function defaultSortOption() {
 			const { enableDefaultHomeFeedSortOption: sort, defaultHomeFeedSortOption: storedSortOption } = await getStorage(['enableDefaultHomeFeedSortOption', 'defaultHomeFeedSortOption']);
 			const sortOption = removeUnsupportedRisingSortOption(storedSortOption);
 			console.debug(`[RedditEnhancer] Detected home feed. Sorting enabled: ${sort}, target sort: ${sortOption}`);
-			if (sort && sortOption && !url.pathname.includes(sortOption)) {
+			if (sort && sortOption && (!url.pathname.includes(sortOption) || url.searchParams.get('feed') !== 'following')) {
 				url.pathname = sortOption;
+				url.searchParams.set('feed', 'following');
 				console.debug('[RedditEnhancer] defaultSortOption: Redirecting to ' + url.href);
 				window.location.replace(url.href);
 			}

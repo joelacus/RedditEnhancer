@@ -1618,7 +1618,7 @@ function buildV1Css() {
 		color: var(--re-p-link) !important;
 	}
 
-	/* Modernise Old Reddit cards */
+	/* Modernise Old Reddit */
 	html.re-preset-theme #siteTable .thing {
 		background-color: var(--re-p-surface-trans) !important;
 		backdrop-filter: blur(var(--re-theme-blur));
@@ -1626,6 +1626,17 @@ function buildV1Css() {
 	}
 	html.re-preset-theme #siteTable .thing:hover {
 		border-color: var(--re-p-accent) !important;
+	}
+	#header a, #header span {
+		color: var(--re-p-text) !important;
+	}
+	.tabmenu {
+		background-color: var(--re-p-surface-trans) !important;
+		border-color: var(--re-p-border) !important;
+	}
+	.tabmenu li.selected a {
+		color: var(--re-p-text) !important;
+		--re-background-tertiary: var(--re-p-surface-trans);
 	}
 	`;
 }
