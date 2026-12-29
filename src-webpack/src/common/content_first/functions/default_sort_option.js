@@ -49,6 +49,10 @@ export async function defaultSortOption() {
 		console.debug('[RedditEnhancer] Skipping defaultSortOption because the current page (submit, wiki, rules, notifications) is not sortable');
 		const page = url.pathname.match(/\/(submit|wiki|rules|notifications)/)?.[1] || '';
 		sessionStorage.setItem('RE.page', page);
+	} else if (/^\/user\/[^\/]+\/dashboard(\/|$)/.test(url.pathname)) {
+		// The user dashboard is not a listing, so there is nothing to sort
+		console.debug('[RedditEnhancer] Skipping defaultSortOption because the current page (user dashboard) is not sortable');
+		sessionStorage.setItem('RE.page', 'user_dashboard');
 	} else if (url.pathname.includes('/comments/') && url.pathname.split('/').filter((item) => item !== '').length > 5) {
 		// Skip if it's a comment permalink
 		console.debug('[RedditEnhancer] Skipping defaultSortOption because the current page (comment permalink) is not sortable');
