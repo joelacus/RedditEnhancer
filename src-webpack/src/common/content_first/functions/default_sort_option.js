@@ -165,9 +165,11 @@ export function attachSortObserver(url) {
 	}
 	// Home feed sorting option to Reddit logo
 	if (homeFeedSort && homeFeedSortOption) {
-		document.getElementById('reddit-logo')?.setAttribute('href', `/${homeFeedSortOption}`);
+		// Must match the URL defaultSortOption() redirects to, otherwise every click reloads the page.
+		const homeFeedPath = `/${homeFeedSortOption}?feed=following`;
+		document.getElementById('reddit-logo')?.setAttribute('href', homeFeedPath);
 		console.debug('[RedditEnhancer] defaultSortOption: Attached home feed sort option to Reddit logo');
-		document.querySelector('left-nav-top-section')?.shadowRoot?.querySelector('#home-posts > a')?.setAttribute('href', `/${homeFeedSortOption}?feed=home`);
+		document.querySelector('left-nav-top-section')?.shadowRoot?.querySelector('#home-posts > a')?.setAttribute('href', homeFeedPath);
 	}
 }
 
