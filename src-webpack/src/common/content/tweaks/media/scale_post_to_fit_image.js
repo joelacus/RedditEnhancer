@@ -10,6 +10,7 @@
 import { disableImageScrollAll } from './scroll_images';
 //import { disableDragImageToResizeAll } from './scale_image_on_drag';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -145,22 +146,14 @@ function enableScalePostToFitImageRV3() {
 		}
 		observerCleanup = registerMutationCallback(
 			document.querySelector('shreddit-feed'),
-			(mutations) => {
-				mutations.forEach((mutation) => {
-					mutation.addedNodes.forEach((addedNode) => {
-						if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-							setTimeout(() => {
-								document.querySelectorAll('shreddit-post shreddit-aspect-ratio:has(img.preview-img)').forEach((image) => {
-									replaceTag(image);
-								});
-								document.querySelectorAll('shreddit-post gallery-carousel').forEach((gallery) => {
-									appendPart(gallery);
-								});
-							}, 1000);
-						}
-					});
+			rescanOnAddedNodes(() => {
+				document.querySelectorAll('shreddit-post shreddit-aspect-ratio:has(img.preview-img)').forEach((image) => {
+					replaceTag(image);
 				});
-			},
+				document.querySelectorAll('shreddit-post gallery-carousel').forEach((gallery) => {
+					appendPart(gallery);
+				});
+			}),
 			{ childList: true, subtree: true },
 			'scalePostToFitImage',
 		);

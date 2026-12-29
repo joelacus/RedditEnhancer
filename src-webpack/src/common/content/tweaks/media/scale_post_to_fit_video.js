@@ -8,6 +8,7 @@
  */
 
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -54,19 +55,11 @@ function enableScalePostToFitVideoRV3() {
 		}
 		observerCleanup = registerMutationCallback(
 			document.querySelector('shreddit-feed'),
-			(mutations) => {
-				mutations.forEach((mutation) => {
-					mutation.addedNodes.forEach((addedNode) => {
-						if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-							setTimeout(() => {
-								document.querySelectorAll('shreddit-aspect-ratio:has(shreddit-player-2)').forEach((tag) => {
-									replaceTag(tag);
-								});
-							}, 1000);
-						}
-					});
+			rescanOnAddedNodes(() => {
+				document.querySelectorAll('shreddit-aspect-ratio:has(shreddit-player-2)').forEach((tag) => {
+					replaceTag(tag);
 				});
-			},
+			}),
 			{ childList: true, subtree: true },
 			'scalePostToFitVideo',
 		);

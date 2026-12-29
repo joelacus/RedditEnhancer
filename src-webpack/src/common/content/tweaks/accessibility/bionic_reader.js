@@ -10,6 +10,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -50,20 +51,10 @@ export function bionicReaderPosts(value) {
 			if (feed) {
 				postObserverCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										const nodes = document.querySelectorAll('shreddit-post [data-post-click-location="text-body"] p');
-										if (addedNode) {
-											bionicReader(true, 'posts', nodes);
-										}
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(() => {
+						const nodes = document.querySelectorAll('shreddit-post [data-post-click-location="text-body"] p');
+						bionicReader(true, 'posts', nodes);
+					}),
 					{ childList: true, subtree: true },
 					'bionicReaderPosts',
 				);

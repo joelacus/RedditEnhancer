@@ -9,6 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -67,17 +68,7 @@ export function hidePostKarma(value) {
 			if (feed) {
 				hidePostKarmaObserverCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										document.querySelectorAll('shreddit-post').forEach(enableHidePostKarma);
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(() => document.querySelectorAll('shreddit-post').forEach(enableHidePostKarma)),
 					{ childList: true, subtree: true },
 					'hidePostKarma',
 				);
@@ -170,17 +161,7 @@ export function hideCommentKarma(value) {
 			if (feed) {
 				hideCommentKarmaObserverCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										document.querySelectorAll('shreddit-comment-action-row').forEach(enableHideCommentKarma);
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(() => document.querySelectorAll('shreddit-comment-action-row').forEach(enableHideCommentKarma)),
 					{ childList: true, subtree: true },
 					'hideCommentKarma',
 				);

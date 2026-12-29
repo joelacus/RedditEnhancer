@@ -9,6 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 const STYLE_ID = 're-replace-post-link-preview-with-text-link';
 
@@ -41,17 +42,7 @@ export function replacePostLinkPreviewWithTextLink(value) {
 		if (feed) {
 			observerCleanup = registerMutationCallback(
 				feed,
-				(mutations) => {
-					mutations.forEach((mutation) => {
-						mutation.addedNodes.forEach((addedNode) => {
-							if (addedNode.nodeType === Node.ELEMENT_NODE && ['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-								setTimeout(() => {
-									enableReplacePostLinkPreviewWithTextLink();
-								}, 1000);
-							}
-						});
-					});
-				},
+				rescanOnAddedNodes(enableReplacePostLinkPreviewWithTextLink),
 				{ childList: true, subtree: true },
 				'replacePostLinkPreviewWithTextLink',
 			);

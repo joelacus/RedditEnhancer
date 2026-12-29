@@ -9,6 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 import { getBestVideoSourceUrl } from './add_download_video_button';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
@@ -38,17 +39,7 @@ export function replacePostVideosWithLinks(value) {
 			if (feed) {
 				observerCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										enableReplacePostVideosWithLinks();
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(enableReplacePostVideosWithLinks),
 					{ childList: true, subtree: true },
 					'replacePostVideosWithLinks',
 				);

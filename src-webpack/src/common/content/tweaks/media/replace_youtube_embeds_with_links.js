@@ -9,6 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -49,17 +50,7 @@ export function replaceYouTubeEmbedsWithLinks(value) {
 			if (feed) {
 				observerCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										enableReplaceYouTubeEmbedsWithLinks();
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(enableReplaceYouTubeEmbedsWithLinks),
 					{ childList: true, subtree: true },
 					'replaceYouTubeEmbedsWithLinks',
 				);

@@ -7,6 +7,7 @@
  * Compatibility: RV3 (New New UI) (2023-)
  */
 import { registerMutationCallback, unregisterMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -36,20 +37,15 @@ export function hideRepostButton(value) {
 		if (feed) {
 			postObserverCleanup = registerMutationCallback(
 				feed,
-				(mutations) => {
-					mutations.forEach((mutation) => {
-						mutation.addedNodes.forEach((addedNode) => {
-							if (['TIME', 'ARTICLE', 'DIV', 'SPAN', 'FACEPLATE-PARTIAL', 'FACEPLATE-LOADER', 'SHREDDIT-COMMENT'].includes(addedNode.nodeName)) {
-								setTimeout(() => {
-									const feed = document.querySelector('shreddit-feed');
-									feed.querySelectorAll('shreddit-post').forEach((post) => {
-										toggleHideRepostButton(post, true);
-									});
-								}, 1000);
-							}
+				rescanOnAddedNodes(
+					() => {
+						const feed = document.querySelector('shreddit-feed');
+						feed.querySelectorAll('shreddit-post').forEach((post) => {
+							toggleHideRepostButton(post, true);
 						});
-					});
-				},
+					},
+					{ nodeNames: ['TIME', 'ARTICLE', 'DIV', 'SPAN', 'FACEPLATE-PARTIAL', 'FACEPLATE-LOADER', 'SHREDDIT-COMMENT'] },
+				),
 				{ childList: true },
 				'hideRepostButton',
 			);

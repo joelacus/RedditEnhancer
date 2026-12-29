@@ -9,6 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Posts ──────────────────────────────────────────────────────────────────
 
@@ -47,17 +48,12 @@ function setupPostTimestampFeed(routeName, attempt = 0) {
 		observedFeed = feed;
 		observerRV3Cleanup = registerMutationCallback(
 			feed,
-			(mutations) => {
-				mutations.forEach((mutation) => {
-					mutation.addedNodes.forEach((addedNode) => {
-						if (['TIME', 'ARTICLE', 'DIV', 'SPAN', 'SEARCH-TELEMETRY-TRACKER'].includes(addedNode.nodeName)) {
-							setTimeout(() => {
-								if (postTimestampsActive) displayPostAbsoluteTimestampsRV3();
-							}, 1000);
-						}
-					});
-				});
-			},
+			rescanOnAddedNodes(
+				() => {
+					if (postTimestampsActive) displayPostAbsoluteTimestampsRV3();
+				},
+				{ nodeNames: ['TIME', 'ARTICLE', 'DIV', 'SPAN', 'SEARCH-TELEMETRY-TRACKER'] },
+			),
 			{ childList: true, subtree: true },
 			'showPostAbsoluteTimestamp',
 		);
