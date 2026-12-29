@@ -58,13 +58,15 @@ export function showUpvoteRatio(value) {
 }
 
 function processAllPosts() {
-	document.querySelectorAll('shreddit-post').forEach((post) => {
-		const ratioAttribute = post?.getAttribute('upvote-ratio');
-		const ratio = ratioAttribute == null ? NaN : Number(ratioAttribute);
-		if (Number.isFinite(ratio) && ratio >= 0 && ratio <= 1) {
-			attachRatio(post, ratio);
-		}
-	});
+	document.querySelectorAll('shreddit-post').forEach((post) => processPost(post));
+}
+
+function processPost(post) {
+	const ratioAttribute = post.getAttribute('upvote-ratio');
+	const ratio = ratioAttribute == null ? NaN : Number(ratioAttribute);
+	if (Number.isFinite(ratio) && ratio >= 0 && ratio <= 1) {
+		attachRatio(post, ratio);
+	}
 }
 
 // Enable Show Upvote Ratio
