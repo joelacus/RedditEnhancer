@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "您现在可以关闭此选项卡/窗口。"
 	},
+	"CollapseEmptySidebar": {
+		"message": "右侧边栏为空时将其折叠"
+	},
 	"Colour": {
 		"message": "颜色"
 	},

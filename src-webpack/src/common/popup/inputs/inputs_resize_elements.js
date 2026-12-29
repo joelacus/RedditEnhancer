@@ -166,6 +166,13 @@ document.querySelector('#checkbox-snap-sidebar').addEventListener('change', func
 	}
 });
 
+// Toggle - Collapse Empty Sidebar
+document.querySelector('#checkbox-collapse-empty-sidebar').addEventListener('change', function () {
+	BROWSER_API.storage.sync.set({ collapseEmptySidebar: this.checked });
+	sendMessage({ collapseEmptySidebar: this.checked });
+	document.querySelector('.icon-collapse-empty-sidebar').style.backgroundColor = this.checked ? 'var(--accent)' : '';
+});
+
 // Slider - Resize Main Container Width
 const saveResizeMainContainerWidth = debounce(function (value) {
 	BROWSER_API.storage.sync.set({ resizeMainContainerWidth: value });

@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Agora você pode fechar esta aba/janela."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Recolher a barra lateral direita quando estiver vazia"
+	},
 	"Colour": {
 		"message": "Cor"
 	},

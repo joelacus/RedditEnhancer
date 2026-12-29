@@ -145,6 +145,15 @@ export function restorePopupResizeFeedOptions() {
 		console.log('Snap Sidebar: ' + checked);
 	});
 
+	// Collapse Empty Sidebar
+	BROWSER_API.storage.sync.get(['collapseEmptySidebar'], function (result) {
+		const checked = result.collapseEmptySidebar === true;
+		document.querySelector('#checkbox-collapse-empty-sidebar').checked = checked;
+		document.querySelector('.icon-collapse-empty-sidebar').style.backgroundColor = checked ? 'var(--accent)' : '';
+		if (checked) highlightMenuIcon('resize-elements');
+		console.log('Collapse Empty Sidebar: ' + checked);
+	});
+
 	// Resize Main Container Width
 	BROWSER_API.storage.sync.get(['resizeMainContainerWidth'], function (result) {
 		const value = validatePercentage(parseInt(result.resizeMainContainerWidth), 80);

@@ -5,6 +5,7 @@
 //
 // ────────────────────────────────────────────────────────────────────────────
 
+import { loadCollapseEmptySidebar } from './tweaks/resize_elements/collapse_empty_sidebar';
 import { i18nReady } from './i18n';
 import { waitForAddedNode } from '../content_first/functions/tweak_loaders/main_observer';
 import './tweaks/productivity/canned_messages';
@@ -123,6 +124,7 @@ export function loadTweaks() {
 		}
 	} else if (redditVersion === 'newnew') {
 		loadAddDownloadVideoButton();
+		loadCollapseEmptySidebar();
 		loadClickLightboxBackgroundToClose();
 		loadCommentImageThumbnails();
 		loadBionicReader();

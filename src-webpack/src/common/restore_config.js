@@ -229,6 +229,7 @@ async function restoreBackup(json) {
 				'classicOldUI',
 				'cleanLink',
 				'clickLightboxBackgroundToClose',
+				'collapseEmptySidebar',
 				'commentAbsoluteTimestampFormat',
 				'commentImageThumbnails',
 				'commentImageThumbnailWidth',

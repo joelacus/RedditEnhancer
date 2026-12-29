@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Vous pouvez maintenant fermer cet onglet/fenêtre."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Réduire la barre latérale droite lorsqu'elle est vide"
+	},
 	"Colour": {
 		"message": "Couleur"
 	},
