@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Du kan nå lukke denne fanen/vinduet."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Skjul høyre sidefelt når det er tomt"
+	},
 	"Colour": {
 		"message": "Farge"
 	},

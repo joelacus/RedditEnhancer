@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Ahora puede cerrar esta pestaña/ventana."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Contraer la barra lateral derecha cuando esté vacía"
+	},
 	"Colour": {
 		"message": "Color"
 	},

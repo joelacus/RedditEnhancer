@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "U kunt dit tabblad/venster nu sluiten."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Rechterzijbalk inklappen wanneer deze leeg is"
+	},
 	"Colour": {
 		"message": "Kleur"
 	},

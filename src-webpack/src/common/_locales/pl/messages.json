@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Możesz teraz zamknąć tę kartę/okno."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Zwiń prawy panel boczny, gdy jest pusty"
+	},
 	"Colour": {
 		"message": "Kolor"
 	},

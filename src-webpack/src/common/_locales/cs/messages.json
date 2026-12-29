@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Nyní můžete tuto záložku/okno zavřít."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Sbalit pravý panel, když je prázdný"
+	},
 	"Colour": {
 		"message": "Barva"
 	},

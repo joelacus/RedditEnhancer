@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Ora puoi chiudere questa scheda/finestra."
 	},
+	"CollapseEmptySidebar": {
+		"message": "Comprimi la barra laterale destra quando è vuota"
+	},
 	"Colour": {
 		"message": "colore"
 	},

@@ -323,6 +323,9 @@
 	"CloseTab": {
 		"message": "Most bezeli zárni ezt az ablakot/lapot."
 	},
+	"CollapseEmptySidebar": {
+		"message": "A jobb oldalsáv összecsukása, ha üres"
+	},
 	"Colour": {
 		"message": "szín"
 	},
