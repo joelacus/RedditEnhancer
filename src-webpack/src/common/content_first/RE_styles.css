@@ -346,10 +346,23 @@ a.thumbnail > img {
 	z-index: 10;
 }
 .re-post-author {
-	display: flex;
-	align-items: center;
 	color: var(--color-neutral-content-weak);
+	white-space: nowrap;
 	z-index: 4;
+}
+.re-post-author::before {
+	white-space: normal;
+}
+/* Kept inline so the separator can't end up on a line of its own. */
+.re-post-author::after {
+	content: '•';
+	display: inline;
+	margin: 0 0.25rem;
+}
+.re-post-author > button,
+.re-post-author > .re-user-tag {
+	vertical-align: middle;
+	margin-block: -3px;
 }
 @media (min-width: 768px) {
 	:not([post-type='crosspost']) .re-post-author::before,
@@ -368,9 +381,32 @@ a.thumbnail > img {
 .re-post-author a {
 	color: var(--color-neutral-content-weak);
 	text-decoration: none;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
-shreddit-app[pagetype='search_results'] .re-post-author ~ faceplate-timeago {
-	margin-left: 0.25rem;
+/* Reddit limits each item in the post header to one 20px line and cuts off the rest.
+   Let the items holding the added author, tag or timestamp wrap when there isn't enough room. */
+shreddit-post .rpl-metadata:has(.re-post-author, .re-post-absolute-timestamp),
+shreddit-post .rpl-metadata:has(.re-post-author, .re-post-absolute-timestamp) .truncate:has(faceplate-timeago) {
+	flex-shrink: 1;
+	max-height: none;
+	overflow: visible;
+	white-space: normal;
+}
+shreddit-post .rpl-metadata:has(.re-post-author) {
+	padding-block: 2px;
+}
+/* Use all the free width, so the line only wraps when the post is too narrow. */
+shreddit-post .rpl-metadata:has(.re-post-author),
+shreddit-post .rpl-metadata:has(.re-post-author) > span,
+shreddit-post .rpl-metadata .truncate:has(> .re-post-author) {
+	flex-grow: 1;
+	max-width: 100%;
+}
+shreddit-post .rpl-metadata faceplate-timeago:has(.re-post-absolute-timestamp) {
+	display: inline-block;
+	max-width: 100%;
+	white-space: normal;
 }
 div:has(span > .hover-card),
 span:has(.hover-card) {

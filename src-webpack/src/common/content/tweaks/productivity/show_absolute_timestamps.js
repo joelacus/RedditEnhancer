@@ -172,7 +172,7 @@ function displayPostAbsoluteTimestampsRV3() {
 				} else {
 					localTimestamp = convertUTCToLocal(datetime_str);
 				}
-				span.textContent = `· (${localTimestamp}) ${relative_str !== '' ? '(' + relative_str + ')' : ''}`;
+				span.textContent = `(${localTimestamp}) ${relative_str !== '' ? '(' + relative_str + ')' : ''}`;
 				timestamp_el.appendChild(span);
 				if (timestamp_el.querySelector('time')) timestamp_el.querySelector('time').style.display = 'none';
 			}
