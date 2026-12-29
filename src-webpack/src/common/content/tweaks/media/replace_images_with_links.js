@@ -9,6 +9,7 @@
 
 import { debounce } from '../../../utilities/debounce';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
@@ -45,17 +46,7 @@ export function replacePostImagesWithLinks(value) {
 			if (feed) {
 				observerCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										enableReplacePostImagesWithLinks();
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(enableReplacePostImagesWithLinks),
 					{ childList: true, subtree: true },
 					'replacePostImagesWithLinks',
 				);

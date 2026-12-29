@@ -11,6 +11,7 @@
 
 //import { showBannerMessage } from '../../content/banner_message';
 import { registerMutationCallback } from '../../content/observer_manager';
+import { rescanOnAddedNodes } from '../../utilities/rescan_on_added_nodes';
 
 // Store cleanup function for the observer
 let observerCleanup = null;
@@ -143,19 +144,7 @@ export function attachSortObserver(url) {
 			if (feed) {
 				observerCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										if (addedNode) {
-											changePostURLToSort();
-										}
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(changePostURLToSort),
 					{ childList: true, subtree: true },
 					'defaultSortOption',
 				);

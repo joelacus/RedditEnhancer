@@ -15,6 +15,7 @@ import i18next from 'i18next';
 import { showToast, removeToast } from '../../../utilities/toast_notification';
 import { showBannerMessage } from '../../banner_message';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 let flag = false,
 	markReadBtn = false;
@@ -47,17 +48,7 @@ export function markReadOnOpenExpandos(value) {
 		if (feed) {
 			observerCleanup = registerMutationCallback(
 				feed,
-				(mutations) => {
-					mutations.forEach((mutation) => {
-						mutation.addedNodes.forEach((addedNode) => {
-							if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-								setTimeout(() => {
-									enableMarkReadOnOpenExpandos();
-								}, 1000);
-							}
-						});
-					});
-				},
+				rescanOnAddedNodes(enableMarkReadOnOpenExpandos),
 				{ childList: true, subtree: true },
 				'markReadOnOpenExpandos',
 			);

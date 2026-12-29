@@ -11,6 +11,7 @@ import i18next from 'i18next';
 import { showToast } from '../../../utilities/toast_notification';
 import { parseHtmlString } from '../../../utilities/parse_html_string';
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 // Compact view uses unpacking-overflow-menu, which unpacks actions into the
 // action row while they fit. These are the actions the popup lets the user hide.
@@ -72,18 +73,10 @@ export function alwaysShowPostOptions(value) {
 		if (feed) {
 			observerPostCleanup = registerMutationCallback(
 				feed,
-				(mutations) => {
-					mutations.forEach((mutation) => {
-						mutation.addedNodes.forEach((addedNode) => {
-							if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-								setTimeout(() => {
-									document.querySelectorAll('shreddit-post:not(.re-post-options-attached)').forEach(attachPostMenu);
-									document.querySelectorAll('unpacking-overflow-menu').forEach(setupCompactOverflowMenu);
-								}, 1000);
-							}
-						});
-					});
-				},
+				rescanOnAddedNodes(() => {
+					document.querySelectorAll('shreddit-post:not(.re-post-options-attached)').forEach(attachPostMenu);
+					document.querySelectorAll('unpacking-overflow-menu').forEach(setupCompactOverflowMenu);
+				}),
 				{ childList: true, subtree: true },
 				'alwaysShowPostOptions',
 			);

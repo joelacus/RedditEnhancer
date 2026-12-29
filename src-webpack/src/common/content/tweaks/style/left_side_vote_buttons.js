@@ -11,6 +11,7 @@
  */
 
 import { registerMutationCallback } from '../../observer_manager';
+import { rescanOnAddedNodes } from '../../../utilities/rescan_on_added_nodes';
 
 let isAttaching = false;
 
@@ -43,19 +44,7 @@ export function leftSideVoteButtons(value) {
 			if (feed) {
 				observerCleanup = registerMutationCallback(
 					feed,
-					(mutations) => {
-						mutations.forEach((mutation) => {
-							mutation.addedNodes.forEach((addedNode) => {
-								if (['TIME', 'ARTICLE', 'DIV', 'SPAN'].includes(addedNode.nodeName)) {
-									setTimeout(() => {
-										if (addedNode) {
-											attachVoteButtons();
-										}
-									}, 1000);
-								}
-							});
-						});
-					},
+					rescanOnAddedNodes(attachVoteButtons),
 					{ childList: true, subtree: true },
 					'leftSideVoteButtons',
 				);
