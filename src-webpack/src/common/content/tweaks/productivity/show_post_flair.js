@@ -106,6 +106,11 @@ async function attachFlair(post) {
 			cacheFlair(postID, flair);
 		}
 	} catch (error) {
+		// Skip only this post when Reddit failed to serve it. The other posts can still be fetched.
+		if (isSinglePostFailure(error)) {
+			console.warn(`[RedditEnhancer] Show Post Flair: skipped ${postID}.`, error);
+			return;
+		}
 		// Stop for this page instead of requesting every post after a block or rate limit.
 		if (!halted) {
 			halted = true;
@@ -120,6 +125,16 @@ async function attachFlair(post) {
 	if (container.querySelector('.re-post-flair') || container.textContent.trim() || container.querySelector('img')) return;
 
 	appendFlair(post, container, flair);
+}
+
+// A missing post or a server error only concerns that request. Anything else, such as
+// 403, 429, a network error or a page that isn't JSON, may be a block or rate limit.
+function isSinglePostFailure(error) {
+	return error.status === 404 || error.status >= 500;
+}
+
+function createFetchError(message, status) {
+	return Object.assign(new Error(message), { status });
 }
 
 // Cache only the small set of flair fields, not the whole post payload
@@ -138,7 +153,7 @@ async function fetchFlairData(postID) {
 	// On www.reddit.com, fetch from the page itself so the request carries the user's Reddit cookies.
 	if (location.hostname === 'www.reddit.com') {
 		const response = await fetch(path, { credentials: 'include' });
-		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		if (!response.ok) throw createFetchError(`HTTP ${response.status}`, response.status);
 		const json = await response.json();
 		return extractFlair(json?.[0]?.data?.children?.[0]?.data);
 	}
@@ -152,7 +167,8 @@ async function fetchFlairData(postID) {
 			},
 		],
 	});
-	if (!response || response.error) throw new Error(response?.error || 'No data returned');
+	// The background script returns the HTTP status as the error text, except for 403.
+	if (!response || response.error) throw createFetchError(response?.error || 'No data returned', Number(response?.error));
 	return extractFlair(response?.[0]?.data?.children?.[0]?.data);
 }
 
