@@ -27,6 +27,46 @@ const COMPACT_MENU_ICONS = {
 	report: '<svg rpl="" class="rpl-rtl-icon" fill="currentColor" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m15.21 7.5 2.56-3.86c.47-.7-.04-1.64-.88-1.64H5C3.03 2 1.59 3.87 2.1 5.78L4.04 13l1.37 5.08a.906.906 0 001.1.64.9.9 0 00.64-1.1l-1.24-4.61h10.98c.84 0 1.35-.94.88-1.64l-2.56-3.86V7.5Zm-9.79 3.7L3.84 5.31c-.13-.5.07-.87.21-1.04.13-.18.44-.47.95-.47h10.5l-2.45 3.7 2.45 3.7H5.42Z"></path></svg>',
 };
 
+// Follow the "Border Radius" setting when it is set, otherwise keep Reddit's own pill shape.
+const BUTTON_RADIUS = 'var(--re-theme-border-radius, var(--radius-full, 999px))';
+
+// Classes Reddit puts on its own action row buttons, such as Comments and Share. The side padding
+// is on the menu item inside instead, as that is the part of the button that handles the click.
+const ACTION_BUTTON_CLASSES = 're-post-option button rpl-cab border-sm flex flex-row justify-center items-center h-xl font-semibold relative min-w-fit text-label-2 button-secondary inline-flex p-0';
+
+// Lay out the contents of a moved menu item like Reddit's action row buttons. This is a stylesheet
+// rather than inline styles so it still applies when Reddit re-renders an icon or label.
+const ACTION_BUTTON_STYLE_ID = 're-post-options';
+const ACTION_BUTTON_CSS = `
+	li.re-post-option > [role="menuitem"] {
+		display: flex;
+		align-items: center;
+		height: 100%;
+		padding: 0 0.75rem !important;
+		gap: 0;
+		color: inherit;
+		background: none;
+	}
+	.re-post-option > [role="menuitem"] > span {
+		gap: 0;
+	}
+	.re-post-option span:has(> svg) {
+		width: 1rem;
+		height: 1rem;
+		margin-inline-end: 0.25rem;
+	}
+	.re-post-option svg {
+		width: 1rem;
+		height: 1rem;
+	}
+	.re-post-option span:has(> .text-body-2) {
+		padding: 0;
+	}
+	.re-post-option .text-body-2 {
+		font: inherit;
+		letter-spacing: inherit;
+	}`;
+
 // ─── Run by Tweak Loader when the Page Loads ────────────────────────────────
 
 let hideNotification = false,
@@ -308,7 +348,7 @@ function attachPostMenu(post) {
 	const shareButton = post.shadowRoot?.querySelector('slot[name="share-button"]');
 	if (!shareButton) return;
 	const shareButton2 = shareButton.querySelector('shreddit-post-share-button')?.shadowRoot?.querySelector('button');
-	if (shareButton2) shareButton2.style.borderRadius = 'var(--re-theme-border-radius)';
+	if (shareButton2) shareButton2.style.borderRadius = BUTTON_RADIUS;
 
 	// Init action bar
 	const actionBar = shareButton.parentElement;
@@ -323,7 +363,7 @@ function attachPostMenu(post) {
 			followButtonContent.removeAttribute('style');
 			followButtonContent.classList.remove('gap-xs');
 			followButtonContent.style.padding = 0;
-			followButtonContent.style.borderRadius = 'var(--re-theme-border-radius)';
+			followButtonContent.style.borderRadius = BUTTON_RADIUS;
 		}
 		const followButtonLabel = followButton.querySelector('span:has(>.text-body-2)');
 		if (followButtonLabel) followButtonLabel.style.display = 'none';
@@ -332,18 +372,14 @@ function attachPostMenu(post) {
 	}
 
 	// Move remaining buttons
+	addActionButtonStylesheet(post.shadowRoot);
 	buttons.forEach((action) => {
 		const buttonEl = overflowMenu.querySelector(`#post-overflow-${action}`);
 		if (buttonEl) {
-			buttonEl.className = 'button button-secondary';
-			buttonEl.style.borderRadius = 'var(--re-theme-border-radius)';
-			buttonEl.querySelector(':scope div.py-2xs')?.classList.remove('py-2xs');
-			const innerDiv = buttonEl.querySelector(':scope div');
-			if (innerDiv) {
-				innerDiv.style.color = 'var(--re-theme-post-text-2)';
-				innerDiv.style.padding = 0;
-				innerDiv.querySelector(':scope span')?.classList.remove('gap-xs');
-			}
+			buttonEl.className = ACTION_BUTTON_CLASSES;
+			buttonEl.style.height = 'var(--size-button-sm-h)';
+			buttonEl.style.borderRadius = BUTTON_RADIUS;
+			if (action === 'award') shortenAwardLabel(buttonEl);
 			actionBar.insertBefore(buttonEl, shareButton);
 		}
 	});
@@ -353,6 +389,27 @@ function attachPostMenu(post) {
 	if (!overflowMenu.querySelector('li')) {
 		overflowMenuButton.style.display = 'none';
 	}
+}
+
+function addActionButtonStylesheet(shadowRoot) {
+	if (shadowRoot.querySelector(`style[id="${ACTION_BUTTON_STYLE_ID}"]`)) return;
+	const styleElement = document.createElement('style');
+	styleElement.id = ACTION_BUTTON_STYLE_ID;
+	styleElement.textContent = ACTION_BUTTON_CSS;
+	shadowRoot.append(styleElement);
+}
+
+// Shorten "Award this post" to "+Award" in the page's language, and keep Reddit's full label for
+// screen readers.
+function shortenAwardLabel(buttonEl) {
+	const label = buttonEl.querySelector('.text-body-2');
+	const textNode = [...(label?.childNodes || [])].find((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
+	if (!textNode) return;
+	const award = i18next.getFixedT(document.documentElement.lang || 'en')('Award.message');
+	if (!award) return;
+	buttonEl.querySelector('[role="menuitem"]')?.setAttribute('aria-label', textNode.data.trim());
+	// Edit the text node in place, as Reddit's renderer keeps a reference to it.
+	textNode.data = `+${award.charAt(0).toUpperCase()}${award.slice(1)}`;
 }
 
 export function hidePostNotificationOption() {
