@@ -751,11 +751,11 @@ div.invisible[slot='editor-helper-text'] {
 /* ========== Always Show Post Options ========== */
 #pdp-credit-bar div:has([icon-name='notification-outline']) {
 	padding: 4px;
-	border-radius: var(--re-theme-border-radius);
+	border-radius: var(--re-theme-border-radius, var(--radius-full, 999px));
 }
 shreddit-post [slot='credit-bar'] div:has([icon-name='notification-outline']) {
 	padding: 4px;
-	border-radius: var(--re-theme-border-radius);
+	border-radius: var(--re-theme-border-radius, var(--radius-full, 999px));
 	margin-right: -0.25rem;
 }
 button[slot='comment-button'] ~ shreddit-post-overflow-menu::part(popper--popup) {
@@ -778,7 +778,7 @@ shreddit-app[pagetype='single_comment_thread'] #main-content {
 /* Always Show Post Options */
 shreddit-post [slot='credit-bar'] div:has(> span > span > [icon-name='notifications']),
 shreddit-post [slot='credit-bar'] div:has(> span > span > [icon-name='notifications-fill']) {
-	border-radius: var(--re-theme-border-radius);
+	border-radius: var(--re-theme-border-radius, var(--radius-full, 999px));
 	padding: 4px;
 	margin-right: -4px;
 }
